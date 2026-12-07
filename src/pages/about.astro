@@ -5,8 +5,8 @@ import { yearsOfExperience } from '../lib/profile';
 /*
   The Profile page answers "who is this and what are they like to work with",
   not "what have they shipped" — the projects and the career have pages of
-  their own. So what is left below is how the work runs, on what terms, and
-  what is on the desk right now, kept deliberately short: the page is a
+  their own. So what is left below is what is on the desk right now, and how
+  the work runs, on what terms, kept deliberately short: the page is a
   portrait, not a CV.
 */
 
@@ -76,9 +76,9 @@ const NOW = [
 >
   <!--
     The page is a person, read the way a machine reads one: a file of notes,
-    printed out. The hero is the file itself; the two windows below it are
-    the other two files — how the work runs, and what is on the desk right
-    now.
+    printed out. The hero is the head of the file: the name, the headline,
+    the lede, and the labels of the person. The two windows below it are the
+    other two files — what is on the desk right now, and how the work runs.
 
     The width is set once, on the wrapper below, so the two windows share a
     left edge and a right edge instead of each taking the width of what is
@@ -374,11 +374,8 @@ const NOW = [
   /* ---- Right now ---------------------------------------------------------
      Three answers, each under its own rule.
 
-     The band used to carry the desk artwork again, faded to a third and
-     pushed behind the text. The same picture twice on one page, at an opacity
-     low enough to read as a stain rather than as a picture, is noise: it took
-     the right half of the section and gave the reader nothing to look at.
-     The picture is in the hero, where it is the subject.
+     The band is the frame of the answers and nothing else: the ground they
+     sit on, and the ground the grid below sets their columns on.
      ---------------------------------------------------------------------- */
   .tty-now .tty-body {
     padding-block: 1.9rem 1.4rem;
