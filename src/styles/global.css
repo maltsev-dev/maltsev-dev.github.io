@@ -112,7 +112,7 @@
    there, the browser fell through to a generic `monospace`, and the box
    glyphs in it did not share the advance of the letters — the grid came
    apart. This is Cascadia Mono (SIL OFL), subset to the characters the
-   drawing uses by scripts/build-art-font.py: M, ─, ┌, • and ▼ all measure
+   drawing uses: M, ─, ┌, • and ▼ all measure
    0.5859em, which is the width the diagram was drawn to. */
 @font-face {
   font-family: 'Cascadia Mono Art';

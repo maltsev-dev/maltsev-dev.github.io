@@ -26,7 +26,7 @@ const ROOT = join(HERE, '..', '..');
 const STATIC = join(ROOT, 'static');
 
 // The images that are not hosted here — the shields.io badges and the GitHub
-// action badges — measured once by scripts/image-dimensions.mjs. The build
+// action badges — measured once into src/data/image-dimensions.json. The build
 // itself never reaches out to the network.
 const REMOTE = JSON.parse(
   readFileSync(join(HERE, '..', 'data', 'image-dimensions.json'), 'utf-8')
