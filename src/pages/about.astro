@@ -92,38 +92,16 @@ const NOW = [
       </div>
 
       <div class="about-lead">
-        <p class="tty-prompt" data-reveal data-reveal-delay="100">
-          <span class="who">root</span><span class="sep">@</span><span
-            >amaltsev</span>
-          ><span class="sep">:</span><span class="path">~/about</span><span class="sep"
-            >$</span
-          >
-          <span class="tty-cmd">cat about.md</span>
+        <p class="lede" data-reveal data-reveal-delay="100">
+          Who I am and how the work runs. The projects and the career have pages
+          of their own.
         </p>
 
+        <p class="about-kicker" data-reveal data-reveal-delay="160">
+          chaotic engineer · plant lover · cat person · cyclist · photographer ·
+          political exile · solo founder
+        </p>
       </div>
-
-      <!--
-        One image per theme, swapped in CSS rather than JS: the background-image
-        rule that matches the active theme is the only one that applies, so the
-        browser fetches exactly one file and the switcher changes the picture
-        with no reflow and no flash. role="img" with a label carries the meaning,
-        since a background image has no alt of its own.
-      -->
-      <figure class="portrait" data-reveal data-reveal-delay="140">
-        <div
-          class="portrait-art"
-          role="img"
-          aria-label="Dithered pixel portrait of me at a desk with a cat, a CRT showing the current theme's palette, and a browser window running a test matrix."
-        ></div>
-        <figcaption>
-          <span class="portrait-kicker">
-            chaotic engineer · plant lover · cat person · cyclist · photographer ·
-            political exile · solo founder
-          </span>
-        </figcaption>
-      </figure>
-
     </section>
 
     <!-- ---- How the work runs ---- -->
@@ -265,17 +243,14 @@ const NOW = [
     --w: 100%;
   }
 
-  /* ----- Hero: the picture, centred -------------------------------------- */
-  /* Three rows in one column. The headline spans the full width so it can be
-     set as one line — in a 1fr column it would wrap into a ragged stack no
-     matter what size it is given. Under it the command line, and under that
-     the picture on its own, centred and as large as the column allows.
+  /* ----- Hero: the name and the lede ------------------------------------- */
+  /* Two blocks in one column: the name and the headline above, the lede and
+     the labels under them. The column is the width of the page, so the
+     headline is set across it as one line.
 
-     The `hero` class is also a rail panel, and the rail rule
-     (`[data-rail='on'] > .hero`) turns it into a flex column. Both selectors
-     have the same specificity, so the page has to name itself twice to be
-     heard: without `.hero` in front, the rail wins and the grid never
-     happens. */
+     The shared `.hero` rule sets the padding alone, so the page names the
+     class twice: `.hero.about-hero` keeps the display of this hero in the
+     hands of the page, and the shared rule stays a shared rule. */
   .hero.about-hero {
     display: grid;
     gap: clamp(1.2rem, 3vw, 2.2rem);
@@ -284,8 +259,6 @@ const NOW = [
   }
 
   .about-head {
-    grid-column: 1 / -1;
-    grid-row: 1;
     /* Sized against its own container, not the viewport. The cap is set by
        the narrowest desktop content width (~1340px), where 2.9rem leaves the
        line about 8% of headroom even at a pessimistic 0.5em per glyph; below
@@ -304,57 +277,21 @@ const NOW = [
     font-size: clamp(1.5rem, 3.8cqw, 2.9rem);
   }
 
-  /* The command line that opens the file. It sits between the headline and
-     the picture, so it reads as the line that produced what is below it. */
+  /* The lead block: the lede and the labels under it. min-width lets the
+     column shrink below the longest word in them, so a label wraps instead
+     of stretching the grid. */
   .about-lead {
-    grid-column: 1 / -1;
-    grid-row: 2;
     min-width: 0;
   }
 
-  .about-lead .tty-prompt {
-    margin-block: 0 0.9rem;
-  }
-
-  /* The picture is the subject of the page, so it takes the room: it spans
-     the column and is capped a little short of it, so it sits in the middle
-     of the page rather than bleeding off both edges. */
-  .portrait {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    justify-self: center;
-    width: min(100%, 1180px);
-    margin: 0;
-    border: var(--trait) solid var(--braise);
-    box-shadow: var(--ombre);
-    background: var(--papier);
-  }
-
-  /* The artwork itself. One rule per theme, so only the matching file is
-     ever fetched — see the note in the markup. */
-  .portrait-art {
-    aspect-ratio: 1400 / 671;
-    background-size: cover;
-    background-position: center;
-    /* Dithered art at 1:1 on a hidpi screen is soft; a touch of contrast
-       keeps the dot pattern from washing out against the panel. */
-    filter: contrast(1.04);
-    image-rendering: auto;
-  }
-
-  :root[data-theme='phosphore'] .portrait-art {
-    background-image: url('/images/profile/desk-phosphore.webp');
-  }
-
-  :root[data-theme='acidule'] .portrait-art {
-    background-image: url('/images/profile/desk-acidule.webp');
-  }
-
-  .portrait figcaption {
-    padding: 0.7rem 0.9rem;
-    border-top: var(--filet) solid var(--braise);
-    background: var(--papier);
-    text-align: center;
+  /* The labels of the person, set like the labels of the work blocks below:
+     the mono face, the small size, the accent colour, and the letter spacing
+     they carry. */
+  .about-kicker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.12em;
+    color: var(--braise);
   }
 
   /* ----- How the work runs ------------------------------------------------
@@ -520,27 +457,12 @@ const NOW = [
       grid-template-columns: 1fr;
     }
 
-    /* One column: the explicit rows would put the picture and the copy in
-       the same row, so the placement is handed back to the flow. */
+    /* One column: the placement is handed back to the flow, so each block
+       takes the width of the column and sits under the one above it. */
     .about-head,
-    .about-lead,
-    .portrait {
+    .about-lead {
       grid-column: 1 / -1;
       grid-row: auto;
-    }
-
-    /* The headline first, then the command line, then the picture — the
-       order they are in in the markup. */
-    .about-head {
-      order: -3;
-    }
-
-    .about-lead {
-      order: -2;
-    }
-
-    .portrait {
-      order: -1;
     }
 
     /* The blocks fold to one column: the label and the sentence under it
