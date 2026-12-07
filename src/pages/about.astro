@@ -104,6 +104,71 @@ const NOW = [
       </div>
     </section>
 
+    <!--
+      Right now. Three answers, side by side.
+    -->
+    <section class="section">
+      <div class="tty-fit">
+        <div class="section-head">
+          <h2 data-reveal data-anim="underline">Right now</h2>
+        </div>
+
+        <div class="tty tty-now" data-reveal>
+          <div class="tty-bar">
+            <span class="tty-leds" aria-hidden="true">
+              <i class="led led-on"></i>
+              <i class="led led-on"></i>
+              <i class="led led-off"></i>
+            </span>
+            <span class="tty-title">~/about/now.md</span>
+          </div>
+
+          <div class="tty-body">
+            <p class="tty-prompt tty-cmd-line">
+              <span class="who">root</span><span class="sep">@</span><span
+                >amaltsev</span>
+              ><span class="sep">:</span><span class="path">~/about</span><span
+                class="sep">$</span
+              >
+              <span class="tty-cmd">cat now.md</span>
+            </p>
+
+            <div class="ls ls-now">
+              {
+                NOW.map((n) => (
+                  <div class="ls-row">
+                    <span class="ls-now-k">{n.k}</span>
+                    <span class="ls-now-v">
+                      <ul class="now-lines">
+                        {n.lines.map((l) => (
+                          <li>
+                            {l.href ? (
+                              <a class="now-link" href={l.href}>
+                                {l.text}
+                                {/* The non-breaking space below binds the arrow to
+                                    the last word: on a narrow screen it used to
+                                    fall onto a line of its own. */}
+                                {' '}
+                                <span class="now-go" aria-hidden="true">
+                                  →
+                                </span>
+                              </a>
+                            ) : (
+                              l.text
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ---- How the work runs ---- -->
     <section class="section">
       <div class="tty-fit">
@@ -112,117 +177,52 @@ const NOW = [
         </div>
 
         <div class="tty tty-method" data-reveal>
-        <div class="tty-bar">
-          <span class="tty-leds" aria-hidden="true">
-            <i class="led led-on"></i>
-            <i class="led led-off"></i>
-            <i class="led led-off"></i>
-          </span>
-          <span class="tty-title">~/about/work.md</span>
-        </div>
+          <div class="tty-bar">
+            <span class="tty-leds" aria-hidden="true">
+              <i class="led led-on"></i>
+              <i class="led led-off"></i>
+              <i class="led led-off"></i>
+            </span>
+            <span class="tty-title">~/about/work.md</span>
+          </div>
 
-        <div class="tty-body">
-          <p class="tty-prompt tty-cmd-line">
-            <span class="who">root</span><span class="sep">@</span><span
-              >amaltsev</span>
-            ><span class="sep">:</span><span class="path">~/about</span><span class="sep"
-              >$</span
-            >
-            <span class="tty-cmd">cat work.md</span>
-          </p>
+          <div class="tty-body">
+            <p class="tty-prompt tty-cmd-line">
+              <span class="who">root</span><span class="sep">@</span><span
+                >amaltsev</span>
+              ><span class="sep">:</span><span class="path">~/about</span><span
+                class="sep">$</span
+              >
+              <span class="tty-cmd">cat work.md</span>
+            </p>
 
-          <!--
-            One block per term. The four entries used to be four rows of a
-            two-column table, and four rows of hairlines read as one long
-            list: the reader had to work out where one entry stopped and the
-            next began. A block says where it ends by itself.
-          -->
-          <div class="work-grid">
-            {
-              WORK.map((w, i) => (
-                <article
-                  class="work-block"
-                  data-reveal
-                  data-reveal-delay={Math.min(i, 3) * 60}
-                >
-                  <h3 class="work-k">
-                    <span>{w.k}</span>
-                    <span class="work-n" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </h3>
-                  <p class="work-v">{w.v}</p>
-                </article>
-              ))
-            }
+            <!--
+              One block per term. The four entries used to be four rows of a
+              two-column table, and four rows of hairlines read as one long
+              list: the reader had to work out where one entry stopped and the
+              next began. A block says where it ends by itself.
+            -->
+            <div class="work-grid">
+              {
+                WORK.map((w, i) => (
+                  <article
+                    class="work-block"
+                    data-reveal
+                    data-reveal-delay={Math.min(i, 3) * 60}
+                  >
+                    <h3 class="work-k">
+                      <span>{w.k}</span>
+                      <span class="work-n" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                    </h3>
+                    <p class="work-v">{w.v}</p>
+                  </article>
+                ))
+              }
+            </div>
           </div>
         </div>
-      </div>
-      </div>
-    </section>
-
-    <!--
-      Right now. Three answers, side by side.
-    -->
-    <section class="section about-now">
-      <div class="tty-fit">
-        <div class="section-head">
-          <h2 data-reveal data-anim="underline">Right now</h2>
-        </div>
-
-        <div class="tty tty-now" data-reveal>
-        <div class="tty-bar">
-          <span class="tty-leds" aria-hidden="true">
-            <i class="led led-on"></i>
-            <i class="led led-on"></i>
-            <i class="led led-off"></i>
-          </span>
-          <span class="tty-title">~/about/now.md</span>
-        </div>
-
-        <div class="tty-body">
-          <p class="tty-prompt tty-cmd-line">
-            <span class="who">root</span><span class="sep">@</span><span
-              >amaltsev</span>
-            ><span class="sep">:</span><span class="path">~/about</span><span class="sep"
-              >$</span
-            >
-            <span class="tty-cmd">cat now.md</span>
-          </p>
-
-          <div class="ls ls-now">
-            {
-              NOW.map((n) => (
-                <div class="ls-row">
-                  <span class="ls-now-k">{n.k}</span>
-                  <span class="ls-now-v">
-                    <ul class="now-lines">
-                      {n.lines.map((l) => (
-                        <li>
-                          {l.href ? (
-                            <a class="now-link" href={l.href}>
-                              {l.text}
-                              {/* The non-breaking space below binds the arrow to
-                                  the last word: on a narrow screen it used to
-                                  fall onto a line of its own. */}
-                              {' '}
-                              <span class="now-go" aria-hidden="true">
-                                →
-                              </span>
-                            </a>
-                          ) : (
-                            l.text
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </span>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
       </div>
     </section>
   </div>
