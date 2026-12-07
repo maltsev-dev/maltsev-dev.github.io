@@ -14,8 +14,8 @@
  * theme.
  *
  * The picture itself is the tool's: the same photograph, the same height
- * map, the same rules for which character stands where. See
- * `_gen_portrait.py` for where the two come from.
+ * map, the same rules for which character stands where. The grid of the
+ * picture is in `src/data/portrait.ts`.
  */
 
 /** How much taller a cell is than it is wide. */

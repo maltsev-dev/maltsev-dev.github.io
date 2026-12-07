@@ -1,11 +1,11 @@
-# Astro build output. `npm run build` emits dist/, and the rule covers the
-# family of the output directories under a dotted name.
+# Astro build output. `npm run build` emits dist/, and the rule covers every
+# name that starts with dist.
 /dist*/
 
 node_modules/
 .astro/
 
-# Python leftovers from the generators
+# Python leftovers from the gate
 __pycache__/
 *.py[cod]
 .venv/
@@ -40,6 +40,7 @@ CLAUDE.md
 # The artifacts of the agent task framework. They live until the end of the
 # task and are not part of the site.
 /docs/tasks/
+/docs/architecture/
 
 # Secrets and logs
 .env
@@ -54,11 +55,6 @@ Thumbs.db
 desktop.ini
 # Superpowers plan workspaces (ledger, briefs, review packages)
 .superpowers/
-
-# GStack tooling state: browse/probe logs, QA report runs, screenshot dumps
-# and a copy of the built site. It is scratch space for the audit tooling, not
-# part of the site.
-/.gstack/
 
 # Playwright MCP scratch: the page snapshots the browser tooling writes.
 /.playwright-mcp/

@@ -98,10 +98,10 @@ Three of them are generated and should not be edited by hand:
 
 ## CDN
 
-The site is served from GitHub Pages, and the only third-party requests it
-makes are the Google Fonts that carry Anton, Inter, JetBrains Mono and
-Cascadia Mono Art. The font CSS is loaded from `fonts.googleapis.com` with
-`display=swap`, and the site is built to stay legible without it — the
+The site is served from GitHub Pages, and it makes no third-party request at
+all. The fonts are self-hosted: `static/fonts/` carries Inter, JetBrains Mono
+and Cascadia Mono Art, and `src/styles/fonts.css` declares them with
+`font-display: swap`. The site is built to stay legible without them — the
 fallbacks are named in `src/styles/global.css` for exactly that reason. Any
 new CDN dependency should be added the same way: named fallback, no layout
 shift, and nothing the page cannot be read without.

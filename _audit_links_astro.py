@@ -12,8 +12,8 @@ of defect a deploy gate exists to catch. Meta tags whose content points at the
 site's own origin are resolved against dist/ like any other reference; ones
 pointing off-site are left alone.
 
-The legacy URLs are checked as well. _gen_redirects.py writes a stub for every
-address the previous generator published and records them in _legacy-urls.json;
+The legacy URLs are checked as well. _legacy-urls.json lists every address the
+previous generator published, and a stub of each address must still resolve;
 that file is the list of links the old site handed out, and a stub that goes
 missing is a 404 for one of them. Nothing else in the build would notice,
 because nothing on the current site links to them any more.
@@ -81,7 +81,7 @@ def resolve(base: Path, url: str) -> Path | None:
 def check_manifest() -> list[str]:
     """Every legacy URL the generator wrote a stub for must still resolve."""
     if not MANIFEST.exists():
-        print("[INFO] no _legacy-urls.json — run `python _gen_redirects.py` to write one")
+        print("[INFO] no _legacy-urls.json — the manifest of the legacy URLs is missing")
         return []
 
     try:
