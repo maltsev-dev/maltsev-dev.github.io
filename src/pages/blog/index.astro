@@ -157,189 +157,126 @@ const cards = posts.map((post) => {
   description="Notes on agent runtime security, embedded Rust and the parts that break in production. Every post, newest first, filed by topic."
 >
   <!--
-    The page is one terminal window. The subjects are the directories, the
-    posts are the files, and the filter bar is the part of the machine that
-    narrows a listing down. A grid of sixty-nine cards was the same content
-    wearing a different costume; the listing is what the content actually
-    looks like.
-
-    The wrapper sets the width of every window on the page once, so they all
-    start at the same x and end at the same x.
+    The page is a document: the writing, and the controls that narrow it.
+    The terminal motif stays on the home page and in the posts, so the index
+    does not wear a window frame. The list is a list of posts, and the
+    subjects are the chips of the filter, which count the posts of each
+    subject and file them at the same time.
   -->
   <div class="page-col">
     <section class="hero">
-      <span class="eyebrow" data-reveal><span class="pulse-dot"></span>Notes</span>
-      <h1 data-reveal data-reveal-delay="60">Writing</h1>
-
-      <p class="tty-prompt" data-reveal data-reveal-delay="100">
-        <span class="who">root</span><span class="sep">@</span><span
-          >amaltsev</span
-        ><span class="sep">:</span><span class="path">~/writing</span><span
-          class="sep"
-          >$</span
-        >
-        <span class="tty-cmd">ls -la</span>
-      </p>
+      <span class="eyebrow" data-reveal>Writing</span>
+      <h1 data-reveal data-reveal-delay="60">
+        Notes on agent runtimes, firmware, and what breaks in production
+      </h1>
 
       <p class="lede" data-reveal data-reveal-delay="120">
-        {posts.length} notes on agent runtime security, embedded Rust, and the
-        parts of a system that break in production.
+        {posts.length} posts, newest first, filed by subject.
       </p>
     </section>
 
     <section class="section">
-      <div class="tty tty-fit tty-index" data-reveal>
-        <div class="tty-bar">
-          <span class="tty-leds" aria-hidden="true">
-            <i class="led led-on"></i>
-            <i class="led led-off"></i>
-            <i class="led led-off"></i>
-          </span>
-          <span class="tty-title">~/writing</span>
-          <span class="tty-right" aria-hidden="true" data-count
-            >{posts.length} posts</span
-          >
+      <!--
+        The filter bar is hidden until the script runs. A page without
+        JavaScript shows every post and no controls that do nothing, which is
+        better than a search box that silently never matches.
+      -->
+      <script is:inline>
+        document.documentElement.classList.add('js-filters');
+      </script>
+
+      <div class="filters" data-filters>
+        <div class="filters-search">
+          <label class="sr-only" for="blogSearch">Search the writing</label>
+          <input
+            id="blogSearch"
+            type="search"
+            placeholder="Search the writing"
+            autocomplete="off"
+            data-search
+          />
         </div>
 
-        <div class="tty-body">
-          <!--
-            The subjects first. A reader who came for one thread — the
-            authorization argument, or the firmware series — should be able to
-            see that the thread exists without reading the listing. Each one is
-            a link into the filtered view, so the directory listing and the
-            filter are the same thing seen from two sides.
-          -->
-          <h2 class="index-h">Subjects</h2>
-
-          <div class="ls ls-topics">
-            <div class="ls-row ls-head">
-              <span class="ls-count">posts</span>
-              <span class="ls-name">name</span>
-              <span class="ls-desc">subject</span>
-            </div>
+        <div class="filters-row">
+          <span class="filters-legend" id="filterTopics">Subject</span>
+          <div class="filters-chips" role="group" aria-labelledby="filterTopics">
+            <button class="filter-chip is-on" type="button" data-topic="" aria-pressed="true">
+              All<span class="filter-chip-count">{posts.length}</span>
+            </button>
             {
               TOPICS.map((topic) => (
-                <div class="ls-row is-dir">
-                  <span class="ls-count">{topic.posts.length}</span>
-                  <span class="ls-name">
-                    <a href={`/blog/?topic=${topic.id}`}>{topic.short}/</a>
-                  </span>
-                  <span class="ls-desc">{topic.desc}</span>
-                </div>
-              ))
-            }
-          </div>
-
-          <hr class="tty-rule" />
-
-          <!--
-            The filter bar is hidden until the script runs. A page without
-            JavaScript shows every post and no controls that do nothing, which is
-            better than a search box that silently never matches.
-          -->
-          <script is:inline>
-            document.documentElement.classList.add('js-filters');
-          </script>
-
-          <div class="filters" data-filters>
-            <div class="filters-search">
-              <label class="sr-only" for="blogSearch">Search the writing</label>
-              <input
-                id="blogSearch"
-                type="search"
-                placeholder="grep -i …"
-                autocomplete="off"
-                data-search
-              />
-            </div>
-
-            <div class="filters-row">
-              <span class="filters-legend" id="filterTopics">Subject</span>
-              <div class="filters-chips" role="group" aria-labelledby="filterTopics">
-                <button class="filter-chip is-on" type="button" data-topic="" aria-pressed="true">
-                  All<span class="filter-chip-count">{posts.length}</span>
+                <button class="filter-chip" type="button" data-topic={topic.id} aria-pressed="false">
+                  {topic.short}
+                  <span class="filter-chip-count">{topic.posts.length}</span>
                 </button>
-                {
-                  TOPICS.map((topic) => (
-                    <button class="filter-chip" type="button" data-topic={topic.id} aria-pressed="false">
-                      {topic.short}
-                      <span class="filter-chip-count">{topic.posts.length}</span>
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
-
-            <div class="filters-row" data-row="tags">
-              <span class="filters-legend" id="filterTags">Tags</span>
-              <div class="filters-chips" role="group" aria-labelledby="filterTags">
-                {
-                  POPULAR.map((tag) => (
-                    <button
-                      class="filter-chip filter-chip--tag"
-                      type="button"
-                      data-tag={tag}
-                      aria-pressed="false"
-                    >
-                      {TAG_NAMES[tag] ?? tagLabel(tag)}
-                      <span class="filter-chip-count">{chipCounts.get(tag)}</span>
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
-          </div>
-
-          <h2 class="index-h">All writing</h2>
-
-          <!--
-            The directory. A row is a file: its date, how long it takes to
-            read, the subject it belongs to and its name. The opening of the
-            post and its tags are not here — the filter row above already
-            names every tag, and the post itself opens with the sentence a
-            reader would come back for.
-          -->
-          <div class="ls ls-posts" data-grid>
-            <div class="ls-row ls-head ls-row--post">
-              <span class="ls-date">date</span>
-              <span class="ls-size">min</span>
-              <span class="ls-topic">topic</span>
-              <span class="ls-name">name</span>
-            </div>
-            {
-              cards.map((post, i) => (
-                <article
-                  class="post-row"
-                  data-card
-                  data-topic={post.topicId}
-                  data-tags={post.tags.join(',')}
-                  data-text={post.text}
-                  data-reveal
-                  data-reveal-delay={Math.min(i, 8) * 30}
-                >
-                  <h3 class="post-title">
-                    <span class="ls-row ls-row--post">
-                      <span class="ls-date">
-                        <time datetime={post.iso}>{post.date}</time>
-                      </span>
-                      <span class="ls-size">{post.minutes}m</span>
-                      <span class="ls-topic">{post.topicShort}</span>
-                      <span class="ls-name">
-                        <a href={post.href}>{post.title}</a>
-                        {post.short && <span class="card-flag">note</span>}
-                      </span>
-                    </span>
-                  </h3>
-                </article>
               ))
             }
           </div>
+        </div>
 
-          <p class="filter-empty" data-empty hidden>
-            Nothing matches that. Clear the search, or pick another subject.
-          </p>
+        <div class="filters-row" data-row="tags">
+          <span class="filters-legend" id="filterTags">Tags</span>
+          <div class="filters-chips" role="group" aria-labelledby="filterTags">
+            {
+              POPULAR.map((tag) => (
+                <button
+                  class="filter-chip filter-chip--tag"
+                  type="button"
+                  data-tag={tag}
+                  aria-pressed="false"
+                >
+                  {TAG_NAMES[tag] ?? tagLabel(tag)}
+                  <span class="filter-chip-count">{chipCounts.get(tag)}</span>
+                </button>
+              ))
+            }
+          </div>
         </div>
       </div>
+
+      <div class="index-head">
+        <h2 class="index-h">All writing</h2>
+        <span class="index-count" data-count>{posts.length} posts</span>
+      </div>
+
+      <!--
+        The list. A row is a post: its name, and under it the date, the time
+        it takes to read and the subject it belongs to. The opening of the
+        post and its tags are not here — the chips above already name every
+        subject, and the post itself opens with the sentence a reader would
+        come back for.
+      -->
+      <div class="post-list" data-grid>
+        {
+          cards.map((post, i) => (
+            <article
+              class="post-row"
+              data-card
+              data-topic={post.topicId}
+              data-tags={post.tags.join(',')}
+              data-text={post.text}
+              data-reveal
+              data-reveal-delay={Math.min(i, 8) * 30}
+            >
+              <h3 class="post-title">
+                <a href={post.href}>{post.title}</a>
+                {post.short && <span class="post-flag">note</span>}
+              </h3>
+              <p class="post-meta">
+                <time datetime={post.iso}>{post.date}</time>
+                <span class="post-sep" aria-hidden="true">·</span>
+                <span>{post.minutes} min</span>
+                <span class="post-sep" aria-hidden="true">·</span>
+                <span class="post-topic">{post.topicShort}</span>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="filter-empty" data-empty hidden>
+        Nothing matches that. Clear the search, or pick another subject.
+      </p>
 
       <script>
         import '../../scripts/blog-filters.js';
@@ -362,20 +299,11 @@ const cards = posts.map((post) => {
   }
 
   /* ----- The page column ---------------------------------------------------
-     One width for the whole page. Every window takes it, so every window
-     starts at the left edge of the column and ends at the right edge of it.
+     One width for the whole page. The list and the filter take it, so they
+     start at the left edge of the column and end at the right edge of it.
      ---------------------------------------------------------------------- */
   .page-col {
     --w: 100%;
-  }
-
-  /* ----- The window --------------------------------------------------------
-     The whole index lives inside one terminal window: the subjects are the
-     directories, the posts are the files, and the filter bar is a control
-     panel set into the same box.
-     ---------------------------------------------------------------------- */
-  .tty-index .tty-body {
-    padding-block: 1.9rem 1.4rem;
   }
 
   /* The lede is a line of signposting, not a paragraph. The global cap of
@@ -386,12 +314,22 @@ const cards = posts.map((post) => {
     max-width: 80ch;
   }
 
-  .index-h {
+  /* ----- The heading of the list and its counter ----------------------------
+     The counter sits at the far end of the row, and the script rewrites it
+     when a filter narrows the list down.
+     ---------------------------------------------------------------------- */
+  .index-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
     margin: 0 0 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--filet) solid var(--grid);
+  }
+
+  .index-h {
+    margin: 0;
     font-family: var(--font-mono);
     font-size: var(--fs-label);
     font-weight: 700;
@@ -400,33 +338,87 @@ const cards = posts.map((post) => {
     color: var(--braise);
   }
 
-  /* The subject of a directory, in the last column: the one line that says
-     what the thread is, so the reader does not have to open it to find out. */
-  .ls-topics .ls-row {
-    grid-template-columns: 6ch 15ch minmax(0, 1fr);
-  }
-
-  .ls-desc {
-    color: var(--fort);
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    line-height: 1.45;
-    white-space: normal;
-  }
-
-  /* ----- The listing ------------------------------------------------------- */
-  .ls-topics {
-    margin-bottom: 0;
-  }
-
-  .ls-count {
+  .index-count {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.06em;
     color: var(--faible);
     font-variant-numeric: tabular-nums;
   }
 
+  /* ----- The list ------------------------------------------------------------
+     One column of posts. The name of the post is the link, and the line
+     under it carries the date, the time it takes to read and the subject.
+     The hairline between the rows is the rule of the page, not a frame: it
+     separates the posts from each other and nothing else.
+     ---------------------------------------------------------------------- */
+  .post-list {
+    display: grid;
+  }
+
+  .post-row {
+    padding-block: 0.7rem;
+    border-bottom: var(--filet) solid
+      color-mix(in srgb, var(--grid) 60%, transparent);
+  }
+
+  .post-title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .post-title a {
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .post-title a:hover {
+    color: var(--creme);
+    text-decoration: underline;
+    text-decoration-color: var(--braise);
+    text-underline-offset: 0.2em;
+  }
+
+  /* The flag of a short post. It is the only mark on the line, so it is
+     drawn in the accent and set small. */
+  .post-flag {
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.35rem;
+    border: var(--filet) solid var(--grid);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faible);
+    vertical-align: middle;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.04em;
+    color: var(--faible);
+  }
+
+  .post-sep {
+    color: var(--grid);
+  }
+
+  .post-topic {
+    color: var(--fort);
+  }
+
   /* ----- The filter bar ----------------------------------------------------
-     Set into the window rather than floating above it: the controls belong
-     to the same machine as the listing they narrow.
+     The controls sit above the list they narrow, in a panel of their own so
+     the reader can tell them apart from the writing.
      ---------------------------------------------------------------------- */
   .filters {
     display: none;
@@ -557,32 +549,6 @@ const cards = posts.map((post) => {
 
     .filters-row[data-row='tags'] .filter-chip {
       flex: 0 0 auto;
-    }
-  }
-
-  /* ----- Narrow screens ----------------------------------------------------
-     Below the breakpoint the subject of a directory folds under its name,
-     the way the title of a file does.
-     ---------------------------------------------------------------------- */
-  @media (max-width: 52rem) {
-    .ls-topics .ls-row {
-      grid-template-columns: 5ch minmax(0, 1fr);
-      grid-template-areas:
-        'count name'
-        'desc desc';
-      row-gap: 0.15rem;
-    }
-
-    .ls-topics .ls-count {
-      grid-area: count;
-    }
-
-    .ls-topics .ls-name {
-      grid-area: name;
-    }
-
-    .ls-topics .ls-desc {
-      grid-area: desc;
     }
   }
 
