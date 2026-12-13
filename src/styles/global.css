@@ -1,107 +1,32 @@
 /* ==========================================================================
    OS-90 — design system
-   Themes are pure variable overrides on :root. Adding a seventh theme means
-   adding six hex values, not a single new selector.
+   The site ships one palette, so its values are the base of `:root` and not
+   an override of another set. A colour is written once, and every rule in
+   the site reads it from there.
    ========================================================================== */
 
-/* ----- Theme ramps -------------------------------------------------------
+/* ----- The palette -------------------------------------------------------
    papier  page background      grid    faint rules / dividers
    rouille panel / chrome       braise  accent, hard shadows
    encre   primary text         creme   inverted surface
    ---------------------------------------------------------------------- */
 
-/* ----- Terminal ramps ----------------------------------------------------
-   Two real machines, not two decorations.
+/* ----- The terminal palette ----------------------------------------------
+   One real machine, not one decoration.
 
-     acidule    P1 green phosphor — the same tube in its green trim, and the
-                colour of the IBM 5151 as it shipped. The genuine article
-                from the era when a terminal was furniture. This is the
-                default: the site boots on the green tube.
+     P1 green phosphor — the same tube in its green trim, and the colour of
+     the IBM 5151 as it shipped. The genuine article from the era when a
+     terminal was furniture.
 
-     phosphore  P3 amber phosphor — the DEC VT-series in its amber trim and
-                the IBM 3278 readout. A long-persistence amber tube on a
-                near-black face.
+   The phosphor number is the real one. P1 is green (525 nm) — the numbering
+   runs from the first phosphor anyone commercialised, not from the order
+   the colours look best in.
 
-   The phosphor numbers are the real ones. P1 is green (525 nm) and P3 is
-   amber (602 nm) — the numbering runs from the first phosphor anyone
-   commercialised, not from the order the colours look best in. The names
-   are the old ones — phosphore, acidule — because they are stored in
-   localStorage and used to pick the portrait artwork, and because they
-   were good names. What changed is what they point at.
-
-   Contrast was measured, not guessed. On the default ramp:
-     --encre on --papier        10.8:1
-     --fort  on --rouille        7.8:1
-     --braise on --papier        7.6:1   (also the border colour, needs 3:1)
+   Contrast was measured, not guessed:
+     --encre on --papier        15.1:1
+     --fort  on --rouille        7.4:1
+     --braise on --papier        12.4:1   (also the border colour, needs 3:1)
    ---------------------------------------------------------------------- */
-
-:root[data-theme='acidule'],
-:root[data-theme='phosphore'] {
-  /* The page. Not pure black: a phosphor face is never truly black, and a
-     hair of warmth keeps the amber from looking like a screensaver. */
-  --papier: #0d0a05;
-  /* The panel — one step up from the page, the way a window sits on a desk. */
-  --rouille: #1a1207;
-  /* The rule. A drawn line, not a shadow. */
-  --grid: #402c0e;
-  /* The accent. Amber monitors had one colour; the accent is the hotter
-     orange of a phosphor that is being driven harder. */
-  --braise: #ff7a18;
-  /* The text. */
-  --encre: #ffb000;
-  /* The brightest text: headings, the cursor, the thing the eye lands on. */
-  --creme: #ffe0a8;
-  /* The secondary text: body copy inside a panel. */
-  --fort: #e09a20;
-  /* The faint text: dates, modes, labels that are metadata rather than
-     content. It used to be --grid, the rule colour — and a rule is a line,
-     not letters: at 1.5:1 the dates and the file modes were unreadable.
-     This is the same idea drawn with type: dimmer than the copy, but still
-     over 4.5:1. */
-  --faible: #a8752a;
-  --erreur: #ff7a5c;
-  --braise-txt: #ff9a5c;
-  --focus-ring: #ffb000;
-  --code-kw: #ffd08a;
-  --code-str: #b7e8c0;
-  --code-num: #ffd08a;
-  --code-cm: #e6b894;
-  --ok: #7dffa0;
-  --placeholder: #c08a2a;
-  --table-rule: #6b4715;
-  --theme-color: var(--papier);
-
-  /* The lamps. Three states, three colours, and they are the only place the
-     site is allowed to use green or red: a signal lamp says something a
-     colour cannot be said any other way. */
-  --led-on: #7dffa0;
-  --led-warn: #ffb000;
-  --led-off: #4a340f;
-}
-
-:root[data-theme='acidule'] {
-  --papier: #000a06;
-  --rouille: #03150c;
-  --grid: #14432f;
-  --braise: #00e5c0;
-  --encre: #35ff8a;
-  --creme: #c2ffdb;
-  --fort: #24b96a;
-  --faible: #1e9c58;
-  --erreur: #ff8f6e;
-  --braise-txt: #5fe6c2;
-  --focus-ring: var(--encre);
-  --code-kw: #a7e0ac;
-  --code-str: #b7e8c0;
-  --code-num: #ffd0dc;
-  --code-cm: #cfe6d1;
-  --ok: #7dffa0;
-  --placeholder: #1e9c58;
-  --table-rule: #1c6b47;
-  --led-on: #35ff8a;
-  --led-warn: #ffd24a;
-  --led-off: #0d3b26;
-}
 
 /* The art face, shipped rather than hoped for.
 
@@ -123,7 +48,50 @@
 }
 
 :root {
-  /* Metrics shared by every theme. */
+  /* ----- The palette ------------------------------------------------------
+     The values of the one palette the site ships. They sit in the base of
+     `:root` and not in an override of another set, because a theme with one
+     variant is the base.
+     ---------------------------------------------------------------------- */
+  /* The page. Not pure black: a phosphor face is never truly black. */
+  --papier: #000a06;
+  /* The panel — one step up from the page, the way a window sits on a desk. */
+  --rouille: #03150c;
+  /* The rule. A drawn line, not a shadow. */
+  --grid: #14432f;
+  /* The accent. A green tube has one colour, and this is it. */
+  --braise: #00e5c0;
+  /* The text. */
+  --encre: #35ff8a;
+  /* The brightest text: headings, the cursor, the thing the eye lands on. */
+  --creme: #c2ffdb;
+  /* The secondary text: body copy inside a panel. */
+  --fort: #24b96a;
+  /* The faint text: dates, modes, labels that are metadata rather than
+     content. It used to be --grid, the rule colour — and a rule is a line,
+     not letters: at 1.5:1 the dates and the file modes were unreadable.
+     This is the same idea drawn with type: dimmer than the copy, but still
+     over 4.5:1: it measures 5.69:1 on the page. */
+  --faible: #1e9c58;
+  --erreur: #ff8f6e;
+  --braise-txt: #5fe6c2;
+  --focus-ring: var(--encre);
+  --code-kw: #a7e0ac;
+  --code-str: #b7e8c0;
+  --code-num: #ffd0dc;
+  --code-cm: #cfe6d1;
+  --ok: #7dffa0;
+  --placeholder: #1e9c58;
+  --table-rule: #1c6b47;
+
+  /* The lamps. Three states, three colours, and they are the only place the
+     site is allowed to use the lamp green and the error red: a signal lamp
+     says something a colour cannot be said any other way. */
+  --led-on: #35ff8a;
+  --led-warn: #ffd24a;
+  --led-off: #0d3b26;
+
+  /* The metrics of the site. */
   --filet: 1px;
   /* The heavy rule. It used to be three pixels, because the site was a
      print design with hard shadows under every panel. A terminal has one
@@ -254,14 +222,20 @@
   --bp-wide: 60rem;
   --bp-hero: 62rem;
 
+  /* The page transition. The tokens live here and not in the motion layer,
+     so that the site holds one block of custom properties and one place to
+     read them from. */
+  --vt-dur: 320ms;
+  --vt-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
   color-scheme: dark;
 }
 
-/* Text selection is the one color in the site that belongs to no theme
-   until this rule exists — the browser default blue on every page.
-   The page color goes on the accent, not the other way round: the accent
-   under the cream text measures 3.14:1 in phosphore and 1.95:1 in acidule,
-   and selected text is text the reader then has to read. */
+/* Text selection is the one color in the site that belongs to no part of
+   the palette until this rule exists — the browser default blue on every
+   page. The page color goes on the accent, not the other way round: the
+   page color on the accent measures 12.4:1, and selected text is text the
+   reader then has to read. */
 ::selection {
   background: var(--braise);
   color: var(--papier);
@@ -334,7 +308,8 @@ a:hover {
 
 /* Focus is the one place the accent never gets overridden: a visitor using a
    keyboard must always be able to see where they are. The ring uses its own
-   token because the accent is too close to the rust chrome to be seen on it. */
+   token because the chrome it is drawn on is the accent itself, and a ring
+   in the accent would vanish into it. */
 :focus-visible {
   outline: var(--trait) solid var(--focus-ring);
   outline-offset: 2px;

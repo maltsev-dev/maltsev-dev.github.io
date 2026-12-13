@@ -408,50 +408,6 @@
   flex-shrink: 0;
 }
 
-/* The theme list is a radio group. The selected theme has to look selected:
-   the state was carried by aria-checked alone, so the list read the same
-   whichever theme was on. The mark is filled instead of hollow, and the row
-   is tinted — the accent color carries the tint rather than the text, so
-   the label keeps the contrast it already had in every theme. */
-.dd-item[role='radio'] .fig::before {
-  content: '◆';
-}
-
-.dd-item[role='radio'][aria-checked='true'] .fig::before {
-  content: '●';
-}
-
-.dd-item[role='radio'][aria-checked='true'] .fig {
-  opacity: 1;
-}
-
-.dd-item[role='radio'][aria-checked='true'] {
-  background: color-mix(in srgb, var(--braise) 14%, transparent);
-}
-
-/* The hover has to survive the checked state. The tint above outranks the
-   plain `.dd-item:hover`, so without this the selected theme would be the
-   one row in the list that does not answer the pointer. The pair is the one
-   every other row uses — the page color on the accent: 4.81:1 in phosphore
-   and 8.34:1 in acidule. */
-.dd-item[role='radio'][aria-checked='true']:hover,
-.dd-item[role='radio'][aria-checked='true']:focus-visible {
-  background: var(--braise);
-  color: var(--papier);
-}
-
-.dd-sep {
-  height: var(--filet);
-  background: var(--grid);
-  margin: 0.35rem 0;
-}
-
-/* Nested submenu for themes. */
-.dropdown .dropdown {
-  left: calc(100% + 2px);
-  top: 0;
-}
-
 /* ----- Footer ------------------------------------------------------------
    One bar, on every page.
 
@@ -460,10 +416,9 @@
    under. On a long article it pushed the writing down the page, and the
    button in it repeated a call to action that was already on the page.
 
-   What is left is one line: who the site belongs to. --fort is the only
-   token that clears 4.5:1 on the accent panel in both ramps: --braise
-   is 2.2:1 on the phosphore panel and --encre 4.2:1, and the copyright is
-   small text.
+   What is left is one line: who the site belongs to. The copyright is
+   small text, and --fort is the token that carries it: it measures 7.4:1
+   on the panel the footer sits on.
    ---------------------------------------------------------------------- */
 .site-footer {
   margin-top: 3rem;
@@ -1084,9 +1039,8 @@
    --fort — a step *down* from the --encre the rest of the drawing is in, so
    the selected stage was the dimmest thing in the figure. On the tint it was
    also under the 4.5:1 floor: the tint is the accent at 26% over the panel,
-   and --fort on it measures 5.50:1 in phosphore and 4.43:1 in acidule.
-   --creme measures 10.29:1 and 10.03:1 on the same two grounds. A lit
-   panel, and the lit part of it is the stage. */
+   and --fort on it measures 3.97:1. --creme measures 8.99:1 on the same
+   ground. A lit panel, and the lit part of it is the stage. */
 .stack-zone.is-hot {
   background: color-mix(in srgb, var(--braise) 26%, transparent);
   color: var(--creme);
@@ -1679,14 +1633,12 @@
    is dropped, links are expanded so a printed CV is still usable.
    ---------------------------------------------------------------------- */
 @media print {
-  /* The print sheet needs its own ramp, not just a white body.
-     Printing a dark theme left the links at 2.03:1 and the block quotes at
-     1.25:1 on white paper — a printout that could not be read. These
-     overrides repeat the theme selectors so they outrank the ramps in
-     global.css, which sit earlier in the bundle. */
-  :root,
-  :root[data-theme='acidule'],
-  :root[data-theme='phosphore'] {
+  /* The print sheet needs its own palette, not just a white body.
+     Printing the dark palette left the links at 2.03:1 and the block quotes
+     at 1.25:1 on white paper — a printout that could not be read. These
+     overrides sit on `:root` and come after the palette of global.css in
+     the bundle, so they outrank it. */
+  :root {
     --papier: #ffffff;
     --encre: #1a1a1a;
     --fort: #1a1a1a;

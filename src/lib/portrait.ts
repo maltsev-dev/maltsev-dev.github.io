@@ -8,10 +8,10 @@
  *
  * Two things are different, and only because the site needs them to be. The
  * ground is transparent, so the panel the picture sits in shows through it
- * and the theme's colour is the colour of the page. And the colour the tool
- * draws its single-colour mode in — a greenish white, hard-coded in its
- * shader — is a uniform here, so the theme can hand it the colour of the
- * theme.
+ * and the colour of the page is the colour of the ground. And the colour the
+ * tool draws its single-colour mode in — a greenish white, hard-coded in its
+ * shader — is a uniform here, so the page can hand it the colour of the
+ * palette.
  *
  * The picture itself is the tool's: the same photograph, the same height
  * map, the same rules for which character stands where. The grid of the

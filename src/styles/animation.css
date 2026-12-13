@@ -312,11 +312,6 @@
   navigation: auto;
 }
 
-:root {
-  --vt-dur: 320ms;
-  --vt-ease: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 .menu-bar {
   view-transition-name: site-header;
 }

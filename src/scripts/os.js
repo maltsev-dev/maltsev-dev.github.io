@@ -1,12 +1,8 @@
-// Site chrome: theme switching, scroll reveal, contact form.
+// Site chrome: scroll reveal, contact form.
 // No framework — everything here is a DOM effect on pre-rendered HTML.
-
-import { RAMPS, THEMES, resolveRamp, themeColor } from '../data/themes';
 
 (function () {
   'use strict';
-
-  var html = document.documentElement;
 
   // ---- Reduced motion ----------------------------------------------------
   // Read once at startup. Every animated effect below checks it rather than
@@ -49,17 +45,10 @@ import { RAMPS, THEMES, resolveRamp, themeColor } from '../data/themes';
       ['BIOS', 'MaltsevOS 4.2'],
       ['CPU', 'forward deployed engineer'],
       ['MODE', 'static / no runtime'],
-      ['PHOSPHOR', html.dataset.theme || 'acidule'],
+      ['PHOSPHOR', 'p1-green'],
       ['TTY', 'vt220 — 80x24'],
       ['BUILD', year],
     ];
-
-    // The phosphor line names the tube, not the ramp id: the reader picked
-    // "P1 amber" in the picker and the boot screen should say the same thing.
-    var bootTheme = THEMES.find(function (t) {
-      return t.id === html.dataset.theme;
-    });
-    if (bootTheme) script[3][1] = bootTheme.phosphor;
 
     overlay.hidden = false;
     lockScroll();
@@ -434,45 +423,15 @@ import { RAMPS, THEMES, resolveRamp, themeColor } from '../data/themes';
   })();
 
   // ---- Menus --------------------------------------------------------------
-  // Click to open, click outside or Escape to close. Number keys 1..9 jump to
-  // the matching file, matching the shortcuts shown in the dropdown.
+  // Click to open, click outside or Escape to close.
   (function menus() {
     var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
-
-    // The theme ramp that is actually on the page, the ramps the OS resolves
-    // to, and the chrome color of each one — all of it comes from
-    // src/data/themes.ts. The list used to be written out here as well as in
-    // the picker and in the boot script in the head: three copies of the same
-    // names, free to drift apart.
-
-    var lightQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     // The button whose panel is open. Escape gives the focus back to it: the
     // panel holds links, so the reader could be inside it when it closed, and
     // a hidden element cannot keep the focus — the browser dropped it on
     // <body> and the reader lost their place in the page.
     var openBtn = null;
-
-    function resolve(id) {
-      return resolveRamp(id, lightQuery.matches);
-    }
-
-    function applyThemeColor(ramp) {
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (!meta) return;
-      // The token is the source of truth: it is defined per ramp in the
-      // stylesheet, so it cannot drift from the page it is describing.
-      var value = '';
-      try {
-        value = window
-          .getComputedStyle(document.documentElement)
-          .getPropertyValue('--theme-color')
-          .trim();
-      } catch (e) {
-        /* computed style unavailable — the fallback below stands */
-      }
-      meta.setAttribute('content', value || themeColor(ramp));
-    }
 
     /**
      * Close every panel except `except`.
@@ -522,16 +481,6 @@ import { RAMPS, THEMES, resolveRamp, themeColor } from '../data/themes';
       closeAll(null, true);
     });
 
-    // Theme + action items live inside the System dropdown.
-    document.querySelectorAll('[data-set-theme]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        setTheme(b.dataset.setTheme);
-        // The panel closes under the button that was just pressed, so the
-        // focus goes back to the trigger rather than to the top of the page.
-        closeAll(null, true);
-      });
-    });
-
     document.querySelectorAll('[data-action]').forEach(function (b) {
       b.addEventListener('click', function () {
         var action = b.dataset.action;
@@ -545,130 +494,6 @@ import { RAMPS, THEMES, resolveRamp, themeColor } from '../data/themes';
       });
     });
 
-    /**
-     * Apply a theme.
-     *
-     * `id` is what the reader picked: one of the two ramps, or `system`.
-     * `system` is stored as itself and resolved to a ramp for the page, so
-     * the choice survives a visit to another page and still follows the OS.
-     */
-    function setTheme(id) {
-      var ramp = resolve(id);
-      html.dataset.theme = ramp;
-      try {
-        localStorage.setItem('theme', id);
-      } catch (e) {
-        /* storage blocked — the theme still applies for this page view */
-      }
-      document.querySelectorAll('[data-set-theme]').forEach(function (b) {
-        b.setAttribute('aria-checked', b.dataset.setTheme === id ? 'true' : 'false');
-      });
-      syncRadios();
-      applyThemeColor(ramp);
-    }
-
-    // The OS changes its mind while the page is open: follow it.
-    var onSystemChange = function () {
-      var current = null;
-      try {
-        current = localStorage.getItem('theme');
-      } catch (e) {
-        /* storage blocked — nothing to follow */
-      }
-      if (current === 'system') setTheme('system');
-    };
-    if (lightQuery.addEventListener) {
-      lightQuery.addEventListener('change', onSystemChange);
-    } else if (lightQuery.addListener) {
-      lightQuery.addListener(onSystemChange);
-    }
-
-    // The themes are one of several, so the group behaves like the radio
-    // group its markup now says it is: the arrow keys move between the themes
-    // and pick one, and only the selected one is in the tab order. Tab used to
-    // walk through all three before reaching the llms.txt link under them.
-    var themeRadios = Array.prototype.slice.call(
-      document.querySelectorAll('[data-theme-group] [role="radio"]')
-    );
-
-    function syncRadios() {
-      var checked = null;
-      themeRadios.forEach(function (r) {
-        var on = r.getAttribute('aria-checked') === 'true';
-        r.tabIndex = on ? 0 : -1;
-        if (on) checked = r;
-      });
-      // Nothing is selected — the first radio takes the tab stop so the group
-      // is still reachable.
-      if (!checked && themeRadios.length) themeRadios[0].tabIndex = 0;
-    }
-
-    syncRadios();
-
-    // The stored choice can be `system`, which the boot script in the head
-    // cannot resolve — it only knows the ramps — so the theme is applied
-    // here as well, and the radio state follows the stored choice.
-    var stored = null;
-    try {
-      stored = localStorage.getItem('theme');
-    } catch (e) {
-      /* storage blocked — the default ramp stands */
-    }
-    if (stored && (RAMPS.indexOf(stored) !== -1 || stored === 'system')) {
-      setTheme(stored);
-    } else {
-      // Nothing usable stored: the page is on the ramp it booted with, and
-      // the radio group has to say which one that is. `system` is not a
-      // ramp, so if the page booted on it, it is resolved here.
-      //
-      // A stored theme that no longer exists — the paper ramp was removed —
-      // is dropped rather than left to fail on every pageview.
-      if (stored) {
-        try {
-          localStorage.removeItem('theme');
-        } catch (e) {
-          /* storage blocked — the stale value stays, and keeps failing */
-        }
-      }
-      var boot = html.dataset.theme;
-      if (boot === 'system') boot = resolve('system');
-      html.dataset.theme = boot;
-      document.querySelectorAll('[data-set-theme]').forEach(function (b) {
-        b.setAttribute(
-          'aria-checked',
-          b.dataset.setTheme === boot ? 'true' : 'false'
-        );
-      });
-      syncRadios();
-      applyThemeColor(boot);
-    }
-
-    var themeGroup = document.querySelector('[data-theme-group]');
-    if (themeGroup) {
-      themeGroup.addEventListener('keydown', function (e) {
-        var i = themeRadios.indexOf(document.activeElement);
-        if (i < 0) return;
-
-        var next = null;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-          next = themeRadios[(i + 1) % themeRadios.length];
-        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-          next = themeRadios[(i - 1 + themeRadios.length) % themeRadios.length];
-        } else if (e.key === 'Home') {
-          next = themeRadios[0];
-        } else if (e.key === 'End') {
-          next = themeRadios[themeRadios.length - 1];
-        }
-        if (!next) return;
-
-        e.preventDefault();
-        // Choosing with the keyboard must not close the dropdown: the visitor
-        // is picking between the themes, and the menu closing after the
-        // first arrow press would take the others away.
-        setTheme(next.dataset.setTheme);
-        next.focus();
-      });
-    }
   })();
 
   // ---- Scroll-linked effects ---------------------------------------------

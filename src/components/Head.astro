@@ -1,13 +1,5 @@
 ---
 import { graph } from '../lib/schema';
-import {
-  DEFAULT_RAMP,
-  SYSTEM_DARK,
-  SYSTEM_LIGHT,
-  THEMES,
-  resolveRamp,
-  themeColor,
-} from '../data/themes';
 
 interface Props {
   title?: string;
@@ -68,8 +60,8 @@ const jsonLd = graph(siteUrl, schema);
   was the heaviest page on the site.
 
   Splitting the head out lets a second layout — the one the error page
-  uses — carry the same metadata, the same canonical, the same social card
-  and the same theme bootstrap without any of the chrome.
+  uses — carry the same metadata, the same canonical and the same social
+  card without any of the chrome.
 -->
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -121,59 +113,12 @@ const jsonLd = graph(siteUrl, schema);
 <script type="application/ld+json" set:html={jsonLd} />
 
 <!--
-  The browser chrome color. It has to be declared *before* the bootstrap
-  script below, not after: the script looks the tag up and rewrites it to
-  the stored theme's color, and a tag that does not exist yet cannot be
-  found — so the meta stayed on the dark default no matter which theme the
-  visitor had chosen.
+  The colour of the browser chrome — the bar the browser paints around the
+  page. The site ships one palette, so the colour is a constant: it is the
+  ground of the palette of global.css, and the browser cannot read a custom
+  property out of a stylesheet.
 -->
-<meta name="theme-color" content={themeColor(DEFAULT_RAMP)} />
-
-<!--
-  Theme must be resolved before first paint, otherwise a visitor on a dark
-  theme sees the default ramp and then a jump. Render-blocking and
-  dependency-free; keep in sync with the ramps in global.css.
-
-  The stored value can be `system` — the reader asked the site to follow the
-  operating system. The script resolves it here, before the first paint,
-  because the page cannot render one ramp and then jump to the other: the
-  flash is the whole point of the ramp being wrong for a moment. The two
-  ramps it resolves to come from src/data/themes.ts, so this script cannot
-  name a ramp the stylesheet does not define.
-
-  define:vars serializes the value to a string, so it has to be parsed back
-  into an object before use — `hasOwnProperty` against a string is always
-  false, which silently reset the stored theme on every navigation.
--->
-<script is:inline define:vars={{ themes: JSON.stringify(THEMES), system: JSON.stringify({
-  light: SYSTEM_LIGHT, dark: SYSTEM_DARK,
-}) }}>
-  (function () {
-    try {
-      var list = JSON.parse(themes);
-      var sys = JSON.parse(system);
-      var id = localStorage.getItem('theme');
-      if (!id) return;
-
-      var ramp = id;
-      if (id === 'system') {
-        var light = window.matchMedia
-          && window.matchMedia('(prefers-color-scheme: light)').matches;
-        ramp = light ? sys.light : sys.dark;
-      }
-
-      var found = null;
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === ramp) { found = list[i]; break; }
-      }
-      if (!found) return;
-
-      document.documentElement.dataset.theme = ramp;
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', found.color);
-    } catch (e) { /* storage blocked — the default ramp stands */ }
-  })();
-</script>
+<meta name="theme-color" content="#000a06" />
 
 <!--
   Reveal targets start at opacity 0 and are un-hidden by JS. Without this,

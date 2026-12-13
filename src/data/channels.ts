@@ -9,8 +9,8 @@
  *
  * The values live here once. The header renders the file, the contact block of
  * the profile renders the same file, and the schema of a page reads the mail
- * from it. The project keeps one source per value, the way `themes.ts` keeps
- * the ramps and `skills.ts` keeps the toolkit.
+ * from it. The project keeps one source per value, the way `skills.ts` keeps
+ * the toolkit.
  */
 
 /** A way to reach the author. */

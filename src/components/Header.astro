@@ -1,17 +1,9 @@
 ---
-import { DEFAULT_RAMP, THEMES } from '../data/themes';
-
 interface Props {
   currentPath: string;
 }
 
 const { currentPath } = Astro.props;
-
-// The theme list lives in src/data/themes.ts, together with the ramps the
-// stylesheet defines and the chrome color of each one. It used to be
-// written out here as well as in the boot script in the head and in the
-// table of ramps in os.js — three copies of the same names, free to
-// drift apart.
 
 /**
  * The pages, in the order they are meant to be read.
@@ -172,42 +164,11 @@ const isActive = (href: string) => currentPath.startsWith(href);
       </nav>
 
       <div class="menu">
-        <button class="menu-btn" data-menu="system" aria-expanded="false" aria-controls="menu-system">
-          system <span class="caret" aria-hidden="true">▾</span>
+        <button class="menu-btn" data-menu="agents" aria-expanded="false" aria-controls="menu-agents">
+          agent map <span class="caret" aria-hidden="true">▾</span>
         </button>
-        <div class="dropdown dropdown-right" id="menu-system" data-panel="system" hidden>
-          <p class="dropdown-title" id="theme-group-label">Phosphor</p>
-          <!--
-            The themes are one of several, so they are a radio group and not a
-            row of buttons. The role used to be `menuitemradio` inside a panel
-            with no `menu` role, which left a screen reader announcing a menu
-            item radio that belonged to no menu, and the panel's own `menu` role
-            would have implied arrow-key navigation that was not implemented.
-            `radio` in a `radiogroup` says exactly what this is; os.js gives the
-            group the arrow-key behavior that goes with it.
-          -->
-          <div role="radiogroup" aria-labelledby="theme-group-label" data-theme-group>
-            {
-              THEMES.map((theme) => (
-                <button
-                  class="dd-item"
-                  data-set-theme={theme.id}
-                  role="radio"
-                  aria-checked={theme.id === DEFAULT_RAMP ? 'true' : 'false'}
-                  tabindex={theme.id === DEFAULT_RAMP ? '0' : '-1'}
-                >
-                  {/* The glyph is drawn by CSS so the selected theme can show a
-                      filled mark instead of the hollow one. */}
-                  <span class="fig" aria-hidden="true" />
-                  <span>
-                    {theme.label}
-                    <span class="desc">{theme.desc}</span>
-                  </span>
-                </button>
-              ))
-            }
-          </div>
-          <div class="dd-sep"></div>
+        <div class="dropdown dropdown-right" id="menu-agents" data-panel="agents" hidden>
+          <p class="dropdown-title">Agent map</p>
           <a class="dd-item" href="/llms.txt">
             <span class="fig" aria-hidden="true">≡</span>
             <span>

@@ -19,7 +19,7 @@ const { title, description, image, imageAlt, type, schema } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="acidule">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,11 +43,10 @@ const { title, description, image, imageAlt, type, schema } = Astro.props;
     dialogs, and the markup of all of it — 26 KB of HTML and 13 KB of CSS
     gzipped for a page that says four words.
 
-    This layout carries the same head — the same canonical, the same social
-    card, the same theme bootstrap — and nothing else. `animation.css` stays
-    because the `.btn` base rule lives there and the error page has buttons;
-    `os.css` and `skills.css` stay out because the error page has no chrome
-    to style.
+    This layout carries the same head — the same canonical and the same
+    social card — and nothing else. `animation.css` stays because the `.btn`
+    base rule lives there and the error page has buttons; `os.css` and
+    `skills.css` stay out because the error page has no chrome to style.
   -->
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

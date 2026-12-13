@@ -3,13 +3,11 @@
  *
  * The picture itself is the tool's own — its shaders, its points, its loop,
  * its drag. All this file does is tell it what colour to draw in, because
- * the site has two themes and a picture drawn for one of them is wrong on
- * the other.
+ * the colour of the picture has to be the colour of the page.
  *
- * The two terminal themes draw the picture in their own colour: an amber
- * tube has one colour and a green one has one colour, and the tool's
- * single-colour mode is exactly that — one colour, with the tone of the
- * photograph carried by how bright it is.
+ * The site ships one palette, so the picture is drawn once, in the colour
+ * of that palette: the tool's single-colour mode is exactly that — one
+ * colour, with the tone of the photograph carried by how bright it is.
  */
 import { createPortrait } from '../lib/portrait';
 import {
@@ -63,10 +61,11 @@ function rgb(value) {
 const SOFT = 0.68;
 
 /**
- * The colour of the picture, for the theme that is on.
+ * The colour of the picture.
  *
- * The terminal themes draw the picture in their own brightest colour, the
- * way an amber tube draws everything in amber.
+ * The palette of the page decides it: the picture is drawn in the brightest
+ * text colour of the site over the ground of the page, the way a tube draws
+ * everything in its own colour.
  */
 function colours() {
   const style = getComputedStyle(document.documentElement);
@@ -84,33 +83,20 @@ function start() {
   const canvas = document.querySelector('[data-portrait]');
   if (!canvas) return;
 
-  const theme = colours();
-
+  const paint = colours();
 
   createPortrait({
     canvas,
     picture: PORTRAIT_PICTURE,
     height: PORTRAIT_HEIGHT,
     font: fontStack(),
-    mono: theme.mono,
-    ink: theme.ink,
-    ground: theme.ground,
-    weight: theme.weight,
-    soft: theme.soft,
+    mono: paint.mono,
+    ink: paint.ink,
+    ground: paint.ground,
+    weight: paint.weight,
+    soft: paint.soft,
   })
     .then((portrait) => {
-      /* The theme changes the colour the picture is drawn in. */
-      new MutationObserver(() => {
-        const next = colours();
-        portrait.mono(next.mono);
-        portrait.ink(next.ink);
-        portrait.ground(next.ground);
-        portrait.weight(next.weight);
-      }).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-theme'],
-      });
-
       /*
         The face is a web font, and a sheet of glyphs drawn in a font that
         has not arrived yet is a sheet of the wrong characters. The picture
