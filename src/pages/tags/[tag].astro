@@ -6,6 +6,7 @@ import { isShort, readingTime } from '../../lib/summarize';
 import { formatDateShort } from '../../data/dates';
 import { topicFor } from '../../data/topics';
 import { displayTitle } from '../../lib/text';
+import '../../styles/document.css';
 
 /**
  * One page per tag.
@@ -132,18 +133,6 @@ const rows = posts.map((post) => {
 </Base>
 
 <style>
-  /* ----- The headings ------------------------------------------------------
-     A document page sets its headings in the sans face. The terminal motif
-     stays on the home page and in the posts, and the other pages must not
-     read as terminal output: the face of a heading is the one difference
-     between the two modes. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-ui);
-  }
-
   /* ----- The page column ---------------------------------------------------
      One width for the whole page. The list takes it, so the list starts at
      the left edge of the column and ends at the right edge of it.

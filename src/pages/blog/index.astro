@@ -6,6 +6,7 @@ import { tagSlug, tagLabel } from '../../lib/tags';
 import { describe, isShort, readingTime, MAX_DESCRIPTION } from '../../lib/summarize';
 import { formatDateShort } from '../../data/dates';
 import { displayTitle } from '../../lib/text';
+import '../../styles/document.css';
 
 const posts = (await getCollection('posts')).sort((a, b) =>
   (b.data.date ?? '').localeCompare(a.data.date ?? '')
@@ -222,7 +223,7 @@ const cards = posts.map((post) => {
                 <button
                   class="filter-chip filter-chip--tag"
                   type="button"
-                  data-tag={tag}
+                  data-tag={tagSlug(tag)}
                   aria-pressed="false"
                 >
                   {TAG_NAMES[tag] ?? tagLabel(tag)}
@@ -286,18 +287,6 @@ const cards = posts.map((post) => {
 </Base>
 
 <style>
-  /* ----- The headings ------------------------------------------------------
-     A document page sets its headings in the sans face. The terminal motif
-     stays on the home page and in the posts, and the other pages must not
-     read as terminal output: the face of a heading is the one difference
-     between the two modes. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-ui);
-  }
-
   /* ----- The page column ---------------------------------------------------
      One width for the whole page. The list and the filter take it, so they
      start at the left edge of the column and end at the right edge of it.

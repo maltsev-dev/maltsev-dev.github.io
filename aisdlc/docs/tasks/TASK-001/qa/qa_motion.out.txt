@@ -7,6 +7,6 @@ OK the block of the reduced motion turns the glitch off
 OK the block of the reduced motion holds no rule for the scanline drift
 OK the block of the reduced motion holds no rule for the CRT layer
 OK the block of the reduced motion holds no rule for the boot overlay
-OK the block of the reduced motion is last in the cascade of _astro/about.rHZ5g1Un.css
+OK the block of the reduced motion is last in the cascade of _astro/about.ce5UxoCd.css
 OK every page holds the noscript block that resets the reveal
 PASS the motion of the site holds

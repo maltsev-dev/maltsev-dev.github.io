@@ -1,0 +1,26 @@
+/* ==========================================================================
+   The document pages
+
+   The site has two modes. A terminal page — the home page and the posts —
+   keeps the motif of the machine: the frames, the listings, the drawings.
+   A document page — the profile, the writing index, the tag pages and the
+   error page — reads as a document instead.
+
+   The face of a heading is the one difference between the two modes, and
+   this file holds it. The rule was written out in four pages, and four
+   copies of one rule drift apart; the pages import it here the way the
+   career page imported the stylesheet of the toolkit.
+   ========================================================================== */
+
+/* ----- The headings ------------------------------------------------------
+   A document page sets its headings in the sans face. The terminal motif
+   stays on the home page and in the posts, and the other pages must not read
+   as terminal output: the face of a heading is the one difference between the
+   two modes.
+   ---------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-ui);
+}

@@ -15,4 +15,5 @@ OK the home page holds 4 counters
 OK the home page holds 3 pillars
 OK the home page holds the portrait
 OK the home page holds the architecture figure
+OK every page that hides its content loads the script that shows it
 PASS every page holds its content in the HTML

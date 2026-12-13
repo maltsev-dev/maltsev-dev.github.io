@@ -33,6 +33,10 @@ export const AUTHOR = {
  *
  * It is re-exported here because the structured data of a page reads it, and
  * the pages that show the channels read the same file.
+ *
+ * The list above names the files that are gone: the footer, the engagements
+ * page and the dialog that opened the mail client. It is left as the record
+ * of where the address used to live.
  */
 export { CONTACT_EMAIL };
 

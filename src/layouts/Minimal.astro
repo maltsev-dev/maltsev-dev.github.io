@@ -1,7 +1,6 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
-import '../styles/animation.css';
 import Head from '../components/Head.astro';
 
 interface Props {
@@ -44,9 +43,10 @@ const { title, description, image, imageAlt, type, schema } = Astro.props;
     gzipped for a page that says four words.
 
     This layout carries the same head — the same canonical and the same
-    social card — and nothing else. `animation.css` stays because the `.btn`
-    base rule lives there and the error page has buttons; `os.css` and
-    `skills.css` stay out because the error page has no chrome to style.
+    social card — and nothing else. The motion layer, `os.css` and
+    `skills.css` stay out: the error page has no chrome to style, no button
+    and no animation, and a page that says four words should not carry the
+    styles of a page that says four thousand.
   -->
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

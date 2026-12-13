@@ -7,6 +7,7 @@ import { STOPS, period } from '../data/stops';
 import { SKILL_TIERS } from '../data/skills';
 import { yearsOfExperience, SKILL_COUNT } from '../lib/profile';
 import { CHANNELS, RESUME, CONTACT_EMAIL, isOutside } from '../data/channels';
+import '../styles/document.css';
 
 /*
   The records of the work. The two pages that leave the menu come here: the
@@ -184,7 +185,7 @@ const BLOCKS = [
     </section>
 
     <!--
-      The index of the blocks. Seven blocks on a page this long need a way
+      The index of the blocks. Six blocks on a page this long need a way
       in: a reader who came for the contact should not have to read the
       method to find it.
     -->
@@ -499,18 +500,6 @@ const BLOCKS = [
 <style>
   /* Everything here is scoped to this page, so it lives with the page rather
      than in os.css. The tokens are the site's; only the arrangement is new. */
-
-  /* ----- The headings ------------------------------------------------------
-     A document page sets its headings in the sans face. The terminal motif
-     stays on the home page and in the posts, and the other pages must not
-     read as terminal output: the face of a heading is the one difference
-     between the two modes. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-ui);
-  }
 
   /* The shared section heading draws a terminal mark in front of itself: the
      `▌` says "the terminal marked this line". This page is not a terminal,

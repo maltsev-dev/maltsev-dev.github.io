@@ -1,5 +1,6 @@
 ---
 import Minimal from '../layouts/Minimal.astro';
+import '../styles/document.css';
 
 /**
  * The places a reader can go from here.
@@ -30,20 +31,20 @@ const PLACES = [
   description="That page is not here. The link may be old, or the page may have moved."
 >
   <section class="notfound">
-    <p class="eyebrow" data-reveal>Error 404</p>
-    <h1 data-reveal data-reveal-delay="60">That page is not here</h1>
+    <p class="eyebrow">Error 404</p>
+    <h1>That page is not here</h1>
 
-    <p class="notfound-path" data-reveal data-reveal-delay="100">
+    <p class="notfound-path">
       <span class="notfound-path-label">You asked for</span>
       <span class="notfound-path-value" data-path>this address</span>
     </p>
 
-    <p class="notfound-note" data-reveal data-reveal-delay="140">
+    <p class="notfound-note">
       The link may be old, or the page may have moved. The main pages of the
       site are listed below.
     </p>
 
-    <ul class="places" data-reveal data-reveal-delay="180">
+    <ul class="places">
       {
         PLACES.map((place) => (
           <li class="place">
@@ -78,18 +79,6 @@ const PLACES = [
 </Minimal>
 
 <style>
-  /* ----- The headings ------------------------------------------------------
-     A document page sets its headings in the sans face. The terminal motif
-     stays on the home page and in the posts, and the other pages must not
-     read as terminal output: the face of a heading is the one difference
-     between the two modes. */
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-ui);
-  }
-
   /* ----- The page ---------------------------------------------------------
      The one page a reader lands on by accident has nothing to line up with:
      it is a signpost, not a document. So it stands in the middle of the

@@ -255,6 +255,34 @@ def check(build):
         ok = False
         lines.append("FAIL index.html is missing from the build")
 
+    # A page that hides its content behind the reveal must be a page that
+    # loads the script that un-hides it. The error page ships no site script,
+    # so a `data-reveal` there leaves the whole page at opacity zero for every
+    # visitor with JavaScript on.
+    #
+    # The site script reaches the page as a bundled module, so the marker is
+    # the module of the layout, not the name of the file.
+    #
+    # The attribute is looked for in the markup and not in the text: the
+    # `noscript` block of the head names the selector to reset it, and every
+    # page holds that name.
+    REVEAL = re.compile(r"<[a-zA-Z][^>]*\sdata-reveal")
+    hidden = []
+    for path in sorted(build.rglob("*.html")):
+        html = path.read_text(encoding="utf-8", errors="replace")
+        if not REVEAL.search(html):
+            continue
+        if "Base.astro_astro_type_script" in html:
+            continue
+        hidden.append(path.relative_to(build).as_posix())
+    if hidden:
+        ok = False
+        lines.append(f"FAIL {len(hidden)} page(s) hide their content and load no script:")
+        for name in hidden[:10]:
+            lines.append(f"  {name}")
+    else:
+        lines.append("OK every page that hides its content loads the script that shows it")
+
     return lines, ok
 
 

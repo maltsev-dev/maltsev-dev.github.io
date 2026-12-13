@@ -533,45 +533,6 @@
   color: var(--braise);
 }
 
-/* ----- The tree ----------------------------------------------------------
-   A file tree: a connector on each leaf, drawn with the box-drawing
-   characters themselves.
-
-   There is no rule drawn with CSS: the vertical stroke of `├` runs the
-   whole height of its cell, so one connector per leaf stacks into one
-   continuous line — the same way a terminal draws a tree. The last leaf
-   gets `└`, which closes the line at the bottom. The connectors are set in
-   the art face, because the box-drawing glyphs have to come from a face with
-   one advance width, or the line breaks up.
-
-   The list itself is the tree — one level of branch, with the leaves in it.
-   ---------------------------------------------------------------------- */
-.tree {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 2ch;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  line-height: 1.7;
-  color: var(--fort);
-}
-
-.tree li {
-  position: relative;
-}
-
-.tree li::before {
-  content: '├─';
-  position: absolute;
-  left: -2ch;
-  color: color-mix(in srgb, var(--fort) 55%, transparent);
-  font-family: var(--font-art);
-}
-
-.tree li:last-child::before {
-  content: '└─';
-}
-
 /* ----- The banner --------------------------------------------------------
    The big block letters. They are drawn with block elements, so they come
    from the art face and the columns line up exactly.
