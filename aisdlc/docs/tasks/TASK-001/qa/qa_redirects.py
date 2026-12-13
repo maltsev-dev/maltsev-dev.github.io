@@ -34,10 +34,14 @@ def target_of(url):
 
     The site names its pages with a trailing slash and its fragments with a
     slash before them, so the canonical of the site and the address of a
-    link are read the same way.
+    link are read the same way. The host comes off too: the canonical of a
+    page is an absolute address, and the address of a link is a path.
     """
     url = url.split("#", 1)
     path = url[0].rstrip("/")
+    if "://" in path:
+        path = path.split("://", 1)[1]
+        path = "/" + path.split("/", 1)[1] if "/" in path else "/"
     fragment = url[1] if len(url) > 1 else ""
     if fragment:
         return f"{path}/#{fragment}"

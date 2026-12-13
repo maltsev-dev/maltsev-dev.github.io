@@ -20,10 +20,15 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  // The contact page is gone; its URL is the one people have bookmarked and
-  // linked to, so it lands on the profile instead of a 404.
+  // The pages that left the menu. Their addresses are the ones people have
+  // bookmarked and linked to, and the records they held now sit in the
+  // profile, so each address lands on the block that holds them instead of a
+  // 404. The contact page is one of them: the contact block of the profile is
+  // where a visitor writes now.
   redirects: {
-    '/contact': '/about',
+    '/contact': '/about/#contact',
+    '/projects': '/about/#projects',
+    '/experience': '/about/#experience',
   },
   integrations: [mdx()],
   // Code blocks ship with the Shiki palette as CSS variables, and the
