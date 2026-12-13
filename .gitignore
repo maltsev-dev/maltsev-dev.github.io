@@ -50,6 +50,9 @@ CLAUDE.md
 /docs/architecture/
 /aisdlc/docs/tasks/*/[0-9][0-9]-*.md
 /aisdlc/docs/tasks/*/state.json
+# The worktree that holds the base commit. The research of the task names the
+# lines of that commit, so the sources it describes stay on disk.
+/aisdlc/docs/tasks/*/base/
 
 # Secrets and logs
 .env
