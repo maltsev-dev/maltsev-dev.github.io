@@ -192,10 +192,15 @@ def check(build):
             continue
         ok = check_document(path, build, lines) and ok
 
+    # The error page is emitted as `404.html`, the file GitHub Pages serves
+    # for every missing address. The build also writes a directory of the
+    # same name when the route asks for one, so both are read.
     error = build / "404" / "index.html"
     if not error.exists():
+        error = build / "404.html"
+    if not error.exists():
         ok = False
-        lines.append("FAIL 404/index.html is missing from the build")
+        lines.append("FAIL the error page is missing from the build")
     else:
         ok = check_document(error, build, lines) and ok
         html = error.read_text(encoding="utf-8", errors="replace")
@@ -206,10 +211,10 @@ def check(build):
         ]
         prints = [body for body in scripts if "pathname" in body and "data-path" in body]
         if prints:
-            lines.append("OK 404/index.html holds the inline script that prints the path")
+            lines.append("OK the error page holds the inline script that prints the path")
         else:
             ok = False
-            lines.append("FAIL 404/index.html holds no inline script that prints the path")
+            lines.append("FAIL the error page holds no inline script that prints the path")
 
     return lines, ok
 

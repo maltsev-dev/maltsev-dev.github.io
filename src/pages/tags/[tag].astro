@@ -84,111 +84,44 @@ const rows = posts.map((post) => {
   <!--
     A tag is a query, so the page is a query.
 
-    The index is `ls -la` over the whole directory; a tag is one file
-    argument narrowed down. So this is the same machine with a `grep` on
-    it: the same window, the same listing, the same rows. The reader who
-    arrives here from a chip in a listing learns one shape and sees it
-    again.
-
-    The wrapper sets the width of every window on the page once, so they all
-    start at the same x and end at the same x.
+    The index is the whole directory; a tag is one subject narrowed down. So
+    this is the same document with a filter on it: the same rows, the same
+    shape. The reader who arrives here from a chip in a listing learns one
+    shape and sees it again.
   -->
   <div class="page-col">
     <section class="hero">
-      <span class="eyebrow" data-reveal><span class="pulse-dot"></span>Tag</span>
-      <h1 data-reveal data-reveal-delay="60">{label}</h1>
-
-      <p class="tty-prompt" data-reveal data-reveal-delay="100">
-        <span class="who">root</span><span class="sep">@</span><span
-          >amaltsev</span
-        ><span class="sep">:</span><span class="path">~/blog</span><span
-          class="sep"
-          >$</span
-        >
-        <span class="tty-cmd">grep -l "{slug}" -r ~/blog</span>
-      </p>
+      <span class="eyebrow" data-reveal>Tag</span>
+      <h1 data-reveal data-reveal-delay="60">Posts on {label}</h1>
 
       <p class="lede" data-reveal data-reveal-delay="120">
-        {posts.length} {posts.length === 1 ? 'post' : 'posts'} on {label}.
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'}, newest first.
       </p>
     </section>
 
     <section class="section">
-      <div class="tty tty-fit tty-tag" data-reveal>
-        <div class="tty-bar">
-          <span class="tty-leds" aria-hidden="true">
-            <i class="led led-on"></i>
-            <i class="led led-off"></i>
-            <i class="led led-off"></i>
-          </span>
-          <span class="tty-title">~/blog</span>
-        </div>
-
-        <div class="tty-body">
-          <p class="tty-prompt tty-cmd-line">
-            <span class="who">root</span><span class="sep">@</span><span
-              >amaltsev</span
-            ><span class="sep">:</span><span class="path">~/blog</span><span
-              class="sep"
-              >$</span
+      <div class="post-list" data-reveal>
+        {
+          rows.map((post, i) => (
+            <article
+              class="post-row"
+              data-reveal
+              data-reveal-delay={Math.min(i, 8) * 30}
             >
-            <span class="tty-cmd">grep -l "{slug}" -r ~/blog</span>
-          </p>
-
-          <div class="ls ls-posts">
-            <div class="ls-row ls-head ls-row--post">
-              <span class="ls-date">date</span>
-              <span class="ls-size">min</span>
-              <span class="ls-topic">topic</span>
-              <span class="ls-name">name</span>
-            </div>
-
-            {
-              rows.map((post, i) => (
-                <article
-                  class="post-row"
-                  data-reveal
-                  data-reveal-delay={Math.min(i, 8) * 30}
-                >
-                  <h3 class="post-title">
-                    <span class="ls-row ls-row--post">
-                      <span class="ls-date">
-                        <time datetime={post.iso}>{post.date}</time>
-                      </span>
-                      <span class="ls-size">{post.minutes}m</span>
-                      <span class="ls-topic">{post.topicShort}</span>
-                      <span class="ls-name">
-                        <a href={post.href}>{post.title}</a>
-                        {post.short && <span class="card-flag">note</span>}
-                      </span>
-                    </span>
-                  </h3>
-                </article>
-              ))
-            }
-          </div>
-
-          <!--
-            The count of the matches is in the lede above. The window says
-            what grep printed, and grep printed the files.
-          -->
-          <hr class="tty-rule" />
-
-          <p class="tty-prompt tty-cmd-line">
-            <span class="who">root</span><span class="sep">@</span><span
-              >amaltsev</span
-            ><span class="sep">:</span><span class="path">~/blog</span><span
-              class="sep"
-              >$</span
-            >
-            <span class="tty-cmd">cd ~/blog &amp;&amp; ls -la</span>
-          </p>
-
-          <p class="tag-close">
-            The whole directory is one click away. Every post, filed by
-            subject.
-          </p>
-        </div>
+              <h3 class="post-title">
+                <a href={post.href}>{post.title}</a>
+                {post.short && <span class="post-flag">note</span>}
+              </h3>
+              <p class="post-meta">
+                <time datetime={post.iso}>{post.date}</time>
+                <span class="post-sep" aria-hidden="true">·</span>
+                <span>{post.minutes} min</span>
+                <span class="post-sep" aria-hidden="true">·</span>
+                <span class="post-topic">{post.topicShort}</span>
+              </p>
+            </article>
+          ))
+        }
       </div>
 
       <p class="tag-back">
@@ -212,23 +145,77 @@ const rows = posts.map((post) => {
   }
 
   /* ----- The page column ---------------------------------------------------
-     One width for the whole page. Every window takes it, so every window
-     starts at the left edge of the column and ends at the right edge of it.
+     One width for the whole page. The list takes it, so the list starts at
+     the left edge of the column and ends at the right edge of it.
      ---------------------------------------------------------------------- */
   .page-col {
     --w: 100%;
   }
 
-  .tty-tag .tty-body {
-    padding-block: 1.9rem 1.4rem;
+  /* ----- The list ------------------------------------------------------------
+     The same rows as the writing index: the name of the post and, under it,
+     the date, the time it takes to read and the subject. A reader who moves
+     between the two pages does not have to learn a second list.
+     ---------------------------------------------------------------------- */
+  .post-list {
+    display: grid;
   }
 
-  .tag-close {
-    margin: 0.6rem 0 0;
-    max-width: var(--measure-prose);
+  .post-row {
+    padding-block: 0.7rem;
+    border-bottom: var(--filet) solid
+      color-mix(in srgb, var(--grid) 60%, transparent);
+  }
+
+  .post-title {
+    margin: 0;
     font-family: var(--font-body);
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .post-title a {
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  .post-title a:hover {
+    color: var(--creme);
+    text-decoration: underline;
+    text-decoration-color: var(--braise);
+    text-underline-offset: 0.2em;
+  }
+
+  .post-flag {
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.35rem;
+    border: var(--filet) solid var(--grid);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faible);
+    vertical-align: middle;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.04em;
+    color: var(--faible);
+  }
+
+  .post-sep {
+    color: var(--grid);
+  }
+
+  .post-topic {
     color: var(--fort);
   }
 

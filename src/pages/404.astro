@@ -1,19 +1,17 @@
 ---
 import Minimal from '../layouts/Minimal.astro';
-import '../styles/tty.css';
 
 /**
  * The places a reader can go from here.
  *
  * A 404 is the one page nobody chose to land on, so it has one job: get
- * the reader somewhere else. The way the site says that is a directory
- * listing, and the directory is the site's own home — so the way out of a
- * dead end is the same machine that got them there.
+ * the reader somewhere else. The way out of a dead end is the list of the
+ * places of the site.
  */
 const PLACES = [
-  { href: '/', name: 'about', desc: 'who this is and what the work is' },
+  { href: '/', name: 'home', desc: 'who this is and what the work is' },
   { href: '/blog/', name: 'writing', desc: 'every post, newest first' },
-  { href: '/projects/', name: 'projects', desc: 'the systems, with the numbers' },
+  { href: '/about/', name: 'profile', desc: 'the work, the projects and the contact' },
 ];
 ---
 
@@ -23,69 +21,40 @@ const PLACES = [
   script, and this page ships no script — so the text would stay at opacity
   zero.
 
-  It does keep the terminal stylesheet: the way this site reports a missing
-  page is the way a machine reports a missing file, and that is the one
-  voice a reader who has just been shown a dead end will recognise.
+  It is a document like the other pages: the terminal window that reported a
+  missing file went with the rest of the terminal motif, and the page says
+  the same thing in plain words.
 -->
 <Minimal
   title="Not found"
   description="That page is not here. The link may be old, or the page may have moved."
 >
   <section class="notfound">
-    <div class="tty tty-404">
-      <div class="tty-bar">
-        <span class="tty-leds" aria-hidden="true">
-          <i class="led led-warn"></i>
-          <i class="led led-off"></i>
-          <i class="led led-off"></i>
-        </span>
-        <span class="tty-title">~</span>
-        <span class="tty-right" aria-hidden="true">404</span>
-      </div>
+    <p class="eyebrow" data-reveal>Error 404</p>
+    <h1 data-reveal data-reveal-delay="60">That page is not here</h1>
 
-      <div class="tty-body">
-        <p class="tty-prompt tty-cmd-line">
-          <span class="who">root</span><span class="sep">@</span><span
-            >amaltsev</span>
-          ><span class="sep">:</span><span class="path">~</span><span class="sep">$</span>
-          <span class="tty-cmd">ls <span class="tty-path" data-path>the page you asked for</span></span>
-        </p>
+    <p class="notfound-path" data-reveal data-reveal-delay="100">
+      <span class="notfound-path-label">You asked for</span>
+      <span class="notfound-path-value" data-path>this address</span>
+    </p>
 
-        <p class="tty-err">
-          ls: cannot access '<span class="tty-path" data-path>the page you asked for</span>': No such file or directory
-        </p>
+    <p class="notfound-note" data-reveal data-reveal-delay="140">
+      The link may be old, or the page may have moved. The main pages of the
+      site are listed below.
+    </p>
 
-        <p class="tty-prompt tty-cmd-line tty-cont-line">
-          <span class="who">root</span><span class="sep">@</span><span
-            >amaltsev</span>
-          ><span class="sep">:</span><span class="path">~</span><span class="sep">$</span>
-          <span class="tty-cmd">ls</span>
-        </p>
-
-        <div class="ls ls-dirs">
-          <div class="ls-row ls-head">
-            <span class="ls-dir-name">name</span>
-            <span class="ls-dir-desc">what is there</span>
-          </div>
-
-          {
-            PLACES.map((place) => (
-              <div class="ls-row ls-row--dir">
-                <span class="ls-dir-name">
-                  <a href={place.href}>{place.name}/</a>
-                </span>
-                <span class="ls-dir-desc">{place.desc}</span>
-              </div>
-            ))
-          }
-        </div>
-
-        <p class="tty-note">
-          The link may be old, or the page may have moved. The main pages of
-          the site are listed above.
-        </p>
-      </div>
-    </div>
+    <ul class="places" data-reveal data-reveal-delay="180">
+      {
+        PLACES.map((place) => (
+          <li class="place">
+            <a class="place-name" href={place.href}>
+              {place.name}
+            </a>
+            <span class="place-desc">{place.desc}</span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <!--
@@ -95,7 +64,7 @@ const PLACES = [
     every missing address — so the address is not known when the page is
     written. It is known when the page runs, and this is the only script
     on the page: it reads the address the browser actually asked for and
-    writes it into the error line. Without it the line still reads true;
+    writes it into the line. Without it the line still reads true;
     it just does not name the file.
   -->
   <script is:inline>
@@ -124,8 +93,8 @@ const PLACES = [
   /* ----- The page ---------------------------------------------------------
      The one page a reader lands on by accident has nothing to line up with:
      it is a signpost, not a document. So it stands in the middle of the
-     screen — centred, with the way out inside the window rather than
-     hanging in the top-left corner of an empty page.
+     screen — centred, with the way out inside it rather than hanging in the
+     top-left corner of an empty page.
      ---------------------------------------------------------------------- */
   .notfound {
     min-height: 100vh;
@@ -133,75 +102,85 @@ const PLACES = [
     display: grid;
     align-content: center;
     justify-items: center;
+    text-align: center;
     padding-block: 2rem;
   }
 
-  .tty-404 {
-    width: min(var(--measure-doc), 100%);
+  .notfound h1 {
+    margin: 0 0 1rem;
+    font-size: var(--fs-h1);
   }
 
-  .tty-404 .tty-body {
-    padding-block: 1.9rem 1.5rem;
+  /* The address the reader asked for. It is the one line that names the
+     thing that went wrong, so it is the one line in the accent colour. */
+  .notfound-path {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0 0 1rem;
   }
 
-  /* The error line. It is the only line on the page that is red, and it is
-     red because it is the one thing that went wrong. */
-  .tty-err {
-    margin: 0.4rem 0 1.2rem;
+  .notfound-path-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faible);
+  }
+
+  .notfound-path-value {
     font-family: var(--font-mono);
     font-size: var(--fs-small);
-    line-height: 1.6;
-    color: var(--erreur);
+    color: var(--braise-txt);
     overflow-wrap: anywhere;
   }
 
-  .tty-err .tty-path {
-    color: var(--braise-txt);
+  .notfound-note {
+    margin: 0 0 1.6rem;
+    max-width: var(--measure-prose);
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--fort);
   }
 
-  /* The listing of the site's own directories. */
-  .ls-dirs .ls-row {
-    grid-template-columns: 16ch minmax(0, 1fr);
-    line-height: 1.7;
+  /* The list of the places of the site. */
+  .places {
+    display: grid;
+    gap: var(--filet);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: min(var(--measure-doc), 100%);
   }
 
-  .ls-dir-name {
+  .place {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    border: var(--filet) solid var(--grid);
+    background: var(--rouille);
+    text-align: left;
+  }
+
+  .place-name {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--braise);
-  }
-
-  .ls-dir-name a {
-    color: inherit;
     text-decoration: none;
   }
 
-  .ls-dir-name a:hover {
+  .place-name:hover {
     color: var(--encre);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  .ls-dir-desc {
-    color: var(--fort);
+  .place-desc {
     font-family: var(--font-body);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     line-height: 1.45;
-    white-space: normal;
-  }
-
-  .tty-note {
-    margin: 1.2rem 0 0;
-    max-width: var(--measure-prose);
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    line-height: 1.55;
     color: var(--fort);
-  }
-
-  /* Two columns do not fit on a phone: the description of each place folds
-     under its name. */
-  @media (max-width: 52rem) {
-    .ls-dirs .ls-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

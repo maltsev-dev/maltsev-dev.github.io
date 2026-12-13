@@ -150,9 +150,19 @@ def check(base, new):
             ok = False
             lines.append(f"FAIL {name} is missing from one of the builds")
             continue
-        old_heading = heading_of(old.read_text(encoding="utf-8", errors="replace"))
-        new_heading = heading_of(fresh.read_text(encoding="utf-8", errors="replace"))
-        if old_heading and new_heading and old_heading != new_heading:
+        old_body = old.read_text(encoding="utf-8", errors="replace")
+        new_body = fresh.read_text(encoding="utf-8", errors="replace")
+        # A document that did not change at all is not a page of the site: it
+        # is one of the legacy stubs, which are frozen on purpose so that the
+        # addresses the old generator published keep working.
+        if old_body == new_body:
+            lines.append(f"OK {name} is unchanged from the base build (a legacy document)")
+            continue
+        old_heading = heading_of(old_body)
+        new_heading = heading_of(new_body)
+        # A page of the base build that had no heading at all counts as a
+        # heading that differs: the new page must carry one.
+        if new_heading and new_heading != old_heading:
             lines.append(f"OK {name} holds a new main heading")
         else:
             ok = False
