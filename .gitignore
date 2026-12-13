@@ -40,9 +40,16 @@ CLAUDE.md
 # The artifacts of the agent task framework. They live until the end of the
 # task and are not part of the site. The framework writes to `aisdlc/docs/`
 # now, and the old paths stay in the list for the clones that hold them.
+#
+# The test harness of the task is the exception: it is tracked on purpose, so
+# a clone can run the same checks. It lives under
+# `aisdlc/docs/tasks/<id>/qa/`, and the patterns below name the artifacts
+# around it instead of the whole folder, because a rule that excludes a
+# folder excludes its content as well.
 /docs/tasks/
 /docs/architecture/
-/aisdlc/
+/aisdlc/docs/tasks/*/[0-9][0-9]-*.md
+/aisdlc/docs/tasks/*/state.json
 
 # Secrets and logs
 .env
