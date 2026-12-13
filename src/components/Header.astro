@@ -1,4 +1,6 @@
 ---
+import { CHANNELS, RESUME } from '../data/channels';
+
 interface Props {
   currentPath: string;
 }
@@ -6,16 +8,70 @@ interface Props {
 const { currentPath } = Astro.props;
 
 /**
- * The pages, in the order they are meant to be read.
+ * The two places of the site, in the order they are meant to be read.
+ *
+ * The sections of the work moved into the profile page, so the bar holds the
+ * two places that hold the writing and the person. The other two entries
+ * pointed at pages that are now a part of the profile.
  */
 const SOURCES = [
-  { href: '/experience/', label: 'experience', desc: 'the road so far' },
-  { href: '/projects/', label: 'projects', desc: 'shipped systems' },
-  { href: '/about/', label: 'profile', desc: 'who and what I do' },
   { href: '/blog/', label: 'writing', desc: 'notes and essays' },
+  { href: '/about/', label: 'profile', desc: 'who and what I do' },
 ];
 
 const isActive = (href: string) => currentPath.startsWith(href);
+
+/**
+ * The glyph of each channel.
+ *
+ * The values of the channels live in `src/data/channels.ts`, and this map
+ * holds the drawing only. The header shows a shortcut to the channel, so the
+ * name of the channel picks the glyph and the file picks the link.
+ */
+const ICONS: Record<string, string> = {
+  GitHub: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path
+      d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56
+         0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68
+         -1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96
+         .1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09
+         -.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49
+         3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09
+         0 4.42-2.69 5.39-5.25 5.68.41.36.78 2.14 0 1.55 0 .31-.01 3.18-.01 3.18
+         0 .31.2.68.8.56C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-11.5-11.5Z"
+    ></path>
+  </svg>`,
+  LinkedIn: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path
+      d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85
+         3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.55V9h3.57v11.45ZM22.22
+         0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
+    ></path>
+  </svg>`,
+  Telegram: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path
+      d="M21.94 4.3 19.2 19.1c-.2 1.06-.83 1.32-1.68.82l-4.66-3.44-2.25 2.17c-.25.25-.46.46-.94.46l.33-4.78
+         8.7-7.84c.38-.34-.08-.53-.59-.19L6.98 13.1 2.4 11.7c-1-.31-1.02-1 .21-1.48L20.55 2.9c.83-.3 1.56.2 1.39 1.4Z"
+    ></path>
+  </svg>`,
+  Email: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path
+      fill-rule="evenodd"
+      d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM4 6.8l8 6 8-6v1.6l-8 6-8-6V6.8Z"
+      clip-rule="evenodd"
+    ></path>
+  </svg>`,
+  Resume: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path
+      fill-rule="evenodd"
+      d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v4a2 2 0 0 0 2 2h4L14 2ZM7 12h8v1.5H7V12Zm0 3.5h5V17H7v-1.5Z"
+      clip-rule="evenodd"
+    ></path>
+  </svg>`,
+};
+
+/** A link to another site opens in a new tab. A mail link does not. */
+const isOutside = (href: string) => href.startsWith('http');
 ---
 
 <nav class="menu-bar" aria-label="Site">
@@ -32,7 +88,7 @@ const isActive = (href: string) => currentPath.startsWith(href);
     <span class="menu-sep" aria-hidden="true">│</span>
 
     <!--
-      The navigation is a command bar: four destinations. It used to be four
+      The navigation is a command bar: two destinations. It used to be four
       destinations behind a dropdown called "Sources" and a fifth one called
       "Writing", which meant that the whole site was two clicks deep and the
       page you were on was not marked in the bar at all.
@@ -59,76 +115,27 @@ const isActive = (href: string) => currentPath.startsWith(href);
     </ul>
 
     <div class="menu-right">
+      <!--
+        The channels. The links come from `src/data/channels.ts`, so the mail
+        address and the addresses of the other channels are written once. The
+        glyph of a channel is the shortcut to it, and the file holds the
+        value behind the glyph.
+      -->
       <nav class="social" aria-label="Elsewhere">
-        <a
-          class="social-link"
-          href="https://github.com/maltsev-dev"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56
-                 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68
-                 -1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96
-                 .1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09
-                 -.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49
-                 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09
-                 0 4.42-2.69 5.39-5.25 5.68.41.36.78 2.14 0 1.55 0 .31-.01 3.18-.01 3.18
-                 0 .31.2.68.8.56C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-11.5-11.5Z"
-            ></path>
-          </svg>
-        </a>
-
-        <a
-          class="social-link"
-          href="https://www.linkedin.com/in/a-maltsev"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-          title="LinkedIn"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path
-              d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85
-               3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.55V9h3.57v11.45ZM22.22
-               0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
-            ></path>
-          </svg>
-        </a>
-
-        <a
-          class="social-link"
-          href="https://t.me/a_maltsev_dev"
-          target="_blank"
-          rel="noopener"
-          aria-label="Telegram, @a_maltsev_dev"
-          title="@a_maltsev_dev"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path
-              d="M21.94 4.3 19.2 19.1c-.2 1.06-.83 1.32-1.68.82l-4.66-3.44-2.25 2.17c-.25.25-.46.46-.94.46l.33-4.78
-                 8.7-7.84c.38-.34-.08-.53-.59-.19L6.98 13.1 2.4 11.7c-1-.31-1.02-1 .21-1.48L20.55 2.9c.83-.3 1.56.2 1.39 1.4Z"
-            ></path>
-          </svg>
-        </a>
-
-        <a
-          class="social-link"
-          href="mailto:mr.a.maltsev@gmail.com"
-          aria-label="Email, mr.a.maltsev@gmail.com"
-          title="mr.a.maltsev@gmail.com"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM4 6.8l8 6 8-6v1.6l-8 6-8-6V6.8Z"
-              clip-rule="evenodd"
-            ></path>
-          </svg>
-        </a>
+        {
+          CHANNELS.map((c) => (
+            <a
+              class="social-link"
+              href={c.href}
+              target={isOutside(c.href) ? '_blank' : undefined}
+              rel={isOutside(c.href) ? 'noopener' : undefined}
+              aria-label={`${c.name}, ${c.value}`}
+              title={c.value}
+            >
+              <Fragment set:html={ICONS[c.name]} />
+            </a>
+          ))
+        }
 
         <!-- `download` is same-origin, so the browser saves the file instead of
              navigating to it. Drop the PDF at static/resume.pdf.
@@ -141,18 +148,12 @@ const isActive = (href: string) => currentPath.startsWith(href);
              other two. -->
         <a
           class="social-link"
-          href="/resume.pdf"
-          download="Anatolii-Maltsev-Resume.pdf"
-          aria-label="Profile as PDF"
-          title="Profile as PDF"
+          href={RESUME.href}
+          download={RESUME.download}
+          aria-label={`${RESUME.name} as PDF`}
+          title={RESUME.value}
         >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v4a2 2 0 0 0 2 2h4L14 2ZM7 12h8v1.5H7V12Zm0 3.5h5V17H7v-1.5Z"
-              clip-rule="evenodd"
-            ></path>
-          </svg>
+          <Fragment set:html={ICONS.Resume} />
         </a>
       </nav>
 

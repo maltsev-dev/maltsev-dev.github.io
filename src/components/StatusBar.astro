@@ -32,30 +32,22 @@
       <span class="status-sep" aria-hidden="true">│</span>
 
       <!--
-        The one contact entry point on the page, so it has to say what it does
-        and be big enough to hit. The visible word is kept inside the
-        accessible name, which is what Label in Name asks for.
+        The link to the contact block. The strip is the one place on every
+        page that says the author takes work, and the lamp beside the word
+        says it the way a machine says it.
+
+        The visible word is kept inside the accessible name, which is what
+        Label in Name asks for.
       -->
-      <button
-        class="status-item status-cta"
-        type="button"
-        data-open-letter
-        aria-label="available, open the contact options"
-        title="Available, open the contact options"
+      <a
+        class="status-item status-cta btn"
+        href="/about/#contact"
+        aria-label="available, open the contact block"
+        title="Available, open the contact block"
       >
         <span class="led led-blink" aria-hidden="true"></span>
         <span>available</span>
-      </button>
+      </a>
     </div>
   </div>
 </div>
-
-<style>
-  /* The strip is one line tall. The button keeps the 24px floor WCAG 2.2 asks
-     for; a finger gets the 44px it needs from the overlay in os.css, which
-     grows the hit area without growing the layout. */
-  .status-bar .status-cta {
-    min-height: 24px;
-    padding-block: 0;
-  }
-</style>

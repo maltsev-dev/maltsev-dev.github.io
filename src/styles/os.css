@@ -547,27 +547,51 @@
 }
 
 /* ----- Availability sits in the status bar beside the clock, in the bar's own
-   monospace face rather than the button default. */
-.status-cta {
-  /* Buttons do not inherit font by default; the reset sets `font: inherit`,
-     this makes the intent explicit for anyone reading this later. */
+   monospace face rather than the button default.
+
+   The link carries the button class of the site, so the home page reads one
+   call to action, and it stays flat inside the strip: the strip is a row of
+   fields, and a box with a border and a shadow would break the line of the
+   row. The strip is one line tall. The link keeps the 24px floor WCAG 2.2
+   asks for; a finger gets the 44px it needs from the overlay below, which
+   grows the hit area without growing the layout. */
+.status-bar .status-cta {
+  display: inline-flex;
   font-family: var(--font-mono);
   background: none;
   border: none;
+  box-shadow: none;
   padding: 0;
-  cursor: pointer;
+  transform: none;
+  /* The button class clips its own fill, and the hit area of the link grows
+     outside the link, so the clip goes. */
+  overflow: visible;
+  color: var(--fort);
   transition: color 160ms ease;
   /* 20px tall was under the WCAG 2.2 AA floor of 24px (SC 2.5.8) — and this
-     button is the way into the contact dialog from every page. */
+     link is the way into the contact block from every page. */
   min-height: 24px;
-  padding-block: 0;
 }
 
-.status-cta:hover {
-  color: var(--fort);
+/* The button class brings a fill that slides up on the hover and a press
+   that sinks the block. The strip is a row of fields, so the link keeps the
+   look of the strip: the word changes colour and nothing moves. */
+.status-bar .status-cta::before {
+  content: none;
 }
 
-/* Touch targets. The strip is deliberately slim — 24px of button — so the hit
+.status-bar .status-cta:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--encre);
+}
+
+.status-bar .status-cta:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Touch targets. The strip is deliberately slim — 24px of link — so the hit
    area is grown with an overlay instead of with padding, which would change
    the layout of every page's header. A finger aims at a box, not a glyph. */
 @media (pointer: coarse) {
