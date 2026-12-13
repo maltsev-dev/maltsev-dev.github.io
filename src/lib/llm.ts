@@ -4,7 +4,8 @@ import type { APIContext } from 'astro';
 import { MILESTONES } from '../data/milestones';
 import { TOPICS } from '../data/topics';
 import { summarize } from './summarize';
-import { SKILL_COUNT, spellNumber, yearsOfExperience } from './profile';
+import { spellNumber, yearsOfExperience } from './profile';
+import { CHANNELS, RESUME } from '../data/channels';
 
 type PostEntry = CollectionEntry<'posts'>;
 
@@ -25,15 +26,13 @@ type PostEntry = CollectionEntry<'posts'>;
 // Pages that are not collection-driven, with the one line that says what an
 // agent gets by fetching them.
 //
-// The skill count in the /experience/ line is the one the pyramid actually
-// holds. It used to be written out as "23-skill", which was wrong by five the
-// day the pyramid grew.
+// The two sections of the work moved into the profile page, so the map names
+// the three pages that hold content and the profile line carries what the
+// other two used to.
 const PAGES = [
   { path: '/', label: 'Home', desc: 'The pitch in one screen: what the work is and where to go next.' },
-  { path: '/about/', label: 'Profile', desc: 'Method rather than CV: how the work is done, and what is on the desk right now.' },
+  { path: '/about/', label: 'Profile', desc: 'The contact, the systems that shipped, the road so far, and the toolkit.' },
   { path: '/blog/', label: 'Writing', desc: 'Every post, newest first, filed by topic.' },
-  { path: '/projects/', label: 'Projects', desc: 'The catalog: every system that shipped, each with a paragraph and the numbers it moved.' },
-  { path: '/experience/', label: 'Experience', desc: `Six stops over ${spellNumber(yearsOfExperience())} years, then the ${SKILL_COUNT}-skill toolkit pyramid with provenance per skill.` },
 ];
 
 /** The index line for one post: title, one-line description, date and tags. */
@@ -87,7 +86,7 @@ export async function renderLlms({ site }: APIContext, selfPath: string): Promis
     '',
     '## Case studies',
     '',
-    'Three of the systems, each with what it was and what it moved. The listing at /projects/ carries the panel of every project — the paragraph, the numbers and the tags.',
+    'Three of the systems, each with what it was and what it moved. The profile page carries every project — the paragraph, the numbers and the tags.',
     '',
     ...[...projects]
       .sort((a, b) => a.data.slug.localeCompare(b.data.slug))
@@ -139,10 +138,10 @@ export async function renderLlms({ site }: APIContext, selfPath: string): Promis
   lines.push(
     '## Contact',
     '',
-    '- Email: mr.a.maltsev@gmail.com (mailto:mr.a.maltsev@gmail.com)',
-    '- GitHub: https://github.com/maltsev-dev',
-    '- LinkedIn: https://www.linkedin.com/in/a-maltsev',
-    '- Telegram: https://t.me/a_maltsev_dev',
+    // The channels come from the file the site renders them from, so the map
+    // and the page cannot name a different address.
+    ...CHANNELS.map((c) => `- ${c.name}: ${c.value} (${c.href})`),
+    `- ${RESUME.name}: ${url(RESUME.href)}`,
     '',
     '## Machine-readable',
     '',
@@ -156,7 +155,7 @@ export async function renderLlms({ site }: APIContext, selfPath: string): Promis
     '- Every *page* URL ends in a slash; the machine-readable files listed above do not.',
     '- Posts are long-form. A single post is one page of prose with code fences; there is no pagination and no infinite scroll.',
     '- Diagrams are images under /images/. Their surrounding prose and captions carry the meaning, so a text-only read loses the drawing but not the argument.',
-    '- Navigation and theme switching are JavaScript enhancements. The content does not depend on them.',
+    '- Navigation is a JavaScript enhancement. The content does not depend on it. The site ships one dark theme and sets it without a script.',
     '- /archive/ and /page/ are stubs from a previous generator that redirect; do not index them.',
     '- /tags/<tag>/ are real pages, one per tag, and they are listed in the sitemap.',
     ''

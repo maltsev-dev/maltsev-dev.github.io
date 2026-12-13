@@ -2,11 +2,13 @@ import { getCollection } from 'astro:content';
 import { tagSlug } from '../lib/tags';
 
 // Static pages that are not collection-driven.
+//
+// The two sections of the work moved into the profile page, and their
+// addresses are redirects now. A sitemap names the pages that hold
+// content; a redirect is not one of them.
 const STATIC_ROUTES = [
   '/',
-  '/projects/',
   '/blog/',
-  '/experience/',
   '/about/',
 ];
 
