@@ -38,9 +38,11 @@ QWEN.md
 CLAUDE.md
 
 # The artifacts of the agent task framework. They live until the end of the
-# task and are not part of the site.
+# task and are not part of the site. The framework writes to `aisdlc/docs/`
+# now, and the old paths stay in the list for the clones that hold them.
 /docs/tasks/
 /docs/architecture/
+/aisdlc/
 
 # Secrets and logs
 .env
