@@ -280,24 +280,11 @@ html {
 
 body {
   margin: 0;
+  /* The ground of the page is one colour. The tube that stood over it — the
+     scanlines, the vignette and the glass — went with the other background
+     layers: a page that is read for its text does not need a texture under
+     the text, and the flat ground costs one composited layer less. */
   background: var(--papier);
-  /* The texture of the tube now belongs to the body itself. The scanlines and
-     the vignette are background images, painted behind the content instead of
-     over it: the page keeps the glass it had, and the type stays crisp. The
-     scanlines were carried by an overlay that multiplied them over the
-     content at an opacity of 0.55; a background has no opacity of its own,
-     so the line keeps the strength the multiplication left: 0.15 of black. */
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.15) 0 1px,
-      transparent 1px 3px
-    ),
-    radial-gradient(
-      120% 90% at 50% 45%,
-      transparent 55%,
-      color-mix(in srgb, var(--papier) 55%, transparent) 100%
-    );
   color: var(--encre);
   font-family: var(--font-ui);
   font-size: calc(1rem * var(--ui-zoom));
