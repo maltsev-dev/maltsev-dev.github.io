@@ -11,11 +11,11 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Scroll lock --------------------------------------------------------
-  // Two things lock the page while they are open: the letter form and the
-  // stage dialog. Each used to write `body.style.overflow` directly, so the
-  // first of them to finish released the lock for all of them — open the
-  // letter form while the other dialog was still open and the page scrolled
-  // behind it. A counter gives every owner its own release.
+  // Two things lock the page while they are open: the stage dialog and the
+  // panel dialog. Each used to write `body.style.overflow` directly, so the
+  // first of them to finish released the lock for all of them — open one
+  // while the other was still open and the page scrolled behind it. A counter
+  // gives every owner its own release.
   var scrollLocks = 0;
 
   function lockScroll() {
@@ -544,83 +544,6 @@
         letters[i].style.animation = 'none';
         letters[i].style.opacity = '1';
         letters[i].style.transform = 'none';
-      }
-    });
-  })();
-
-  // ---- Letter modal ------------------------------------------------------
-  // Opened by anything carrying [data-open-letter]. Focus is trapped while it
-  // is open and returned to the trigger on close, so a keyboard visitor is
-  // never left behind on the page underneath.
-  (function letterModal() {
-    var modal = document.getElementById('letterModal');
-    if (!modal) return;
-
-    var openers = Array.prototype.slice.call(document.querySelectorAll('[data-open-letter]'));
-    var closers = Array.prototype.slice.call(document.querySelectorAll('[data-close-letter]'));
-    var lastFocus = null;
-    var locked = false;
-
-    var FOCUSABLE =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    function isOpen() {
-      return !modal.hidden;
-    }
-
-    function open() {
-      lastFocus = document.activeElement;
-      modal.hidden = false;
-      if (!locked) {
-        locked = true;
-        lockScroll();
-      }
-      // The first channel, not the first field: there is no form in here any
-      // more, and a dialog that opens with the caret nowhere is a dialog the
-      // keyboard reader has to hunt through.
-      var first = modal.querySelector('.letter-channel, a[href]');
-      if (first) first.focus();
-    }
-
-    function close() {
-      modal.hidden = true;
-      if (locked) {
-        locked = false;
-        unlockScroll();
-      }
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-
-    openers.forEach(function (el) {
-      el.addEventListener('click', open);
-    });
-    closers.forEach(function (el) {
-      el.addEventListener('click', close);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (!isOpen()) return;
-
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        close();
-        return;
-      }
-
-      if (e.key !== 'Tab') return;
-
-      // Keep Tab inside the dialog while it is open.
-      var items = Array.prototype.slice.call(modal.querySelectorAll(FOCUSABLE));
-      if (!items.length) return;
-      var first = items[0];
-      var last = items[items.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
       }
     });
   })();

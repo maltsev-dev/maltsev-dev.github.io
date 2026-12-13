@@ -1,5 +1,5 @@
 ---
-import { CHANNELS, RESUME } from '../data/channels';
+import { CHANNELS, RESUME, isOutside } from '../data/channels';
 
 interface Props {
   currentPath: string;
@@ -69,9 +69,6 @@ const ICONS: Record<string, string> = {
     ></path>
   </svg>`,
 };
-
-/** A link to another site opens in a new tab. A mail link does not. */
-const isOutside = (href: string) => href.startsWith('http');
 ---
 
 <nav class="menu-bar" aria-label="Site">

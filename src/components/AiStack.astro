@@ -178,8 +178,8 @@ LINES.forEach((segs, row) => {
 
 {/* One dialog for all ten stages. Every panel is rendered up front and the
     script shows the right one, so the copy lives next to the drawing instead
-    of being duplicated in JavaScript. Same shape as LetterModal: backdrop,
-    focus trap, Escape, focus returned to the trigger. */}
+    of being duplicated in JavaScript. Backdrop, focus trap, Escape, and the
+    focus returned to the trigger. */}
 <!--
   aria-labelledby points at the first stage's title and is repointed by os.js
   whenever another stage opens: ten panels share this one dialog, so only the

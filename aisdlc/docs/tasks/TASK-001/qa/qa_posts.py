@@ -137,7 +137,12 @@ def check(base, new):
 
     # The copy of the pages is rewritten.
     pages = list(PAGES)
-    pages.extend(p.name for p in sorted((new / "tags").glob("*/index.html")))
+    # The path of the tag page, not its name: every tag page is called
+    # `index.html`, so the name alone would compare the home page with itself
+    # once per tag.
+    pages.extend(
+        p.relative_to(new).as_posix() for p in sorted((new / "tags").glob("*/index.html"))
+    )
     for name in pages:
         old = base / name
         fresh = new / name

@@ -7,7 +7,6 @@ import '../styles/tty.css';
 import Head from '../components/Head.astro';
 import StatusBar from '../components/StatusBar.astro';
 import Header from '../components/Header.astro';
-import LetterModal from '../components/LetterModal.astro';
 import Footer from '../components/Footer.astro';
 
 // `skills.css` is not imported here. It styles one page and one page only —
@@ -102,14 +101,6 @@ const { title, description, image, imageAlt, type, schema } = Astro.props;
     <main id="main" class="wrap" tabindex="-1">
       <slot />
     </main>
-
-    <!--
-      The dialog comes before the footer on purpose. The footer is the last
-      thing in the document: a reader who reaches the end of a page should
-      meet the footer's links, not the invisible controls of a dialog that is
-      closed.
-    -->
-    <LetterModal />
 
     <Footer />
 

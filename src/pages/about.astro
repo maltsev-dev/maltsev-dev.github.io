@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { yearsOfExperience } from '../lib/profile';
+import { CHANNELS, RESUME, isOutside } from '../data/channels';
 
 /*
-  The Profile page answers "who is this and what are they like to work with",
-  not "what have they shipped" — the projects and the career have pages of
-  their own. So what is left below is what is on the desk right now, and how
-  the work runs, on what terms, kept deliberately short: the page is a
-  portrait, not a CV.
+  The profile page is where a visitor decides whether to write.
+
+  It answers three things in this order: how to reach the author, what is on
+  the desk right now, and how the work runs. The records of the work — the
+  projects, the career and the toolkit — follow them.
+
+  The page is a document, not a terminal. The frames, the prompts and the
+  listings stay on the home page and in the posts; a page that reads as a
+  document says the same things without the costume.
 */
 
 /**
@@ -23,20 +28,20 @@ import { yearsOfExperience } from '../lib/profile';
  */
 const WORK = [
   {
-    k: 'Work Style',
-    v: 'Async-first mindset with a focus on clear written communication and structured documentation (Notion, Jira, Slack). Experienced in Agile/Scrum workflows, taking full ownership of tasks from discovery to delivery.',
+    k: 'Work style',
+    v: 'Async first. Decisions arrive in writing, and a task is owned from the first question to the release.',
   },
   {
-    k: 'Location & Timezone',
-    v: 'Currently based in Tbilisi, Georgia (GMT+4). Flexible schedule allowing 4–6 hours of daily overlap with European (CET/GMT) and US East Coast (EST) teams.',
+    k: 'Location',
+    v: 'Tbilisi, Georgia (GMT+4). Four to six hours of overlap with a European or US East Coast team.',
   },
   {
-    k: 'Contract & Setup',
-    v: 'Ready for immediate B2B engagement via an active Armenian Sole Proprietorship (IE) with smooth international invoicing (SWIFT, Wise, Payoneer, Deel).',
+    k: 'Contract',
+    v: 'Ready now. B2B work through an Armenian sole proprietorship, invoiced through SWIFT, Wise, Payoneer or Deel.',
   },
   {
     k: 'Relocation',
-    v: 'Open to relocation and visa sponsorship; hold a valid passport and ready for business travel or team offsites.',
+    v: 'Open to relocation and visa sponsorship. A valid passport, and available for travel and offsites.',
   },
 ];
 
@@ -56,10 +61,10 @@ const NOW = [
     ],
   },
   {
-    k: 'advisory & work',
+    k: 'advisory',
     lines: [
       {
-        text: 'Consulting on agentic systems, runtime security, and auth. Open to full-time roles and new opportunities.',
+        text: 'Consulting on agentic systems, runtime security and authorization. Open to full-time roles.',
       },
     ],
   },
@@ -68,33 +73,44 @@ const NOW = [
     lines: [{ text: 'Agents, authorization, and the systems underneath them' }],
   },
 ];
+
+/**
+ * The blocks of the page, in the order they come.
+ *
+ * The index names the blocks that exist. The records of the work arrive
+ * later, and the index grows with them: a list that promises a link to
+ * nothing is worse than no list.
+ */
+const BLOCKS = [
+  { href: '#contact', label: 'Contact' },
+  { href: '#now', label: 'Right now' },
+  { href: '#method', label: 'How I work' },
+];
 ---
 
 <Base
   title="Profile"
-  description="How I work, where I am, and what is on the desk right now."
+  description="How to reach me, what is on the desk, and how the work runs."
 >
   <!--
-    The page is a person, read the way a machine reads one: a file of notes,
-    printed out. The hero is the head of the file: the name, the headline,
-    the lede, and the labels of the person. The two windows below it are the
-    other two files — what is on the desk right now, and how the work runs.
-
-    The width is set once, on the wrapper below, so the two windows share a
-    left edge and a right edge instead of each taking the width of what is
-    inside it.
+    The page is a file of notes, printed out: the head of the file is the
+    name and the claim, and each block under it is one file. The width is set
+    once, on the wrapper below, so the blocks share a left edge and a right
+    edge instead of each taking the width of what is inside it.
   -->
   <div class="about-page">
     <section class="hero hero-scroll about-hero">
       <div class="about-head">
-        <span class="eyebrow" data-reveal><span class="pulse-dot"></span>Anatolii Maltsev</span>
-        <h1 data-reveal data-reveal-delay="60" data-anim="type">{yearsOfExperience()} years building systems that do real work</h1>
+        <span class="eyebrow" data-reveal>Anatolii Maltsev</span>
+        <h1 data-reveal data-reveal-delay="60" data-anim="type">
+          {yearsOfExperience()} years building AI systems that survive production
+        </h1>
       </div>
 
       <div class="about-lead">
         <p class="lede" data-reveal data-reveal-delay="100">
-          Who I am and how the work runs. The projects and the career have pages
-          of their own.
+          Agent runtimes, authorization, and the systems underneath them. What
+          shipped, where it ran, and how the work goes.
         </p>
 
         <p class="about-kicker" data-reveal data-reveal-delay="160">
@@ -105,124 +121,145 @@ const NOW = [
     </section>
 
     <!--
-      Right now. Three answers, side by side.
+      The index of the blocks. Seven blocks on a page this long need a way
+      in: a reader who came for the contact should not have to read the
+      method to find it.
     -->
-    <section class="section">
-      <div class="tty-fit">
-        <div class="section-head">
-          <h2 data-reveal data-anim="underline">Right now</h2>
-        </div>
+    <nav class="about-index" aria-label="The blocks of this page" data-reveal>
+      <span class="about-index-label">On this page</span>
+      <ul class="about-index-list">
+        {
+          BLOCKS.map((b) => (
+            <li>
+              <a href={b.href}>{b.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-        <div class="tty tty-now" data-reveal>
-          <div class="tty-bar">
-            <span class="tty-leds" aria-hidden="true">
-              <i class="led led-on"></i>
-              <i class="led led-on"></i>
-              <i class="led led-off"></i>
-            </span>
-            <span class="tty-title">~/about/now.md</span>
-          </div>
-
-          <div class="tty-body">
-            <p class="tty-prompt tty-cmd-line">
-              <span class="who">root</span><span class="sep">@</span><span
-                >amaltsev</span>
-              ><span class="sep">:</span><span class="path">~/about</span><span
-                class="sep">$</span
-              >
-              <span class="tty-cmd">cat now.md</span>
-            </p>
-
-            <div class="ls ls-now">
-              {
-                NOW.map((n) => (
-                  <div class="ls-row">
-                    <span class="ls-now-k">{n.k}</span>
-                    <span class="ls-now-v">
-                      <ul class="now-lines">
-                        {n.lines.map((l) => (
-                          <li>
-                            {l.href ? (
-                              <a class="now-link" href={l.href}>
-                                {l.text}
-                                {/* The non-breaking space below binds the arrow to
-                                    the last word: on a narrow screen it used to
-                                    fall onto a line of its own. */}
-                                {' '}
-                                <span class="now-go" aria-hidden="true">
-                                  →
-                                </span>
-                              </a>
-                            ) : (
-                              l.text
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </span>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </div>
+    <!--
+      Contact. The way to write, first, because it is what the visitor came
+      for. A list of links: no dialog, no form, and nothing that only works
+      with JavaScript.
+    -->
+    <section class="section" id="contact">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">Contact</h2>
       </div>
+
+      <p class="section-note" data-reveal>
+        Four channels, and the resume. Every one of them reaches me directly.
+      </p>
+
+      <ul class="contact-list" data-reveal>
+        {
+          CHANNELS.map((c) => (
+            <li class="contact-item">
+              <a
+                class="contact-link"
+                href={c.href}
+                target={isOutside(c.href) ? '_blank' : undefined}
+                rel={isOutside(c.href) ? 'noopener' : undefined}
+              >
+                <span class="contact-name">{c.name}</span>
+                <span class="contact-value">{c.value}</span>
+              </a>
+            </li>
+          ))
+        }
+
+        <!-- `download` is same-origin, so the browser saves the file instead
+             of navigating to it. The saved name is spelled one way and one
+             way only; the file lives in `static/resume.pdf`. -->
+        <li class="contact-item">
+          <a
+            class="contact-link"
+            href={RESUME.href}
+            download={RESUME.download}
+          >
+            <span class="contact-name">{RESUME.name}</span>
+            <span class="contact-value">{RESUME.value}</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!--
+      Right now. Three answers, each under its own label.
+    -->
+    <section class="section" id="now">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">Right now</h2>
+      </div>
+
+      <dl class="now-list" data-reveal>
+        {
+          NOW.map((n) => (
+            <div class="now-row">
+              <dt class="now-k">{n.k}</dt>
+              <dd class="now-v">
+                <ul class="now-lines">
+                  {n.lines.map((l) => (
+                    <li>
+                      {l.href ? (
+                        <a class="now-link" href={l.href}>
+                          {l.text}
+                          {/* The non-breaking space below binds the arrow to
+                              the last word: on a narrow screen it used to
+                              fall onto a line of its own. */}
+                          {' '}
+                          <span class="now-go" aria-hidden="true">
+                            →
+                          </span>
+                        </a>
+                      ) : (
+                        l.text
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <!-- ---- How the work runs ---- -->
-    <section class="section">
-      <div class="tty-fit">
-        <div class="section-head">
-          <h2 data-reveal data-anim="underline">How I work</h2>
-        </div>
+    <section class="section" id="method">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">How I work</h2>
+      </div>
 
-        <div class="tty tty-method" data-reveal>
-          <div class="tty-bar">
-            <span class="tty-leds" aria-hidden="true">
-              <i class="led led-on"></i>
-              <i class="led led-off"></i>
-              <i class="led led-off"></i>
-            </span>
-            <span class="tty-title">~/about/work.md</span>
-          </div>
+      <p class="section-note" data-reveal>
+        Four terms, the way the work runs and who it runs for.
+      </p>
 
-          <div class="tty-body">
-            <p class="tty-prompt tty-cmd-line">
-              <span class="who">root</span><span class="sep">@</span><span
-                >amaltsev</span>
-              ><span class="sep">:</span><span class="path">~/about</span><span
-                class="sep">$</span
-              >
-              <span class="tty-cmd">cat work.md</span>
-            </p>
-
-            <!--
-              One block per term. The four entries used to be four rows of a
-              two-column table, and four rows of hairlines read as one long
-              list: the reader had to work out where one entry stopped and the
-              next began. A block says where it ends by itself.
-            -->
-            <div class="work-grid">
-              {
-                WORK.map((w, i) => (
-                  <article
-                    class="work-block"
-                    data-reveal
-                    data-reveal-delay={Math.min(i, 3) * 60}
-                  >
-                    <h3 class="work-k">
-                      <span>{w.k}</span>
-                      <span class="work-n" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    </h3>
-                    <p class="work-v">{w.v}</p>
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-        </div>
+      <!--
+        One block per term. The four entries used to be four rows of a
+        two-column table, and four rows of hairlines read as one long list:
+        the reader had to work out where one entry stopped and the next
+        began. A block says where it ends by itself.
+      -->
+      <div class="work-grid">
+        {
+          WORK.map((w, i) => (
+            <article
+              class="work-block"
+              data-reveal
+              data-reveal-delay={Math.min(i, 3) * 60}
+            >
+              <h3 class="work-k">
+                <span>{w.k}</span>
+                <span class="work-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </h3>
+              <p class="work-v">{w.v}</p>
+            </article>
+          ))
+        }
       </div>
     </section>
   </div>
@@ -244,12 +281,19 @@ const NOW = [
     font-family: var(--font-ui);
   }
 
+  /* The shared section heading draws a terminal mark in front of itself: the
+     `▌` says "the terminal marked this line". This page is not a terminal,
+     so the mark goes and the label stays. */
+  .section-head h2::before {
+    content: none;
+  }
+
   /* ----- One column --------------------------------------------------------
-     The width of every window on the page, set once. Without it each window
-     took the width of what was inside it, so the two windows below started
-     and ended in different places. The width is the column's: the hero above
-     is the column's width too, and a page whose windows stop in the middle
-     of it reads as two pages.
+     The width of every block on the page, set once. Without it each block
+     took the width of what was inside it, so the blocks started and ended
+     in different places. The width is the column's: the hero above is the
+     column's width too, and a page whose blocks stop in the middle of it
+     reads as two pages.
      ---------------------------------------------------------------------- */
   .about-page {
     --w: 100%;
@@ -306,116 +350,134 @@ const NOW = [
     color: var(--braise);
   }
 
-  /* ----- How the work runs ------------------------------------------------
-     Four blocks, one for each term.
-
-     The section used to be a table without a table: the label in one column,
-     the sentence in the next, and a hairline between the rows. Four rows of
-     hairlines read as one long list — the reader had to work out where one
-     entry stopped and the next began. A block answers that on its own: the
-     border says "this is one thing", and the label sits on its own line above
-     the sentence, so the four terms can be taken in at a glance.
-
-     Two columns on a desktop, one on a phone. The sentences are a hundred
-     and eighty characters each, and a card narrow enough to hold four of
-     them across a monitor breaks them into six lines apiece.
-     ---------------------------------------------------------------------- */
-  .tty-method .tty-body {
-    padding-block: 1.9rem 1.4rem;
-  }
-
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-4);
-  }
-
-  /* The panel is one step up from the window it sits in — --rouille against
-     the --papier of the frame — so the block is a panel rather than a hole
-     cut in the paper. The rule is the window's own, in the window's own
-     colour: the block belongs to this terminal, not to another one. */
-  .work-block {
+  /* ----- The index of the blocks ------------------------------------------ */
+  /* A label and a list of links on one line. The links are the way into the
+     blocks, so they are the accent colour and they are underlined on hover;
+     the list has no bullets, because a bullet in front of a link is noise. */
+  .about-index {
     display: flex;
-    flex-direction: column;
-    padding: 0.85rem 1rem 1rem;
-    border: var(--filet) solid var(--grid);
-    background: var(--rouille);
-    /* The bloom the window itself has, at half the strength: a lit panel
-       throws light onto the bezel around it, and the four blocks are lit
-       panels inside one. */
-    box-shadow: var(--ombre-sm);
-  }
-
-  /* The label is a label: the terminal's small caps, with the number of the
-     block at the far end of the row, so the four can be counted as well as
-     read. */
-  .work-k {
-    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    justify-content: space-between;
-    gap: var(--sp-3);
-    margin: 0 0 0.55rem;
-    padding-bottom: 0.45rem;
-    border-bottom: var(--filet) solid
-      color-mix(in srgb, var(--grid) 70%, transparent);
+    gap: var(--sp-2) var(--sp-4);
+    padding-block: 1rem;
+    border-top: var(--filet) solid var(--grid);
+    border-bottom: var(--filet) solid var(--grid);
+  }
+
+  .about-index-label {
     font-family: var(--font-mono);
     font-size: var(--fs-micro);
-    font-weight: 500;
-    line-height: 1.45;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--braise);
-    text-shadow: none;
-  }
-
-  .work-n {
     color: var(--faible);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    font-variant-numeric: tabular-nums;
   }
 
-  .work-v {
+  .about-index-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
     margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-index-list a {
+    color: var(--braise);
+    text-decoration: none;
+  }
+
+  .about-index-list a:hover {
+    color: var(--creme);
+    text-decoration: underline;
+  }
+
+  /* The note under a heading: one sentence that says what the block holds. */
+  .section-note {
+    margin: 0 0 var(--sp-4);
+    max-width: var(--measure-doc);
     font-family: var(--font-body);
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: var(--fs-small);
     color: var(--fort);
   }
 
-  /* ---- Right now ---------------------------------------------------------
-     Three answers, each under its own rule.
-
-     The band is the frame of the answers and nothing else: the ground they
-     sit on, and the ground the grid below sets their columns on.
+  /* ----- Contact -----------------------------------------------------------
+     One row per channel: the name of the channel on the left, the address
+     on the right. The name is a label and the address is the link, so the
+     whole row is the link and the address is what a reader copies.
      ---------------------------------------------------------------------- */
-  .tty-now .tty-body {
-    padding-block: 1.9rem 1.4rem;
+  .contact-list {
+    display: grid;
+    gap: var(--filet);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* One grid for the three answers, so every label sits in the same column:
+  .contact-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    padding: 0.7rem 0.9rem;
+    border: var(--filet) solid var(--grid);
+    background: var(--rouille);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-link:hover {
+    border-color: var(--braise);
+  }
+
+  .contact-name {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--braise);
+  }
+
+  .contact-value {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--fort);
+    word-break: break-word;
+  }
+
+  .contact-link:hover .contact-value {
+    color: var(--creme);
+  }
+
+  /* ----- Right now ---------------------------------------------------------
+     Three answers, each under its own label.
+
+     One grid for the three answers, so every label sits in the same column:
      the rows are `display: contents`, which lets their two cells become
      items of the grid above them. A grid per row would size its label
-     column to that row's own label — and "advisory & work" is wider than
-     the other two, so the answers would start at three different places. */
-  .ls-now {
+     column to that row's own label — and "advisory" is wider than the other
+     two, so the answers would start at three different places.
+     ---------------------------------------------------------------------- */
+  .now-list {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 1.5ch;
     align-items: baseline;
+    margin: 0;
   }
 
-  .ls-now .ls-row {
+  .now-row {
     display: contents;
   }
 
-  .ls-now-k {
+  .now-k {
     color: var(--braise);
     letter-spacing: 0.06em;
     white-space: nowrap;
   }
 
-  .ls-now-v {
+  .now-v {
+    margin: 0;
     font-family: var(--font-body);
     font-size: 0.9rem;
     line-height: 1.5;
@@ -460,6 +522,67 @@ const NOW = [
     transform: translateX(3px);
   }
 
+  /* ----- How the work runs ------------------------------------------------
+     Four blocks, one for each term.
+
+     Two columns on a desktop, one on a phone. The sentences are a hundred
+     and eighty characters each, and a card narrow enough to hold four of
+     them across a monitor breaks them into six lines apiece.
+     ---------------------------------------------------------------------- */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+
+  /* The block is a panel one step up from the ground of the page, so it
+     reads as a panel rather than a hole cut in the paper. */
+  .work-block {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 1rem 1rem;
+    border: var(--filet) solid var(--grid);
+    background: var(--rouille);
+    box-shadow: var(--ombre-sm);
+  }
+
+  /* The label is a label: the terminal's small caps, with the number of the
+     block at the far end of the row, so the four can be counted as well as
+     read. */
+  .work-k {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin: 0 0 0.55rem;
+    padding-bottom: 0.45rem;
+    border-bottom: var(--filet) solid
+      color-mix(in srgb, var(--grid) 70%, transparent);
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--braise);
+    text-shadow: none;
+  }
+
+  .work-n {
+    color: var(--faible);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-v {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fort);
+  }
+
   /* ----- Narrower screens ------------------------------------------------ */
   @media (max-width: 56rem) {
     .hero.about-hero {
@@ -481,7 +604,7 @@ const NOW = [
       grid-template-columns: 1fr;
     }
 
-    .ls-now {
+    .now-list {
       grid-template-columns: 1fr;
       row-gap: 0.1rem;
     }

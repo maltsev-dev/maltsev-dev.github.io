@@ -86,3 +86,13 @@ export const RESUME: Resume = {
   href: '/resume.pdf',
   download: 'Anatolii-Maltsev-Resume.pdf',
 };
+
+/**
+ * Whether a link leaves the site.
+ *
+ * A link that leaves opens in a new tab and carries `rel="noopener"`. The
+ * rule lives here because two places render the channels — the header and
+ * the contact block of the profile — and the two must not disagree about
+ * which links are outside.
+ */
+export const isOutside = (href: string): boolean => href.startsWith('http');
