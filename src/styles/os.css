@@ -236,15 +236,6 @@
   border-color: var(--braise);
 }
 
-.cmd-link .cmd-key {
-  color: var(--braise);
-  opacity: 0.85;
-}
-
-.cmd-link[aria-current='page'] .cmd-key {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cmd-link {
     transition: none;
@@ -539,12 +530,6 @@
 
   .menu-right {
     order: 3;
-  }
-}
-
-@media (max-width: 30rem) {
-  .menu-nav .cmd-key {
-    display: none;
   }
 }
 

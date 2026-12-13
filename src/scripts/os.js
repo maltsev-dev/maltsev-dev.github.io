@@ -378,12 +378,6 @@
       closeAll(null, true);
     });
 
-    document.querySelectorAll('[data-action]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        closeAll();
-      });
-    });
-
   })();
 
   // ---- Scroll-linked effects ---------------------------------------------
@@ -464,64 +458,6 @@
     );
     items.forEach(function (el) {
       io.observe(el);
-    });
-  })();
-
-  // ---- Scroll-linked effects ---------------------------------------------
-  // One rAF loop writes a handful of custom properties that the CSS reads:
-  // hero drift and rule progress. Kept to transforms and opacity so
-  // scrolling never forces layout.
-  (function scrollFx() {
-    var hero = document.querySelector('.hero-scroll');
-    var rules = Array.prototype.slice.call(document.querySelectorAll('.rule-progress'));
-
-    if (reduceMotion) {
-      // No loop at all; every CSS rule has a sane static default.
-      return;
-    }
-
-    var queued = false;
-
-    function update() {
-      var vh = window.innerHeight || 1;
-
-      if (hero) {
-        var rect = hero.getBoundingClientRect();
-        // 0 when the hero top is at the viewport top, 1 when it has left.
-        var p = Math.min(1, Math.max(0, -rect.top / vh));
-        hero.style.setProperty('--scroll', p.toFixed(3));
-      }
-
-      rules.forEach(function (rule) {
-        var section = rule.closest('section');
-        if (!section) return;
-        var sr = section.getBoundingClientRect();
-        var sp = Math.min(1, Math.max(0, (vh - sr.top) / (vh + sr.height)));
-        rule.style.setProperty('--sec-progress', sp.toFixed(3));
-      });
-
-      queued = false;
-    }
-
-    function onScroll() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(update);
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
-  })();
-
-  // Opens the browser print dialog, which is how a visitor gets a PDF from a
-  // page: print, then "save as PDF".
-  (function printResource() {
-    var el = document.querySelector('[data-print]');
-    if (!el) return;
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.print();
     });
   })();
 
@@ -686,43 +622,6 @@
         e.preventDefault();
         first.focus();
       }
-    });
-  })();
-
-  // ---- Number shortcuts --------------------------------------------------
-  // 1..4 jump to the pages listed in the Sources menu. Ignored while a field has
-  // focus, so typing "2024" into the message box does not navigate away.
-  (function shortcuts() {
-    var targets = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
-    if (!targets.length) return;
-
-    document.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      var t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
-        return;
-      }
-      if (t && t.isContentEditable) return;
-
-      var hit = targets.find(function (a) {
-        return a.dataset.goto === e.key;
-      });
-      if (!hit) return;
-
-      e.preventDefault();
-      window.location.href = hit.getAttribute('href');
-    });
-  })();
-
-  // ---- Print -------------------------------------------------------------
-  // Native print dialog. The print stylesheet in os.css strips the interface
-  // and expands links, so the output is the résumé and not the screenshot.
-  (function printCv() {
-    var btn = document.querySelector('[data-action="print"]');
-    if (!btn) return;
-
-    btn.addEventListener('click', function () {
-      window.print();
     });
   })();
 
