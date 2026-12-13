@@ -367,7 +367,7 @@ h4 {
   margin: 0 0 0.6em;
   color: var(--creme);
   /* A heading that has to wrap should not leave one word alone on the last
-     line. Balance evens the lines instead: "I build AI systems that survive
+     line. Balance evens the lines instead: "I ship AI systems that survive
      production." breaks in two halves rather than orphaning "production.",
      and a four-line title breaks four ways instead of three and a stub. */
   text-wrap: balance;

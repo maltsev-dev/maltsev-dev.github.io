@@ -76,7 +76,7 @@ export async function renderLlms({ site }: APIContext, selfPath: string): Promis
     // instead, exactly as it does in the page titles.
     '# Maltsev · Forward Deployed Engineer',
     '',
-    `> Anatolii Maltsev, forward deployed engineer. I build AI systems that survive production: agent runtime security, retrieval quality, and the reliability layer underneath both. Four years of it in QA automation and platform test engineering, the rest in applied AI engineering, embedded Rust underneath it, and ${spellNumber(yearsOfExperience())} years of practice in total. This site is the work and the writing: what an agent is allowed to do, what happens when it does it anyway, and the hardware and toolchain work underneath.`,
+    `> Anatolii Maltsev, forward deployed engineer. I ship AI systems that survive production: agent runtime security, retrieval quality, and the reliability layer underneath both. Four years of it in QA automation and platform test engineering, the rest in applied AI engineering, embedded Rust underneath it, and ${spellNumber(yearsOfExperience())} years of practice in total. This site is the work and the writing: what an agent is allowed to do, what happens when it does it anyway, and the hardware and toolchain work underneath.`,
     '',
     'Everything here is English, server-rendered HTML with no login and no client-side requirement for reading. If you only need the map, stop after "Topics": the index below it is complete, so there is no need to crawl every post.',
     '',
