@@ -240,7 +240,12 @@ def check(build, base):
     mails = set()
     for body in JSON_LD.findall(html):
         mails.update(EMAIL.findall(body))
-    mails_in_header = [href for href in header_links if href.startswith("mailto:")]
+    # The header holds the address as a link, so the scheme comes off before
+    # the two are compared: the structured data names the address, the header
+    # names a link to it.
+    mails_in_header = [
+        href[len("mailto:"):] for href in header_links if href.startswith("mailto:")
+    ]
     if mails and mails_in_header:
         if mails == set(mails_in_header):
             lines.append(f"OK the structured data names the mail of the header ({', '.join(sorted(mails))})")
