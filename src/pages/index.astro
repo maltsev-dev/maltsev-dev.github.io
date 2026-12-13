@@ -33,19 +33,19 @@ const STATS = [
   {
     label: 'Years of practice',
     value: yearsOfExperience(),
-    href: '/experience/',
+    href: '/about/#experience',
     receipt: `Years of practice: see the ${yearsOfExperience()} years`,
   },
   {
     label: 'Skills in the toolkit',
     value: SKILL_COUNT,
-    href: '/experience/#skills',
+    href: '/about/#skills',
     receipt: `Skills in the toolkit: see the ${SKILL_COUNT} skills`,
   },
   {
     label: 'Systems shipped',
     value: MILESTONES.length + cases.length,
-    href: '/projects/',
+    href: '/about/#projects',
     receipt: `Systems shipped: see the ${MILESTONES.length + cases.length} systems`,
   },
   {
@@ -82,7 +82,7 @@ const recentPosts = recent.map((post) => ({
 
 <Base
   title="Forward Deployed Engineer"
-  description="I build AI systems that survive production: agent runtime security, retrieval quality, and the reliability layer underneath both."
+  description="I build AI systems that survive production, and I write down what breaks: agent runtime security, retrieval quality, and the reliability layer underneath both."
 >
   <!--
     One column, one left edge.
@@ -95,10 +95,10 @@ const recentPosts = recent.map((post) => ({
   -->
   <div class="home-page">
     <!--
-      The head of the page is the boot: the wordmark drawn in block
-      characters, the prompt that says who is typing and where, and the claim
-      in plain words underneath. A terminal shows the machine before it shows
-      the work, and so does this.
+      The head of the page: the wordmark drawn in block characters, the
+      prompt that says who is typing and where, and the claim in plain words
+      underneath. A terminal shows the machine before it shows the work, and
+      so does this.
     -->
     <section class="hero home-hero">
       <div class="home-head">
@@ -123,7 +123,8 @@ const recentPosts = recent.map((post) => ({
         most room to lose.
       -->
       <h1 data-reveal data-reveal-delay="60">
-        I build AI systems that survive production.
+        I build AI systems that survive production, and I write down what
+        breaks.
       </h1>
 
       <div class="btn-row home-cta" data-reveal data-reveal-delay="180">
