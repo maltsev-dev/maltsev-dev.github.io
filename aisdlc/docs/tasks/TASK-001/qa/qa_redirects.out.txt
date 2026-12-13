@@ -1,11 +1,11 @@
 build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
-FAIL projects/ holds no meta refresh to /about/#projects
-FAIL projects/ holds no canonical that names /about/#projects
-FAIL projects/ holds no visible link to /about/#projects
-FAIL experience/ holds no meta refresh to /about/#experience
-FAIL experience/ holds no canonical that names /about/#experience
-FAIL experience/ holds no visible link to /about/#experience
-FAIL contact/ holds no meta refresh to /about/#contact
-FAIL contact/ holds no canonical that names /about/#contact
-FAIL contact/ holds no visible link to /about/#contact
-FAIL an address holds no redirect document
+OK projects/ holds a meta refresh to /about/#projects
+OK projects/ holds a canonical that names /about/#projects
+OK projects/ holds a visible link to /about/#projects
+OK experience/ holds a meta refresh to /about/#experience
+OK experience/ holds a canonical that names /about/#experience
+OK experience/ holds a visible link to /about/#experience
+OK contact/ holds a meta refresh to /about/#contact
+OK contact/ holds a canonical that names /about/#contact
+OK contact/ holds a visible link to /about/#contact
+PASS the three addresses hold a redirect document

@@ -2,64 +2,64 @@ base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
 new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
 OK the bodies of the 69 posts are unchanged
 OK the new build holds the 69 posts of the base build
-FAIL index.html holds the main heading of the base build
-FAIL about/index.html holds the main heading of the base build
-FAIL blog/index.html holds the main heading of the base build
-FAIL 404.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL index.html holds the main heading of the base build
-FAIL a body changed or a heading stayed
+OK index.html holds a new main heading
+OK about/index.html holds a new main heading
+OK blog/index.html holds a new main heading
+OK 404.html holds a new main heading
+OK tags/actix-web/index.html holds a new main heading
+OK tags/actix_web/index.html is unchanged from the base build (a legacy document)
+OK tags/ai/index.html holds a new main heading
+OK tags/anchor/index.html holds a new main heading
+OK tags/android/index.html holds a new main heading
+OK tags/aot/index.html holds a new main heading
+OK tags/architecture/index.html holds a new main heading
+OK tags/audit/index.html holds a new main heading
+OK tags/authorization/index.html holds a new main heading
+OK tags/basic/index.html holds a new main heading
+OK tags/basic-electronics/index.html holds a new main heading
+OK tags/basic_electronics/index.html is unchanged from the base build (a legacy document)
+OK tags/budget/index.html holds a new main heading
+OK tags/cli/index.html holds a new main heading
+OK tags/clock/index.html holds a new main heading
+OK tags/compilers/index.html holds a new main heading
+OK tags/compliance/index.html holds a new main heading
+OK tags/cost/index.html holds a new main heading
+OK tags/cpp/index.html holds a new main heading
+OK tags/cpu/index.html holds a new main heading
+OK tags/embedded/index.html holds a new main heading
+OK tags/enforcement/index.html holds a new main heading
+OK tags/engineering/index.html holds a new main heading
+OK tags/gamedev/index.html holds a new main heading
+OK tags/gpio/index.html holds a new main heading
+OK tags/graphics/index.html holds a new main heading
+OK tags/interrupts/index.html holds a new main heading
+OK tags/java/index.html holds a new main heading
+OK tags/linker/index.html holds a new main heading
+OK tags/mcp/index.html holds a new main heading
+OK tags/memory/index.html holds a new main heading
+OK tags/mmio/index.html holds a new main heading
+OK tags/nrf52833/index.html holds a new main heading
+OK tags/nurse/index.html holds a new main heading
+OK tags/open-ai/index.html holds a new main heading
+OK tags/open_ai/index.html is unchanged from the base build (a legacy document)
+OK tags/operations/index.html holds a new main heading
+OK tags/peripherals/index.html holds a new main heading
+OK tags/product/index.html holds a new main heading
+OK tags/project/index.html holds a new main heading
+OK tags/pwm/index.html holds a new main heading
+OK tags/redis/index.html holds a new main heading
+OK tags/registers/index.html holds a new main heading
+OK tags/reliability/index.html holds a new main heading
+OK tags/rp2040/index.html holds a new main heading
+OK tags/rust/index.html holds a new main heading
+OK tags/security/index.html holds a new main heading
+OK tags/solana/index.html holds a new main heading
+OK tags/sp/index.html holds a new main heading
+OK tags/spring/index.html holds a new main heading
+OK tags/svg/index.html holds a new main heading
+OK tags/sync/index.html holds a new main heading
+OK tags/testing/index.html holds a new main heading
+OK tags/timers/index.html holds a new main heading
+OK tags/tui/index.html holds a new main heading
+OK tags/webassembly/index.html holds a new main heading
+PASS the bodies stay and the copy is rewritten

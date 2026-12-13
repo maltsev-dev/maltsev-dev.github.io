@@ -51,9 +51,14 @@ def case_sensitive(build):
         return not (Path(tmp) / "qacasprobe").exists()
 
 
-def is_redirect(text):
-    """Return True when the document is a redirect document."""
-    return 'http-equiv="refresh"' in text
+def is_legacy_stub(text):
+    """Return True when the document is one of the legacy stubs.
+
+    The stubs of the retired generator redirect with a script that replaces
+    the page. The redirect documents of the build itself are plain meta
+    refreshes, and a page of the site is not a redirect at all.
+    """
+    return 'window.location.replace' in text
 
 
 def check(build):
@@ -84,8 +89,8 @@ def check(build):
             continue
         if sensitive:
             # Two files: the stub keeps its name and its document.
-            stub = is_redirect(upper_file.read_text(encoding="utf-8"))
-            page = is_redirect(lower_file.read_text(encoding="utf-8"))
+            stub = is_legacy_stub(upper_file.read_text(encoding="utf-8"))
+            page = is_legacy_stub(lower_file.read_text(encoding="utf-8"))
             if not stub or page:
                 ok = False
                 lines.append(f"FAIL {upper}/ holds the legacy document and {lower}/ holds the page")
@@ -93,7 +98,12 @@ def check(build):
                 lines.append(f"OK {upper}/ holds the legacy document and {lower}/ holds the page")
         else:
             # One file: the page of the site won the name.
-            if is_redirect(lower_file.read_text(encoding="utf-8")):
+            #
+            # The page of a section is a redirect document now, so a refresh
+            # says nothing about who won the name. The legacy stub is the
+            # document that replaces itself with a script, and the page of
+            # the site never does.
+            if is_legacy_stub(lower_file.read_text(encoding="utf-8")):
                 ok = False
                 lines.append(f"FAIL {upper}/ and {lower}/ hold the legacy document and not the page")
             else:

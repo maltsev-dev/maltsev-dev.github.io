@@ -4,121 +4,123 @@ OK index.html holds the window frames
 OK index.html holds the listing rows
 OK index.html holds 13 ASCII art block(s)
 OK every one of the 69 posts holds at least two windows
-FAIL about/index.html holds 2 windows of the terminal motif
+OK about/index.html holds no window of the terminal motif
 OK about/index.html holds no ASCII art block
-FAIL blog/index.html holds 1 windows of the terminal motif
+OK blog/index.html holds no window of the terminal motif
 OK blog/index.html holds no ASCII art block
-FAIL tags/actix-web/index.html holds 1 windows of the terminal motif
+OK tags/actix-web/index.html holds no window of the terminal motif
 OK tags/actix-web/index.html holds no ASCII art block
 OK tags/actix_web/index.html holds no window of the terminal motif
 OK tags/actix_web/index.html holds no ASCII art block
-FAIL tags/ai/index.html holds 1 windows of the terminal motif
+OK tags/ai/index.html holds no window of the terminal motif
 OK tags/ai/index.html holds no ASCII art block
-FAIL tags/anchor/index.html holds 1 windows of the terminal motif
+OK tags/anchor/index.html holds no window of the terminal motif
 OK tags/anchor/index.html holds no ASCII art block
-FAIL tags/android/index.html holds 1 windows of the terminal motif
+OK tags/android/index.html holds no window of the terminal motif
 OK tags/android/index.html holds no ASCII art block
-FAIL tags/aot/index.html holds 1 windows of the terminal motif
+OK tags/aot/index.html holds no window of the terminal motif
 OK tags/aot/index.html holds no ASCII art block
-FAIL tags/architecture/index.html holds 1 windows of the terminal motif
+OK tags/architecture/index.html holds no window of the terminal motif
 OK tags/architecture/index.html holds no ASCII art block
-FAIL tags/audit/index.html holds 1 windows of the terminal motif
+OK tags/audit/index.html holds no window of the terminal motif
 OK tags/audit/index.html holds no ASCII art block
-FAIL tags/authorization/index.html holds 1 windows of the terminal motif
+OK tags/authorization/index.html holds no window of the terminal motif
 OK tags/authorization/index.html holds no ASCII art block
-FAIL tags/basic/index.html holds 1 windows of the terminal motif
+OK tags/basic/index.html holds no window of the terminal motif
 OK tags/basic/index.html holds no ASCII art block
-FAIL tags/basic-electronics/index.html holds 1 windows of the terminal motif
+OK tags/basic-electronics/index.html holds no window of the terminal motif
 OK tags/basic-electronics/index.html holds no ASCII art block
 OK tags/basic_electronics/index.html holds no window of the terminal motif
 OK tags/basic_electronics/index.html holds no ASCII art block
-FAIL tags/budget/index.html holds 1 windows of the terminal motif
+OK tags/budget/index.html holds no window of the terminal motif
 OK tags/budget/index.html holds no ASCII art block
-FAIL tags/cli/index.html holds 1 windows of the terminal motif
+OK tags/cli/index.html holds no window of the terminal motif
 OK tags/cli/index.html holds no ASCII art block
-FAIL tags/clock/index.html holds 1 windows of the terminal motif
+OK tags/clock/index.html holds no window of the terminal motif
 OK tags/clock/index.html holds no ASCII art block
-FAIL tags/compilers/index.html holds 1 windows of the terminal motif
+OK tags/compilers/index.html holds no window of the terminal motif
 OK tags/compilers/index.html holds no ASCII art block
-FAIL tags/compliance/index.html holds 1 windows of the terminal motif
+OK tags/compliance/index.html holds no window of the terminal motif
 OK tags/compliance/index.html holds no ASCII art block
-FAIL tags/cost/index.html holds 1 windows of the terminal motif
+OK tags/cost/index.html holds no window of the terminal motif
 OK tags/cost/index.html holds no ASCII art block
-FAIL tags/cpp/index.html holds 1 windows of the terminal motif
+OK tags/cpp/index.html holds no window of the terminal motif
 OK tags/cpp/index.html holds no ASCII art block
-FAIL tags/cpu/index.html holds 1 windows of the terminal motif
+OK tags/cpu/index.html holds no window of the terminal motif
 OK tags/cpu/index.html holds no ASCII art block
-FAIL tags/embedded/index.html holds 1 windows of the terminal motif
+OK tags/embedded/index.html holds no window of the terminal motif
 OK tags/embedded/index.html holds no ASCII art block
-FAIL tags/enforcement/index.html holds 1 windows of the terminal motif
+OK tags/enforcement/index.html holds no window of the terminal motif
 OK tags/enforcement/index.html holds no ASCII art block
-FAIL tags/engineering/index.html holds 1 windows of the terminal motif
+OK tags/engineering/index.html holds no window of the terminal motif
 OK tags/engineering/index.html holds no ASCII art block
-FAIL tags/gamedev/index.html holds 1 windows of the terminal motif
+OK tags/gamedev/index.html holds no window of the terminal motif
 OK tags/gamedev/index.html holds no ASCII art block
-FAIL tags/gpio/index.html holds 1 windows of the terminal motif
+OK tags/gpio/index.html holds no window of the terminal motif
 OK tags/gpio/index.html holds no ASCII art block
-FAIL tags/graphics/index.html holds 1 windows of the terminal motif
+OK tags/graphics/index.html holds no window of the terminal motif
 OK tags/graphics/index.html holds no ASCII art block
-FAIL tags/interrupts/index.html holds 1 windows of the terminal motif
+OK tags/interrupts/index.html holds no window of the terminal motif
 OK tags/interrupts/index.html holds no ASCII art block
-FAIL tags/java/index.html holds 1 windows of the terminal motif
+OK tags/java/index.html holds no window of the terminal motif
 OK tags/java/index.html holds no ASCII art block
-FAIL tags/linker/index.html holds 1 windows of the terminal motif
+OK tags/linker/index.html holds no window of the terminal motif
 OK tags/linker/index.html holds no ASCII art block
-FAIL tags/mcp/index.html holds 1 windows of the terminal motif
+OK tags/mcp/index.html holds no window of the terminal motif
 OK tags/mcp/index.html holds no ASCII art block
-FAIL tags/memory/index.html holds 1 windows of the terminal motif
+OK tags/memory/index.html holds no window of the terminal motif
 OK tags/memory/index.html holds no ASCII art block
-FAIL tags/mmio/index.html holds 1 windows of the terminal motif
+OK tags/mmio/index.html holds no window of the terminal motif
 OK tags/mmio/index.html holds no ASCII art block
-FAIL tags/nrf52833/index.html holds 1 windows of the terminal motif
+OK tags/nrf52833/index.html holds no window of the terminal motif
 OK tags/nrf52833/index.html holds no ASCII art block
-FAIL tags/nurse/index.html holds 1 windows of the terminal motif
+OK tags/nurse/index.html holds no window of the terminal motif
 OK tags/nurse/index.html holds no ASCII art block
-FAIL tags/open-ai/index.html holds 1 windows of the terminal motif
+OK tags/open-ai/index.html holds no window of the terminal motif
 OK tags/open-ai/index.html holds no ASCII art block
 OK tags/open_ai/index.html holds no window of the terminal motif
 OK tags/open_ai/index.html holds no ASCII art block
-FAIL tags/operations/index.html holds 1 windows of the terminal motif
+OK tags/operations/index.html holds no window of the terminal motif
 OK tags/operations/index.html holds no ASCII art block
-FAIL tags/peripherals/index.html holds 1 windows of the terminal motif
+OK tags/peripherals/index.html holds no window of the terminal motif
 OK tags/peripherals/index.html holds no ASCII art block
-FAIL tags/product/index.html holds 1 windows of the terminal motif
+OK tags/product/index.html holds no window of the terminal motif
 OK tags/product/index.html holds no ASCII art block
-FAIL tags/project/index.html holds 1 windows of the terminal motif
+OK tags/project/index.html holds no window of the terminal motif
 OK tags/project/index.html holds no ASCII art block
-FAIL tags/pwm/index.html holds 1 windows of the terminal motif
+OK tags/pwm/index.html holds no window of the terminal motif
 OK tags/pwm/index.html holds no ASCII art block
-FAIL tags/redis/index.html holds 1 windows of the terminal motif
+OK tags/redis/index.html holds no window of the terminal motif
 OK tags/redis/index.html holds no ASCII art block
-FAIL tags/registers/index.html holds 1 windows of the terminal motif
+OK tags/registers/index.html holds no window of the terminal motif
 OK tags/registers/index.html holds no ASCII art block
-FAIL tags/reliability/index.html holds 1 windows of the terminal motif
+OK tags/reliability/index.html holds no window of the terminal motif
 OK tags/reliability/index.html holds no ASCII art block
-FAIL tags/rp2040/index.html holds 1 windows of the terminal motif
+OK tags/rp2040/index.html holds no window of the terminal motif
 OK tags/rp2040/index.html holds no ASCII art block
-FAIL tags/rust/index.html holds 1 windows of the terminal motif
+OK tags/rust/index.html holds no window of the terminal motif
 OK tags/rust/index.html holds no ASCII art block
-FAIL tags/security/index.html holds 1 windows of the terminal motif
+OK tags/security/index.html holds no window of the terminal motif
 OK tags/security/index.html holds no ASCII art block
-FAIL tags/solana/index.html holds 1 windows of the terminal motif
+OK tags/solana/index.html holds no window of the terminal motif
 OK tags/solana/index.html holds no ASCII art block
-FAIL tags/sp/index.html holds 1 windows of the terminal motif
+OK tags/sp/index.html holds no window of the terminal motif
 OK tags/sp/index.html holds no ASCII art block
-FAIL tags/spring/index.html holds 1 windows of the terminal motif
+OK tags/spring/index.html holds no window of the terminal motif
 OK tags/spring/index.html holds no ASCII art block
-FAIL tags/svg/index.html holds 1 windows of the terminal motif
+OK tags/svg/index.html holds no window of the terminal motif
 OK tags/svg/index.html holds no ASCII art block
-FAIL tags/sync/index.html holds 1 windows of the terminal motif
+OK tags/sync/index.html holds no window of the terminal motif
 OK tags/sync/index.html holds no ASCII art block
-FAIL tags/testing/index.html holds 1 windows of the terminal motif
+OK tags/testing/index.html holds no window of the terminal motif
 OK tags/testing/index.html holds no ASCII art block
-FAIL tags/timers/index.html holds 1 windows of the terminal motif
+OK tags/timers/index.html holds no window of the terminal motif
 OK tags/timers/index.html holds no ASCII art block
-FAIL tags/tui/index.html holds 1 windows of the terminal motif
+OK tags/tui/index.html holds no window of the terminal motif
 OK tags/tui/index.html holds no ASCII art block
-FAIL tags/webassembly/index.html holds 1 windows of the terminal motif
+OK tags/webassembly/index.html holds no window of the terminal motif
 OK tags/webassembly/index.html holds no ASCII art block
-FAIL 404/index.html is missing from the build
-FAIL the two page modes do not hold
+OK 404.html holds no window of the terminal motif
+OK 404.html holds no ASCII art block
+OK the error page holds the inline script that prints the path
+PASS the two page modes hold

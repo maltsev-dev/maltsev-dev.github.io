@@ -2,17 +2,17 @@ build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
 OK index.html holds a main element with text
 OK about/index.html holds a main element with text
 OK blog/index.html holds a main element with text
-OK projects/index.html holds a main element with text
-OK experience/index.html holds a main element with text
+OK projects/index.html is a redirect document and holds no page
+OK experience/index.html is a redirect document and holds no page
 OK contact/index.html is a redirect document and holds no page
 OK 404.html holds a main element with text
 OK the writing index holds the titles of all 69 posts
-FAIL the profile page holds no contact block
-FAIL the profile page holds no projects block
-FAIL the profile page holds no stops block
-FAIL the profile page holds no toolkit block
+OK the contact block holds 4 channel links
+OK the projects block holds 12 records
+OK the stops block holds 6 records
+OK the toolkit holds 24 skills
 OK the home page holds 4 counters
 OK the home page holds 3 pillars
 OK the home page holds the portrait
 OK the home page holds the architecture figure
-FAIL a page hides its content
+PASS every page holds its content in the HTML

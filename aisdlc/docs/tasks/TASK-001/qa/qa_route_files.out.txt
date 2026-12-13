@@ -13,6 +13,6 @@ OK llm.txt is in the build
 OK 69 post files are under blog/
 OK 53 tag pages are under tags/
 the legacy tag stubs under tags/: actix_web, basic_electronics, open_ai
-FAIL projects/ holds the old page and not a redirect document
-FAIL experience/ holds the old page and not a redirect document
-FAIL the build misses a route
+OK projects/ holds a redirect document and not the old page
+OK experience/ holds a redirect document and not the old page
+PASS the build holds every route of the route map

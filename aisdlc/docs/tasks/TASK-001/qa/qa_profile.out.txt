@@ -1,55 +1,18 @@
 build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
-FAIL the profile page holds no id for contact, projects, experience, now, method, skills
+OK the profile page holds the ids contact, projects, experience, now, method, skills
 OK every anchor of the site that points into the profile page resolves
-FAIL the profile page holds no contact block
-FAIL the structured data or the header holds no mail address
-FAIL 127 page(s) hold the letter dialog:
-  ABOUT/index.html
-  BLOG/2023-06-26-html-scraper/index.html
-  BLOG/2023-07-05-android-emulator-launcher/index.html
-  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html
-  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html
-  BLOG/2024-10-07-tui-pomodoro-app/index.html
-  BLOG/2024-10-11-tui-inventory-app/index.html
-  BLOG/2024-10-19-actix-web-server/index.html
-  BLOG/2024-12-10-std-web-server/index.html
-  BLOG/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html
-FAIL 127 page(s) hold a part of the letter dialog:
-  ABOUT/index.html
-  BLOG/2023-06-26-html-scraper/index.html
-  BLOG/2023-07-05-android-emulator-launcher/index.html
-  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html
-  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html
-  BLOG/2024-10-07-tui-pomodoro-app/index.html
-  BLOG/2024-10-11-tui-inventory-app/index.html
-  BLOG/2024-10-19-actix-web-server/index.html
-  BLOG/2024-12-10-std-web-server/index.html
-  BLOG/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html
-FAIL 2 script(s) hold the code of the letter dialog:
-  _astro/Base.astro_astro_type_script_index_0_lang.BEuxt4s4.js (letter)
-  _astro/Base.astro_astro_type_script_index_0_lang.BEuxt4s4.js (letterModal)
-FAIL the profile page holds no block of the projects
-FAIL the profile page holds no block of the stops
-FAIL the profile page holds no block of the toolkit
-FAIL 41 record(s) of the base build are missing from the profile page:
-  AI Email Reply Agent
-  AI Lead Qualification Agent
-  AI Support Triage Agent
-  Social Media Agent: 7-Platform Publishing with Human Review
-  Internal Knowledge: Permission-aware RAG
-  Telegram Support Multi-Agent System
-  Dev-Nurse
-  RestOn
-  UE5 Shooter Game
-  Android Emulator Launcher
-  dev_stories_blog
-  Founder & Lead Engineer
-  Applied AI Engineer
-  Senior SDET
-  Senior SDET
-  SDET
-  QA Automation Engineer
-  Python
-  Rust
-  C++
-FAIL the profile page does not hold its contract
+OK the contact block holds 4 channel links
+OK the contact block holds the link to the resume
+OK the contact block holds no dialog
+OK the header and the contact block hold the same 4 channels
+OK the structured data names the mail of the header (mr.a.maltsev@gmail.com)
+OK no page holds the letter dialog
+OK no page holds a part of the letter dialog
+OK no script holds the code of the letter dialog
+OK the block of the projects holds 12 records, each with a details element
+OK the block of the stops holds 6 records, each with a details element
+OK the toolkit holds 24 skills
+OK the toolkit holds 5 tiers
+OK the toolkit prints the number 24
+OK every one of the 42 records of the base build is on the profile page
+PASS the profile page holds its contract

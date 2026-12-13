@@ -1,8 +1,9 @@
 build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
 OK every one of the 76 pages starts with the skip link and moves the focus to main
-FAIL the new build holds no focus ring token
+OK the new build holds the focus ring token (var(--encre))
+OK the focus ring keeps the value of the base build (#35ff8a)
 OK no element holds a positive tabindex
 OK every link and every control holds an accessible name
 OK no control the markup hides takes the focus
 NOTE the Tab pass over the home page, the profile page, the writing index, one post and the error page is a pass of a person
-FAIL an accessibility convention is broken
+PASS the accessibility conventions hold

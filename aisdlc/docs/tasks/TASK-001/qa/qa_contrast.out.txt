@@ -1,16 +1,27 @@
 base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
 new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
 the tokens of the base build: 21
-the tokens of the new build: 40
-FAIL the pair --encre on --papier has no colour to compare
-FAIL the pair --encre on --rouille has no colour to compare
-FAIL the pair --fort on --papier has no colour to compare
-FAIL the pair --fort on --rouille has no colour to compare
-FAIL the pair --creme on --papier has no colour to compare
-FAIL the pair --faible on --papier has no colour to compare
-FAIL the pair --braise on --papier has no colour to compare
-FAIL the pair --braise on --rouille has no colour to compare
-FAIL the pair --braise-txt on --papier has no colour to compare
-FAIL the pair --erreur on --papier has no colour to compare
-FAIL the pair --focus-ring on --papier has no colour to compare
-FAIL the contrast of the palette is lower
+the tokens of the new build: 66
+OK --encre on --papier reaches 15.13, the base build reaches 15.13
+OK --encre on --papier reaches 15.13
+OK --encre on --rouille reaches 14.17, the base build reaches 14.17
+OK --encre on --rouille reaches 14.17
+OK --fort on --papier reaches 7.86, the base build reaches 7.86
+OK --fort on --papier reaches 7.86
+OK --fort on --rouille reaches 7.37, the base build reaches 7.37
+OK --fort on --rouille reaches 7.37
+OK --creme on --papier reaches 17.80, the base build reaches 17.80
+OK --creme on --papier reaches 17.80
+OK --faible on --papier reaches 5.69, the base build reaches 5.69
+OK --faible on --papier reaches 5.69
+OK --braise on --papier reaches 12.40, the base build reaches 12.40
+OK --braise on --papier reaches 12.40
+OK --braise on --rouille reaches 11.62, the base build reaches 11.62
+OK --braise on --rouille reaches 11.62
+OK --braise-txt on --papier reaches 12.99, the base build reaches 12.99
+OK --braise-txt on --papier reaches 12.99
+OK --erreur on --papier reaches 8.99, the base build reaches 8.99
+OK --erreur on --papier reaches 8.99
+OK --focus-ring on --papier reaches 15.13, the base build reaches 15.13
+OK the focus ring reaches 15.13
+PASS the contrast of the palette holds
