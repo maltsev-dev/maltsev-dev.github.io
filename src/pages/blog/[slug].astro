@@ -7,6 +7,7 @@ import { formatDate } from '../../data/dates';
 import { tagSlug, tagLabel } from '../../lib/tags';
 import { displayTitle } from '../../lib/text';
 import { topicFor } from '../../data/topics';
+import '../../styles/tty.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');

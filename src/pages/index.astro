@@ -9,6 +9,7 @@ import { formatDateShort } from '../data/dates';
 import { MILESTONES } from '../data/milestones';
 import { SKILL_COUNT, yearsOfExperience } from '../lib/profile';
 import { displayTitle } from '../lib/text';
+import '../styles/tty.css';
 
 const posts = (await getCollection('posts')).sort((a, b) =>
   (b.data.date ?? '').localeCompare(a.data.date ?? '')

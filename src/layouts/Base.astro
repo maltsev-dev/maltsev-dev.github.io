@@ -3,17 +3,21 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/animation.css';
 import '../styles/os.css';
-import '../styles/tty.css';
 import Head from '../components/Head.astro';
 import StatusBar from '../components/StatusBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 // `skills.css` is not imported here. It styles one page and one page only —
-// the toolkit tree on /experience/ — and importing it from the layout put it
-// on every page of the site, including the ones that have no tree. The page
-// imports it itself; Astro then emits it as a chunk that only that page
+// the toolkit tree on the profile page — and importing it from the layout put
+// it on every page of the site, including the ones that have no tree. The
+// page imports it itself; Astro then emits it as a chunk that only that page
 // loads.
+//
+// `tty.css` is here for the same reason. The terminal motif stays on the
+// home page and in the posts, and the two of them import the stylesheet
+// themselves, so the other ten routes do not carry the frames they never
+// draw.
 
 interface Props {
   title?: string;
