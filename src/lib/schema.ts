@@ -8,6 +8,8 @@
  * hand.
  */
 
+import { CONTACT_EMAIL } from '../data/channels';
+
 /** The site owner, as the site names them. */
 export const AUTHOR = {
   name: 'Anatolii Maltsev',
@@ -26,10 +28,13 @@ export const AUTHOR = {
  *
  * It was written into five files by hand: the footer, the header, the
  * engagements page, the script that opens the mail client and the agent map.
- * An address that changes is a thing to change in one place, so it lives
- * here and everywhere else asks for it.
+ * An address that changes is a thing to change in one place, so it lives with
+ * the channels in `src/data/channels.ts` and everywhere else asks for it.
+ *
+ * It is re-exported here because the structured data of a page reads it, and
+ * the pages that show the channels read the same file.
  */
-export const CONTACT_EMAIL = 'mr.a.maltsev@gmail.com';
+export { CONTACT_EMAIL };
 
 /** A mailto link to the address above. */
 export const contactMailto = (subject?: string): string =>
