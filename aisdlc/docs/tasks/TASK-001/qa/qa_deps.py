@@ -129,6 +129,11 @@ def check(build, root):
         parts = path.relative_to(root).parts
         if parts[0].startswith(".") or parts[0] == "node_modules" or parts[0] == "dist":
             continue
+        if parts[0] == "aisdlc":
+            # The artifacts of the task framework, and the worktree of the
+            # base commit that the research names. Neither is a part of the
+            # site.
+            continue
         if parts[:2] == ("src", "pages"):
             # A page module is the route of a page and not a script.
             continue
