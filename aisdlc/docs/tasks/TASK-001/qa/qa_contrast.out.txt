@@ -1,0 +1,16 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+the tokens of the base build: 21
+the tokens of the new build: 40
+FAIL the pair --encre on --papier has no colour to compare
+FAIL the pair --encre on --rouille has no colour to compare
+FAIL the pair --fort on --papier has no colour to compare
+FAIL the pair --fort on --rouille has no colour to compare
+FAIL the pair --creme on --papier has no colour to compare
+FAIL the pair --faible on --papier has no colour to compare
+FAIL the pair --braise on --papier has no colour to compare
+FAIL the pair --braise on --rouille has no colour to compare
+FAIL the pair --braise-txt on --papier has no colour to compare
+FAIL the pair --erreur on --papier has no colour to compare
+FAIL the pair --focus-ring on --papier has no colour to compare
+FAIL the contrast of the palette is lower

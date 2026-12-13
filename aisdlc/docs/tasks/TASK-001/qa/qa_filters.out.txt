@@ -1,0 +1,15 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK the writing index holds 1 element with data-filters
+OK the writing index holds 1 element with data-grid
+OK the writing index holds 1 element with data-search
+OK the writing index holds 1 element with data-count
+OK the writing index holds 1 element with data-empty
+OK the writing index holds 69 cards
+OK every one of the 69 cards holds data-topic, data-tags, data-text
+OK the writing index holds 5 topic chips
+the reset chip of the topics: 1
+OK the writing index holds 14 tag chips
+OK the stylesheet hides the bar by default
+OK the inline script of the page shows the bar
+OK the module of the filter is unchanged (BLOG/index.html (inline))
+PASS the filter contract holds

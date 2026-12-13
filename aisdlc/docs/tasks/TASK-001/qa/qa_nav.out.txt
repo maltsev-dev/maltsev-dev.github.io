@@ -1,0 +1,293 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+FAIL index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK index.html holds one link to /about/
+OK index.html holds one link to /blog/
+OK index.html holds the brand link to /
+FAIL index.html holds the status bar but no link to /about/#contact
+FAIL index.html holds no call to action to /about/#contact
+FAIL about/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK about/index.html holds one link to /about/
+OK about/index.html holds one link to /blog/
+FAIL about/index.html holds the status bar but no link to /about/#contact
+FAIL blog/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/index.html holds one link to /about/
+OK blog/index.html holds one link to /blog/
+FAIL blog/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2023-06-26-html-scraper/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2023-06-26-html-scraper/index.html holds one link to /about/
+OK blog/2023-06-26-html-scraper/index.html holds one link to /blog/
+FAIL blog/2023-06-26-html-scraper/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2023-07-05-android-emulator-launcher/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2023-07-05-android-emulator-launcher/index.html holds one link to /about/
+OK blog/2023-07-05-android-emulator-launcher/index.html holds one link to /blog/
+FAIL blog/2023-07-05-android-emulator-launcher/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html holds one link to /about/
+OK blog/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html holds one link to /blog/
+FAIL blog/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-10-05-wasm-based-application-tax-calculator/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-10-05-wasm-based-application-tax-calculator/index.html holds one link to /about/
+OK blog/2024-10-05-wasm-based-application-tax-calculator/index.html holds one link to /blog/
+FAIL blog/2024-10-05-wasm-based-application-tax-calculator/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-10-07-tui-pomodoro-app/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-10-07-tui-pomodoro-app/index.html holds one link to /about/
+OK blog/2024-10-07-tui-pomodoro-app/index.html holds one link to /blog/
+FAIL blog/2024-10-07-tui-pomodoro-app/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-10-11-tui-inventory-app/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-10-11-tui-inventory-app/index.html holds one link to /about/
+OK blog/2024-10-11-tui-inventory-app/index.html holds one link to /blog/
+FAIL blog/2024-10-11-tui-inventory-app/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-10-19-actix-web-server/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-10-19-actix-web-server/index.html holds one link to /about/
+OK blog/2024-10-19-actix-web-server/index.html holds one link to /blog/
+FAIL blog/2024-10-19-actix-web-server/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2024-12-10-std-web-server/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2024-12-10-std-web-server/index.html holds one link to /about/
+OK blog/2024-12-10-std-web-server/index.html holds one link to /blog/
+FAIL blog/2024-12-10-std-web-server/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html holds one link to /about/
+OK blog/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html holds one link to /blog/
+FAIL blog/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-01-26-actix-web-ai-agent/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-01-26-actix-web-ai-agent/index.html holds one link to /about/
+OK blog/2025-01-26-actix-web-ai-agent/index.html holds one link to /blog/
+FAIL blog/2025-01-26-actix-web-ai-agent/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-03-04-simple-solana-counter-program/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-03-04-simple-solana-counter-program/index.html holds one link to /about/
+OK blog/2025-03-04-simple-solana-counter-program/index.html holds one link to /blog/
+FAIL blog/2025-03-04-simple-solana-counter-program/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-03-07-game-on-solana-guess-the-number/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-03-07-game-on-solana-guess-the-number/index.html holds one link to /about/
+OK blog/2025-03-07-game-on-solana-guess-the-number/index.html holds one link to /blog/
+FAIL blog/2025-03-07-game-on-solana-guess-the-number/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-03-19-anchor-cpi-cross-program-invocation-on-solana/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-03-19-anchor-cpi-cross-program-invocation-on-solana/index.html holds one link to /about/
+OK blog/2025-03-19-anchor-cpi-cross-program-invocation-on-solana/index.html holds one link to /blog/
+FAIL blog/2025-03-19-anchor-cpi-cross-program-invocation-on-solana/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-04-09-on-chain-key-value-storage/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-04-09-on-chain-key-value-storage/index.html holds one link to /about/
+OK blog/2025-04-09-on-chain-key-value-storage/index.html holds one link to /blog/
+FAIL blog/2025-04-09-on-chain-key-value-storage/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-05-27-from-rust-source-code-to-optimized-executable-inside-the-rust-compiler-pipeline/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-05-27-from-rust-source-code-to-optimized-executable-inside-the-rust-compiler-pipeline/index.html holds one link to /about/
+OK blog/2025-05-27-from-rust-source-code-to-optimized-executable-inside-the-rust-compiler-pipeline/index.html holds one link to /blog/
+FAIL blog/2025-05-27-from-rust-source-code-to-optimized-executable-inside-the-rust-compiler-pipeline/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-05-28-diving-into-the-world-of-semiconductors-from-atoms-to-crystals/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-05-28-diving-into-the-world-of-semiconductors-from-atoms-to-crystals/index.html holds one link to /about/
+OK blog/2025-05-28-diving-into-the-world-of-semiconductors-from-atoms-to-crystals/index.html holds one link to /blog/
+FAIL blog/2025-05-28-diving-into-the-world-of-semiconductors-from-atoms-to-crystals/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-05-29-critical-compression-of-embedded-firmware-understanding-cargo-size-and-linker-strategies-in-rust/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-05-29-critical-compression-of-embedded-firmware-understanding-cargo-size-and-linker-strategies-in-rust/index.html holds one link to /about/
+OK blog/2025-05-29-critical-compression-of-embedded-firmware-understanding-cargo-size-and-linker-strategies-in-rust/index.html holds one link to /blog/
+FAIL blog/2025-05-29-critical-compression-of-embedded-firmware-understanding-cargo-size-and-linker-strategies-in-rust/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-01-the-aesthetics-of-semiconductor-destruction-understanding-the-pn-junction/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-01-the-aesthetics-of-semiconductor-destruction-understanding-the-pn-junction/index.html holds one link to /about/
+OK blog/2025-06-01-the-aesthetics-of-semiconductor-destruction-understanding-the-pn-junction/index.html holds one link to /blog/
+FAIL blog/2025-06-01-the-aesthetics-of-semiconductor-destruction-understanding-the-pn-junction/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-05-from-rust-source-to-embedded-executable-a-deep-dive-into-the-compilation-process-for-embedded-systems/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-05-from-rust-source-to-embedded-executable-a-deep-dive-into-the-compilation-process-for-embedded-systems/index.html holds one link to /about/
+OK blog/2025-06-05-from-rust-source-to-embedded-executable-a-deep-dive-into-the-compilation-process-for-embedded-systems/index.html holds one link to /blog/
+FAIL blog/2025-06-05-from-rust-source-to-embedded-executable-a-deep-dive-into-the-compilation-process-for-embedded-systems/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-09-understanding-memory-management-in-rust-from-dynamically-sized-types-to-fat-pointers/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-09-understanding-memory-management-in-rust-from-dynamically-sized-types-to-fat-pointers/index.html holds one link to /about/
+OK blog/2025-06-09-understanding-memory-management-in-rust-from-dynamically-sized-types-to-fat-pointers/index.html holds one link to /blog/
+FAIL blog/2025-06-09-understanding-memory-management-in-rust-from-dynamically-sized-types-to-fat-pointers/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-12-gpio-general-purpose-input-output/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-12-gpio-general-purpose-input-output/index.html holds one link to /about/
+OK blog/2025-06-12-gpio-general-purpose-input-output/index.html holds one link to /blog/
+FAIL blog/2025-06-12-gpio-general-purpose-input-output/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-16-building-trustworthy-embedded-systems-with-rust/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-16-building-trustworthy-embedded-systems-with-rust/index.html holds one link to /about/
+OK blog/2025-06-16-building-trustworthy-embedded-systems-with-rust/index.html holds one link to /blog/
+FAIL blog/2025-06-16-building-trustworthy-embedded-systems-with-rust/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-24-rp2040-pico-w-lab/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-24-rp2040-pico-w-lab/index.html holds one link to /about/
+OK blog/2025-06-24-rp2040-pico-w-lab/index.html holds one link to /blog/
+FAIL blog/2025-06-24-rp2040-pico-w-lab/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-25-embedded-crates-ecosystem/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-25-embedded-crates-ecosystem/index.html holds one link to /about/
+OK blog/2025-06-25-embedded-crates-ecosystem/index.html holds one link to /blog/
+FAIL blog/2025-06-25-embedded-crates-ecosystem/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-28-serial-protocols/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-28-serial-protocols/index.html holds one link to /about/
+OK blog/2025-06-28-serial-protocols/index.html holds one link to /blog/
+FAIL blog/2025-06-28-serial-protocols/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-30-i2c-inter-integrated-circuit/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-30-i2c-inter-integrated-circuit/index.html holds one link to /about/
+OK blog/2025-06-30-i2c-inter-integrated-circuit/index.html holds one link to /blog/
+FAIL blog/2025-06-30-i2c-inter-integrated-circuit/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-30-spi-serial-peripheral-interface/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-30-spi-serial-peripheral-interface/index.html holds one link to /about/
+OK blog/2025-06-30-spi-serial-peripheral-interface/index.html holds one link to /blog/
+FAIL blog/2025-06-30-spi-serial-peripheral-interface/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-06-30-uart-universal-asynchronous-receiver-transmitter/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-06-30-uart-universal-asynchronous-receiver-transmitter/index.html holds one link to /about/
+OK blog/2025-06-30-uart-universal-asynchronous-receiver-transmitter/index.html holds one link to /blog/
+FAIL blog/2025-06-30-uart-universal-asynchronous-receiver-transmitter/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-01-debugging-firmware/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-01-debugging-firmware/index.html holds one link to /about/
+OK blog/2025-07-01-debugging-firmware/index.html holds one link to /blog/
+FAIL blog/2025-07-01-debugging-firmware/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-02-cpu-peripheral-i-o-communication-approaches-and-trade-offs/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-02-cpu-peripheral-i-o-communication-approaches-and-trade-offs/index.html holds one link to /about/
+OK blog/2025-07-02-cpu-peripheral-i-o-communication-approaches-and-trade-offs/index.html holds one link to /blog/
+FAIL blog/2025-07-02-cpu-peripheral-i-o-communication-approaches-and-trade-offs/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-02-mmio-memory-mapped-i-o/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-02-mmio-memory-mapped-i-o/index.html holds one link to /about/
+OK blog/2025-07-02-mmio-memory-mapped-i-o/index.html holds one link to /blog/
+FAIL blog/2025-07-02-mmio-memory-mapped-i-o/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-11-basic-embedded-rust-flow-cortex-m/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-11-basic-embedded-rust-flow-cortex-m/index.html holds one link to /about/
+OK blog/2025-07-11-basic-embedded-rust-flow-cortex-m/index.html holds one link to /blog/
+FAIL blog/2025-07-11-basic-embedded-rust-flow-cortex-m/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-11-mcu-peripherals/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-11-mcu-peripherals/index.html holds one link to /about/
+OK blog/2025-07-11-mcu-peripherals/index.html holds one link to /blog/
+FAIL blog/2025-07-11-mcu-peripherals/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-11-mcu-registers/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-11-mcu-registers/index.html holds one link to /about/
+OK blog/2025-07-11-mcu-registers/index.html holds one link to /blog/
+FAIL blog/2025-07-11-mcu-registers/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-13-pwm-pulse-width-modulation/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-13-pwm-pulse-width-modulation/index.html holds one link to /about/
+OK blog/2025-07-13-pwm-pulse-width-modulation/index.html holds one link to /blog/
+FAIL blog/2025-07-13-pwm-pulse-width-modulation/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-14-timers/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-14-timers/index.html holds one link to /about/
+OK blog/2025-07-14-timers/index.html holds one link to /blog/
+FAIL blog/2025-07-14-timers/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-15-interrupts-isr-ivt-nvic/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-15-interrupts-isr-ivt-nvic/index.html holds one link to /about/
+OK blog/2025-07-15-interrupts-isr-ivt-nvic/index.html holds one link to /blog/
+FAIL blog/2025-07-15-interrupts-isr-ivt-nvic/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-15-mcu-clock-system/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-15-mcu-clock-system/index.html holds one link to /about/
+OK blog/2025-07-15-mcu-clock-system/index.html holds one link to /blog/
+FAIL blog/2025-07-15-mcu-clock-system/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-16-mcu-synchronization/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-16-mcu-synchronization/index.html holds one link to /about/
+OK blog/2025-07-16-mcu-synchronization/index.html holds one link to /blog/
+FAIL blog/2025-07-16-mcu-synchronization/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-07-24-nrf52833-bbc-micro-bit/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-07-24-nrf52833-bbc-micro-bit/index.html holds one link to /about/
+OK blog/2025-07-24-nrf52833-bbc-micro-bit/index.html holds one link to /blog/
+FAIL blog/2025-07-24-nrf52833-bbc-micro-bit/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-11-30-from-image-to-pattern-building-a-cross-stitch-generator-as-a-cli-tool/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-11-30-from-image-to-pattern-building-a-cross-stitch-generator-as-a-cli-tool/index.html holds one link to /about/
+OK blog/2025-11-30-from-image-to-pattern-building-a-cross-stitch-generator-as-a-cli-tool/index.html holds one link to /blog/
+FAIL blog/2025-11-30-from-image-to-pattern-building-a-cross-stitch-generator-as-a-cli-tool/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-12-02-why-overspecialization-is-over-and-how-i-decided-to-create-my-own-ai-device-on-mcu/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-12-02-why-overspecialization-is-over-and-how-i-decided-to-create-my-own-ai-device-on-mcu/index.html holds one link to /about/
+OK blog/2025-12-02-why-overspecialization-is-over-and-how-i-decided-to-create-my-own-ai-device-on-mcu/index.html holds one link to /blog/
+FAIL blog/2025-12-02-why-overspecialization-is-over-and-how-i-decided-to-create-my-own-ai-device-on-mcu/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-12-05-hardware-and-firmware-organization-the-foundation-of-an-ai-device-on-the-esp32-s3/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-12-05-hardware-and-firmware-organization-the-foundation-of-an-ai-device-on-the-esp32-s3/index.html holds one link to /about/
+OK blog/2025-12-05-hardware-and-firmware-organization-the-foundation-of-an-ai-device-on-the-esp32-s3/index.html holds one link to /blog/
+FAIL blog/2025-12-05-hardware-and-firmware-organization-the-foundation-of-an-ai-device-on-the-esp32-s3/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2025-12-26-tinyml-on-mcu-from-dataset-to-real-time-inference-in-rust-firmware/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2025-12-26-tinyml-on-mcu-from-dataset-to-real-time-inference-in-rust-firmware/index.html holds one link to /about/
+OK blog/2025-12-26-tinyml-on-mcu-from-dataset-to-real-time-inference-in-rust-firmware/index.html holds one link to /blog/
+FAIL blog/2025-12-26-tinyml-on-mcu-from-dataset-to-real-time-inference-in-rust-firmware/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-01-07-from-device-to-system-communication-backend-and-dashboard-for-an-embedded-ai-product/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-01-07-from-device-to-system-communication-backend-and-dashboard-for-an-embedded-ai-product/index.html holds one link to /about/
+OK blog/2026-01-07-from-device-to-system-communication-backend-and-dashboard-for-an-embedded-ai-product/index.html holds one link to /blog/
+FAIL blog/2026-01-07-from-device-to-system-communication-backend-and-dashboard-for-an-embedded-ai-product/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-04-07-the-ai-pipeline-is-not-optional/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-04-07-the-ai-pipeline-is-not-optional/index.html holds one link to /about/
+OK blog/2026-04-07-the-ai-pipeline-is-not-optional/index.html holds one link to /blog/
+FAIL blog/2026-04-07-the-ai-pipeline-is-not-optional/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-06-01-the-seam-between-model-and-execution/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-06-01-the-seam-between-model-and-execution/index.html holds one link to /about/
+OK blog/2026-06-01-the-seam-between-model-and-execution/index.html holds one link to /blog/
+FAIL blog/2026-06-01-the-seam-between-model-and-execution/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-06-07-intercept-tool-calls-before-execution/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-06-07-intercept-tool-calls-before-execution/index.html holds one link to /about/
+OK blog/2026-06-07-intercept-tool-calls-before-execution/index.html holds one link to /blog/
+FAIL blog/2026-06-07-intercept-tool-calls-before-execution/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-06-13-permissions-are-categories-authorizations-are-instances/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-06-13-permissions-are-categories-authorizations-are-instances/index.html holds one link to /about/
+OK blog/2026-06-13-permissions-are-categories-authorizations-are-instances/index.html holds one link to /blog/
+FAIL blog/2026-06-13-permissions-are-categories-authorizations-are-instances/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-06-19-choosing-an-agent-runtime-security-layer/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-06-19-choosing-an-agent-runtime-security-layer/index.html holds one link to /about/
+OK blog/2026-06-19-choosing-an-agent-runtime-security-layer/index.html holds one link to /blog/
+FAIL blog/2026-06-19-choosing-an-agent-runtime-security-layer/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-06-26-agent-budget-is-a-permission-not-a-limit/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-06-26-agent-budget-is-a-permission-not-a-limit/index.html holds one link to /about/
+OK blog/2026-06-26-agent-budget-is-a-permission-not-a-limit/index.html holds one link to /blog/
+FAIL blog/2026-06-26-agent-budget-is-a-permission-not-a-limit/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-07-02-budget-enforcement-per-llm-call/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-07-02-budget-enforcement-per-llm-call/index.html holds one link to /about/
+OK blog/2026-07-02-budget-enforcement-per-llm-call/index.html holds one link to /blog/
+FAIL blog/2026-07-02-budget-enforcement-per-llm-call/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-07-08-atomic-budget-reservation-redis-lua/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-07-08-atomic-budget-reservation-redis-lua/index.html holds one link to /about/
+OK blog/2026-07-08-atomic-budget-reservation-redis-lua/index.html holds one link to /blog/
+FAIL blog/2026-07-08-atomic-budget-reservation-redis-lua/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-07-14-agent-loops-need-an-external-stopping-boundary/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-07-14-agent-loops-need-an-external-stopping-boundary/index.html holds one link to /about/
+OK blog/2026-07-14-agent-loops-need-an-external-stopping-boundary/index.html holds one link to /blog/
+FAIL blog/2026-07-14-agent-loops-need-an-external-stopping-boundary/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-07-20-fail-closed-is-not-a-single-switch/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-07-20-fail-closed-is-not-a-single-switch/index.html holds one link to /about/
+OK blog/2026-07-20-fail-closed-is-not-a-single-switch/index.html holds one link to /blog/
+FAIL blog/2026-07-20-fail-closed-is-not-a-single-switch/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-07-26-how-hitl-approvals-get-bypassed/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-07-26-how-hitl-approvals-get-bypassed/index.html holds one link to /about/
+OK blog/2026-07-26-how-hitl-approvals-get-bypassed/index.html holds one link to /blog/
+FAIL blog/2026-07-26-how-hitl-approvals-get-bypassed/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-08-01-human-approval-is-not-authorization/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-08-01-human-approval-is-not-authorization/index.html holds one link to /about/
+OK blog/2026-08-01-human-approval-is-not-authorization/index.html holds one link to /blog/
+FAIL blog/2026-08-01-human-approval-is-not-authorization/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-08-08-approval-is-security-state-not-session-state/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-08-08-approval-is-security-state-not-session-state/index.html holds one link to /about/
+OK blog/2026-08-08-approval-is-security-state-not-session-state/index.html holds one link to /blog/
+FAIL blog/2026-08-08-approval-is-security-state-not-session-state/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-08-14-material-fields-and-canonicalization/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-08-14-material-fields-and-canonicalization/index.html holds one link to /about/
+OK blog/2026-08-14-material-fields-and-canonicalization/index.html holds one link to /blog/
+FAIL blog/2026-08-14-material-fields-and-canonicalization/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-08-20-reducing-hitl-approval-fatigue/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-08-20-reducing-hitl-approval-fatigue/index.html holds one link to /about/
+OK blog/2026-08-20-reducing-hitl-approval-fatigue/index.html holds one link to /blog/
+FAIL blog/2026-08-20-reducing-hitl-approval-fatigue/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-08-26-scope-agent-permissions-to-the-credential/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-08-26-scope-agent-permissions-to-the-credential/index.html holds one link to /about/
+OK blog/2026-08-26-scope-agent-permissions-to-the-credential/index.html holds one link to /blog/
+FAIL blog/2026-08-26-scope-agent-permissions-to-the-credential/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-09-01-mcp-tool-identity-not-tool-name/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-09-01-mcp-tool-identity-not-tool-name/index.html holds one link to /about/
+OK blog/2026-09-01-mcp-tool-identity-not-tool-name/index.html holds one link to /blog/
+FAIL blog/2026-09-01-mcp-tool-identity-not-tool-name/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-09-07-authority-and-evidence-have-separate-lifecycles/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-09-07-authority-and-evidence-have-separate-lifecycles/index.html holds one link to /about/
+OK blog/2026-09-07-authority-and-evidence-have-separate-lifecycles/index.html holds one link to /blog/
+FAIL blog/2026-09-07-authority-and-evidence-have-separate-lifecycles/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-09-13-authority-over-its-own-authority/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-09-13-authority-over-its-own-authority/index.html holds one link to /about/
+OK blog/2026-09-13-authority-over-its-own-authority/index.html holds one link to /blog/
+FAIL blog/2026-09-13-authority-over-its-own-authority/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-09-19-operator-control-must-be-external-state/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-09-19-operator-control-must-be-external-state/index.html holds one link to /about/
+OK blog/2026-09-19-operator-control-must-be-external-state/index.html holds one link to /blog/
+FAIL blog/2026-09-19-operator-control-must-be-external-state/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-09-25-audit-trail-for-ai-agent-tool-calls/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-09-25-audit-trail-for-ai-agent-tool-calls/index.html holds one link to /about/
+OK blog/2026-09-25-audit-trail-for-ai-agent-tool-calls/index.html holds one link to /blog/
+FAIL blog/2026-09-25-audit-trail-for-ai-agent-tool-calls/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-10-01-testing-agent-policies-against-adversarial-inputs/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-10-01-testing-agent-policies-against-adversarial-inputs/index.html holds one link to /about/
+OK blog/2026-10-01-testing-agent-policies-against-adversarial-inputs/index.html holds one link to /blog/
+FAIL blog/2026-10-01-testing-agent-policies-against-adversarial-inputs/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-10-07-four-valid-permissions-one-unacceptable-chain/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-10-07-four-valid-permissions-one-unacceptable-chain/index.html holds one link to /about/
+OK blog/2026-10-07-four-valid-permissions-one-unacceptable-chain/index.html holds one link to /blog/
+FAIL blog/2026-10-07-four-valid-permissions-one-unacceptable-chain/index.html holds the status bar but no link to /about/#contact
+FAIL blog/2026-10-10-unknown-outcome-is-not-a-failure-state/index.html holds the entries /about/, /blog/, /experience/, /projects/, the contract names /about/, /blog/
+OK blog/2026-10-10-unknown-outcome-is-not-a-failure-state/index.html holds one link to /about/
+OK blog/2026-10-10-unknown-outcome-is-not-a-failure-state/index.html holds one link to /blog/
+FAIL blog/2026-10-10-unknown-outcome-is-not-a-failure-state/index.html holds the status bar but no link to /about/#contact
+pages checked: 72 (69 posts)
+FAIL the navigation does not hold two entries

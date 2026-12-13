@@ -1,0 +1,65 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK the bodies of the 69 posts are unchanged
+OK the new build holds the 69 posts of the base build
+FAIL index.html holds the main heading of the base build
+FAIL about/index.html holds the main heading of the base build
+FAIL blog/index.html holds the main heading of the base build
+FAIL 404.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL index.html holds the main heading of the base build
+FAIL a body changed or a heading stayed

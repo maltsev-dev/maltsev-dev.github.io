@@ -1,0 +1,64 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+the keys the base build stores a theme under: theme
+FAIL 128 page(s) carry the attribute data-theme:
+  404.html
+  ABOUT/index.html
+  BLOG/2023-06-26-html-scraper/index.html
+  BLOG/2023-07-05-android-emulator-launcher/index.html
+  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html
+  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html
+  BLOG/2024-10-07-tui-pomodoro-app/index.html
+  BLOG/2024-10-11-tui-inventory-app/index.html
+  BLOG/2024-10-19-actix-web-server/index.html
+  BLOG/2024-12-10-std-web-server/index.html
+FAIL 128 inline script(s) read the storage:
+  404.html
+  ABOUT/index.html
+  BLOG/2023-06-26-html-scraper/index.html
+  BLOG/2023-07-05-android-emulator-launcher/index.html
+  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html
+  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html
+  BLOG/2024-10-07-tui-pomodoro-app/index.html
+  BLOG/2024-10-11-tui-inventory-app/index.html
+  BLOG/2024-10-19-actix-web-server/index.html
+  BLOG/2024-12-10-std-web-server/index.html
+FAIL a stylesheet carries a selector of the attribute data-theme
+FAIL 129 script(s) touch a stored theme key:
+  _astro/Base.astro_astro_type_script_index_0_lang.BEuxt4s4.js (theme)
+  404.html (theme)
+  ABOUT/index.html (theme)
+  BLOG/2023-06-26-html-scraper/index.html (theme)
+  BLOG/2023-07-05-android-emulator-launcher/index.html (theme)
+  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html (theme)
+  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html (theme)
+  BLOG/2024-10-07-tui-pomodoro-app/index.html (theme)
+  BLOG/2024-10-11-tui-inventory-app/index.html (theme)
+  BLOG/2024-10-19-actix-web-server/index.html (theme)
+the green ramp of the base build holds 21 values
+the amber ramp of the base build holds 22 values
+FAIL the new build holds 2 blocks of :root, the contract names one
+OK the new build holds no rule of prefers-color-scheme
+FAIL 21 value(s) of the green ramp are not the base values of the new build:
+  --papier: #000a06 -> missing
+  --rouille: #03150c -> missing
+  --grid: #14432f -> missing
+  --braise: #00e5c0 -> missing
+  --encre: #35ff8a -> missing
+  --creme: #c2ffdb -> missing
+  --fort: #24b96a -> missing
+  --faible: #1e9c58 -> missing
+  --erreur: #ff8f6e -> missing
+  --braise-txt: #5fe6c2 -> missing
+  --focus-ring: var(--encre) -> missing
+  --code-kw: #a7e0ac -> missing
+  --code-str: #b7e8c0 -> missing
+  --code-num: #ffd0dc -> missing
+  --code-cm: #cfe6d1 -> missing
+  --ok: #7dffa0 -> missing
+  --placeholder: #1e9c58 -> missing
+  --table-rule: #1c6b47 -> missing
+  --led-on: #35ff8a -> missing
+  --led-warn: #ffd24a -> missing
+OK the new block holds none of the 10 colours of the ramps of the base build
+FAIL the theme mechanism or the palette is wrong

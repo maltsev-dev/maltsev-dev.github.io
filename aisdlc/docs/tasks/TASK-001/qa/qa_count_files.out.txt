@@ -1,0 +1,9 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+html files: 261 (the contract names 261 on a case-insensitive filesystem)
+OK the build holds 261 HTML files
+OK ABOUT/ and about/ are merged and hold the page
+OK BLOG/ and blog/ are merged and hold the page
+OK EXPERIENCE/ and experience/ are merged and hold the page
+OK PROJECTS/ and projects/ are merged and hold the page
+the four merged directories: ABOUT/ and about/, BLOG/ and blog/, EXPERIENCE/ and experience/, PROJECTS/ and projects/
+PASS the file count of every build matches the build contract

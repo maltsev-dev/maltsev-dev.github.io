@@ -1,0 +1,11 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+repository: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io
+FAIL the years counter has no link to /about/#experience
+FAIL the skills counter has no link to /about/#skills
+FAIL the systems counter has no link to /about/#projects
+OK the notes counter points at /blog/ and reads 69 (Years of practice)
+FAIL the skills counter reads None, the contract names 24
+FAIL the systems counter reads None, the contract names 12
+OK the notes counter reads 69, the repository holds 69 posts
+FAIL a counter of the home page is wrong

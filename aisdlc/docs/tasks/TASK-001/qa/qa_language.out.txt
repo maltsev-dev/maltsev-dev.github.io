@@ -1,0 +1,4 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK none of the 261 files holds a character of the Cyrillic range
+OK the lang attribute is 'en' on all 261 pages
+PASS the site is in English

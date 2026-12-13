@@ -1,0 +1,18 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK index.html is in the build
+OK about/index.html is in the build
+OK blog/index.html is in the build
+OK projects/index.html is in the build
+OK experience/index.html is in the build
+OK contact/index.html is in the build
+OK 404.html is in the build
+OK rss.xml is in the build
+OK sitemap.xml is in the build
+OK llms.txt is in the build
+OK llm.txt is in the build
+OK 69 post files are under blog/
+OK 53 tag pages are under tags/
+the legacy tag stubs under tags/: actix_web, basic_electronics, open_ai
+FAIL projects/ holds the old page and not a redirect document
+FAIL experience/ holds the old page and not a redirect document
+FAIL the build misses a route

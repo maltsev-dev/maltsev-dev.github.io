@@ -1,0 +1,8 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+repository: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io
+routes in the manifest: 137
+OK every one of the 137 routes has a file of the same case under static/
+OK static/ is unchanged since d1b2059
+OK all 137 routes resolve to a file of the build
+resolved routes: 137
+PASS every legacy route keeps its file

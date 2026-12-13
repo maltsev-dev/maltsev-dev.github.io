@@ -1,0 +1,9 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+repository: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io
+OK the project keeps the dependencies @astrojs/mdx, @astrojs/rss, astro
+OK the dependencies are unchanged since d1b2059
+OK the lock file holds no new package (437 packages)
+OK none of the 2 emitted scripts holds an import of a framework
+OK every import of an emitted script leads to a file of the build
+OK every script of the project lives in src/scripts/
+PASS the stack holds no new dependency

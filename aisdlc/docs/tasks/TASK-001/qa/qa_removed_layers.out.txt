@@ -1,0 +1,46 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+the class selectors of the layers in the base build: bg-glow, bg-grid, boot-bar, boot-box, boot-cursor, boot-line, boot-overlay, crt, progress-rail, tube-flicker
+the custom properties of the layers in the base build: none
+the identifiers of the layers in the base build: boot, bootLines, bootOverlay, booted, crt
+FAIL 1016 element(s) of the markup hold a class of a layer:
+  ABOUT/index.html (class=crt)
+  ABOUT/index.html (class=boot-overlay)
+  ABOUT/index.html (class=boot-box)
+  ABOUT/index.html (class=boot-bar)
+  ABOUT/index.html (class=progress-rail)
+  ABOUT/index.html (class=bg-grid)
+  ABOUT/index.html (class=bg-glow)
+  ABOUT/index.html (class=tube-flicker)
+  BLOG/2023-06-26-html-scraper/index.html (class=crt)
+  BLOG/2023-06-26-html-scraper/index.html (class=boot-overlay)
+FAIL 1143 attribute(s) of the markup hold a term of a layer:
+  ABOUT/index.html (class=crt)
+  ABOUT/index.html (class=boot-overlay)
+  ABOUT/index.html (id=bootOverlay)
+  ABOUT/index.html (class=boot-box)
+  ABOUT/index.html (id=bootLines)
+  ABOUT/index.html (class=boot-bar)
+  ABOUT/index.html (class=progress-rail)
+  ABOUT/index.html (class=bg-grid)
+  ABOUT/index.html (class=bg-glow)
+  BLOG/2023-06-26-html-scraper/index.html (class=crt)
+FAIL the stylesheets hold 10 class selector(s) of a layer:
+  .bg-glow
+  .bg-grid
+  .boot-bar
+  .boot-box
+  .boot-cursor
+  .boot-line
+  .boot-overlay
+  .crt
+  .progress-rail
+  .tube-flicker
+OK the stylesheets hold no custom property of a layer
+FAIL the scripts hold 5 identifier(s) of a layer:
+  boot
+  bootLines
+  bootOverlay
+  booted
+  crt
+FAIL a layer of the base build is still there

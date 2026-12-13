@@ -1,0 +1,16 @@
+build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK no script binds the keys 1 to 4
+FAIL 127 page(s) advertise a shortcut:
+  ABOUT/index.html
+  BLOG/2023-06-26-html-scraper/index.html
+  BLOG/2023-07-05-android-emulator-launcher/index.html
+  BLOG/2024-09-15-exploring-c-game-development-with-unreal-engine-5/index.html
+  BLOG/2024-10-05-wasm-based-application-tax-calculator/index.html
+  BLOG/2024-10-07-tui-pomodoro-app/index.html
+  BLOG/2024-10-11-tui-inventory-app/index.html
+  BLOG/2024-10-19-actix-web-server/index.html
+  BLOG/2024-12-10-std-web-server/index.html
+  BLOG/2025-01-15-rust-toolchain-a-complete-guide-to-managing-and-configuring-your-rust-environment/index.html
+OK no script writes to the clipboard
+OK no page holds a copy control
+FAIL a shortcut or a copy action is still there

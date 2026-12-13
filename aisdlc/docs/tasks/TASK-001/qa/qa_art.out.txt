@@ -1,0 +1,8 @@
+base build: C:\Users\Anatolii Maltsev\Documents\aisdlc-base\dist
+new build: C:\Users\Anatolii Maltsev\Documents\maltsev-dev.github.io\dist
+OK the text of the portrait is equal to the text of the base build
+OK the accessible label of the portrait is equal to the label of the base build
+OK the text of the figure is equal to the text of the base build
+OK the accessible label of the figure is equal to the label of the base build
+OK the figure holds 2036 columns, as the base build
+PASS the portrait and the figure stay
