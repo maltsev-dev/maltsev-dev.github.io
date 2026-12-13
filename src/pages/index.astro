@@ -82,7 +82,7 @@ const recentPosts = recent.map((post) => ({
 
 <Base
   title="Forward Deployed Engineer"
-  description="I build AI systems that survive production, and I write down what breaks: agent runtime security, retrieval quality, and the reliability layer underneath both."
+  description="I ship AI systems that survive production: agent runtime security, retrieval quality, and the reliability layer underneath both."
 >
   <!--
     One column, one left edge.
@@ -123,8 +123,7 @@ const recentPosts = recent.map((post) => ({
         most room to lose.
       -->
       <h1 data-reveal data-reveal-delay="60">
-        I build AI systems that survive production, and I write down what
-        breaks.
+        I ship AI systems that survive production.
       </h1>
 
       <div class="btn-row home-cta" data-reveal data-reveal-delay="180">
@@ -366,10 +365,12 @@ const recentPosts = recent.map((post) => ({
       /*
         The claim, in the column beside the picture.
 
-        It is the loudest thing on the page, so it keeps its size, and the
-        column beside the picture is the one that gives way: the line is
-        nine hundred and twenty pixels wide at the size the claim reads at,
-        which is what the left column has to offer at this size.
+        It is the loudest thing on the page, so it keeps the size the scale
+        gives it, and the column beside the picture is the one that gives
+        way: the column is nine hundred and twenty pixels wide, and
+        twenty-seven characters of the monospaced face fit in it at the size
+        the claim reads at. The claim is forty-two characters, so it takes
+        two lines — one and a half would be a line and a stub.
       */
       font-size: var(--fs-display);
     }

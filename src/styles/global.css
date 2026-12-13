@@ -193,11 +193,12 @@
   --fs-h2: 1.5rem;
   --fs-h1: 2rem;
   /* The display step carries the headline of the home page. A monospaced face
-     is much wider than the poster face it replaced: at the old 3.1rem the
-     claim ran to a thousand pixels and broke into one very long line and a
-     stub. The clamp comes down so the claim fits on one or two deliberate
-     lines at every width. */
-  --fs-display: clamp(1.35rem, 3.6vw, 2.4rem);
+     is much wider than the poster face it replaced: at the old 3.1rem a claim
+     of forty-one characters ran to a thousand pixels and broke into one very
+     long line and a stub. The step is big on purpose, so the claim is short
+     enough to hold it: twenty-seven characters fit in the column beside the
+     picture, and the claim is forty-two. */
+  --fs-display: clamp(2.25rem, 5vw, 3.5rem);
 
   /* ----- Spacing scale -----------------------------------------------------
      The gaps in the site were twenty-two different rem values with nothing
@@ -393,9 +394,9 @@ h3 {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   text-shadow: var(--glow);
-  /* The headline takes the display step of the scale. The reason the step is
-     clamped the way it is stands with the token. */
-  font-size: var(--fs-display);
+  /* A page heading takes the page step of the scale. The display step belongs
+     to the headline of the home page, and that page sets it for itself. */
+  font-size: var(--fs-h1);
 }
 
 /* A section heading is a label on a panel. It gets a block in front of it,
