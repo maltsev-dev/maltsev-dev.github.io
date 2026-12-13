@@ -775,100 +775,6 @@
   }
 }
 
-/* ----- Idle background ---------------------------------------------------
-   A slow drift of the grid plus two very soft accent blooms. Pure transform
-   and opacity on fixed layers, so nothing here can trigger layout or scroll
-   cost during normal reading.
-   ---------------------------------------------------------------------- */
-.bg-glow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/*
-  The blooms are gradients, not blurred discs.
-
-  A `filter: blur()` here looked right in isolation and was wrong on the
-  page: a filter samples the backdrop of the element it is applied to, and
-  the backdrop of a fixed layer sitting at `z-index: -1` includes the text
-  the site has already painted. The browser therefore blurred a copy of the
-  page's own type into the glow, and every headline that passed under the
-  bloom grew a washed-out double behind it — the ghost of the words, one
-  blur wider than the words themselves.
-
-  A radial gradient is the same soft bloom with no filter to sample
-  anything, so nothing is doubled and the compositing cost of an 80px blur
-  on a full-screen layer goes away with it.
-*/
-.bg-glow::before,
-.bg-glow::after {
-  content: '';
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 50%;
-  opacity: 0.16;
-}
-
-.bg-glow::before {
-  top: -20vmax;
-  left: -15vmax;
-  background: radial-gradient(circle closest-side, var(--braise) 0%, transparent 70%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-
-.bg-glow::after {
-  bottom: -25vmax;
-  right: -20vmax;
-  background: radial-gradient(circle closest-side, var(--rouille) 0%, transparent 70%);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate3d(12vmax, 8vmax, 0) scale(1.15);
-  }
-}
-
-@keyframes drift-b {
-  to {
-    transform: translate3d(-10vmax, -6vmax, 0) scale(1.1);
-  }
-}
-
-/* The grid drifts on its own clock rather than reacting to scroll: the page
-   keeps a slow pulse while the visitor is reading still. */
-.bg-grid {
-  position: fixed;
-  inset: -15%;
-  z-index: -2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  animation: grid-drift 40s linear infinite;
-}
-
-@keyframes grid-drift {
-  to {
-    transform: translate3d(-3rem, -3rem, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-glow::before,
-  .bg-glow::after,
-  .bg-grid {
-    animation: none !important;
-    transform: none;
-    will-change: auto;
-  }
-}
-
 /* ----- ASCII architecture figure ---------------------------------------
    The art is a <pre> so column alignment is exact. Zones highlight on hover
    and the readout below explains the stage under the cursor.
@@ -1664,15 +1570,10 @@
   .status-bar,
   .menu-bar,
   .site-footer,
-  .progress-rail,
-  .boot-overlay,
-  .crt::after,
   .btn-row,
   .skip-link,
   .eyebrow,
-  .pulse-dot,
-  .bg-grid,
-  .bg-glow {
+  .pulse-dot {
     display: none !important;
   }
 

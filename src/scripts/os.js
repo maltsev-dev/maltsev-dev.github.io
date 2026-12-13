@@ -11,12 +11,11 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Scroll lock --------------------------------------------------------
-  // Three things lock the page while they are open: the boot overlay, the
-  // letter form and the stage dialog. Each used to write
-  // `body.style.overflow` directly, so the first of them to finish released
-  // the lock for all of them — open the letter form while the boot sequence
-  // was still playing and the page scrolled behind it. A counter gives every
-  // owner its own release.
+  // Two things lock the page while they are open: the letter form and the
+  // stage dialog. Each used to write `body.style.overflow` directly, so the
+  // first of them to finish released the lock for all of them — open the
+  // letter form while the other dialog was still open and the page scrolled
+  // behind it. A counter gives every owner its own release.
   var scrollLocks = 0;
 
   function lockScroll() {
@@ -28,108 +27,6 @@
     scrollLocks = Math.max(0, scrollLocks - 1);
     if (!scrollLocks) document.body.style.overflow = '';
   }
-
-  // ---- Boot sequence -----------------------------------------------------
-  // Once per session. Anything already in the DOM stays interactive underneath;
-  // the overlay only covers it while it plays.
-  (function boot() {
-    var overlay = document.getElementById('bootOverlay');
-    var lines = document.getElementById('bootLines');
-    if (!overlay || !lines || reduceMotion) return;
-
-    // Respect the visitor's earlier choice: don't replay on a later pageview.
-    if (sessionStorage.getItem('booted') === '1') return;
-
-    var year = new Date().getFullYear();
-    var script = [
-      ['BIOS', 'MaltsevOS 4.2'],
-      ['CPU', 'forward deployed engineer'],
-      ['MODE', 'static / no runtime'],
-      ['PHOSPHOR', 'p1-green'],
-      ['TTY', 'vt220 — 80x24'],
-      ['BUILD', year],
-    ];
-
-    overlay.hidden = false;
-    lockScroll();
-
-    script.forEach(function (row, i) {
-      var el = document.createElement('div');
-      el.className = 'boot-line';
-      el.innerHTML = '<b>' + row[0] + '</b><span>' + row[1] + '</span>';
-      el.style.opacity = '0';
-      lines.appendChild(el);
-      // Reveal one line at a time. The overlap is what makes it read as a
-      // console filling rather than a slideshow: each line starts before the
-      // previous has finished fading in.
-      setTimeout(function () {
-        el.style.transition = 'opacity 200ms cubic-bezier(0.3, 0, 0.2, 1)';
-        el.style.opacity = '1';
-      }, 90 + i * 110);
-    });
-
-    setTimeout(function () {
-      try {
-        sessionStorage.setItem('booted', '1');
-      } catch (e) {
-        /* storage blocked — the overlay still closes, it just replays */
-      }
-      unlockScroll();
-      overlay.classList.add('is-done');
-      overlay.addEventListener('animationend', function () {
-        overlay.hidden = true;
-      }, { once: true });
-      // Belt and braces: if the animation never fires (reduced-motion changes
-      // mid-session, background tab throttling), still let the page through.
-      setTimeout(function () {
-        overlay.hidden = true;
-      }, 700);
-    }, 90 + script.length * 130 + 420);
-  })();
-
-  // ---- Scroll progress ---------------------------------------------------
-  (function progress() {
-    var bar = document.getElementById('progressBar');
-    if (!bar || reduceMotion) return;
-
-    // The bar is scaled, not resized. Writing a width on it every frame makes
-    // the browser lay the bar out again on every frame, and the layout is the
-    // expensive part; a transform is only painted. The fraction goes in as
-    // `--progress` (0..1) and the stylesheet scales the bar with it.
-    //
-    // Whether the stylesheet has been switched over is asked once, here, and
-    // not on every frame: with the new rule the computed transform is a
-    // matrix, with the old one — the rule that drives the bar off its width —
-    // it is `none`. Until the stylesheet is switched, the bar keeps being
-    // sized the old way so it never goes blank in between.
-    var scaled = window.getComputedStyle(bar).transform !== 'none';
-
-    function update() {
-      var doc = document.documentElement;
-      var max = doc.scrollHeight - doc.clientHeight;
-      // A page shorter than the viewport has no scroll range; avoid /0.
-      var p = max > 0 ? doc.scrollTop / max : 0;
-      bar.style.setProperty('--progress', p.toFixed(4));
-      if (!scaled) bar.style.width = (p * 100).toFixed(2) + '%';
-    }
-
-    var pending = false;
-    window.addEventListener(
-      'scroll',
-      function () {
-        // Coalesce to one update per frame so a fast scroll can't queue up a
-        // backlog of layout reads.
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(function () {
-          update();
-          pending = false;
-        });
-      },
-      { passive: true }
-    );
-    update();
-  })();
 
   // ---- Headline typing ---------------------------------------------------
   // Wraps each character in a span so CSS can stagger them. Uses the original
@@ -483,13 +380,6 @@
 
     document.querySelectorAll('[data-action]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var action = b.dataset.action;
-        if (action === 'crt') {
-          var on = !document.body.classList.contains('crt');
-          document.body.classList.toggle('crt', on);
-          var label = b.querySelector('[data-crt-label]');
-          if (label) label.textContent = on ? 'on' : 'off';
-        }
         closeAll();
       });
     });

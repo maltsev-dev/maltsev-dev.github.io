@@ -46,39 +46,7 @@ const { title, description, image, imageAlt, type, schema } = Astro.props;
     />
   </head>
 
-  <body class="crt">
-    <!--
-      Boot readout. Painted by JS only, and only once per session: a second
-      visitor to another page should not sit through it again. Under
-      reduced-motion it is never painted at all.
-    -->
-    <div class="boot-overlay" id="bootOverlay" hidden aria-hidden="true">
-      <div class="boot-box">
-        <div id="bootLines"></div>
-        <div class="boot-bar"><i></i></div>
-      </div>
-    </div>
-
-    <div class="progress-rail" aria-hidden="true"><i id="progressBar"></i></div>
-
-    <!-- Idle background: a drifting grid and two slow accent blooms. Both are
-         fixed, pointer-events:none and transform-only, so they cost nothing
-         while reading. -->
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow" aria-hidden="true"></div>
-
-    <!--
-      The tube. A single nearly-invisible layer that brightens and dims the
-      whole page by about one percent, the way a CRT's refresh never quite
-      settles. It sits above the content and takes no pointer events, so it
-      costs one composited layer and no layout.
-
-      Under `prefers-reduced-motion` the stylesheet drops it to nothing: a
-      page that cannot stop moving should not have a light that never stops
-      moving either.
-    -->
-    <div class="tube-flicker" aria-hidden="true"></div>
-
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!--

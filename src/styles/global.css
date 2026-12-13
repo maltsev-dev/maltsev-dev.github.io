@@ -281,6 +281,23 @@ html {
 body {
   margin: 0;
   background: var(--papier);
+  /* The texture of the tube now belongs to the body itself. The scanlines and
+     the vignette are background images, painted behind the content instead of
+     over it: the page keeps the glass it had, and the type stays crisp. The
+     scanlines were carried by an overlay that multiplied them over the
+     content at an opacity of 0.55; a background has no opacity of its own,
+     so the line keeps the strength the multiplication left: 0.15 of black. */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(
+      120% 90% at 50% 45%,
+      transparent 55%,
+      color-mix(in srgb, var(--papier) 55%, transparent) 100%
+    );
   color: var(--encre);
   font-family: var(--font-ui);
   font-size: calc(1rem * var(--ui-zoom));
@@ -836,101 +853,6 @@ blockquote {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* ----- The tube ---------------------------------------------------------
-   The CRT effect is three fixed layers over the page, all of them pure CSS:
-   the scanlines, the aperture grille and the vignette. Not a shader — a
-   shader costs a WebGL context and a draw call per frame to reproduce what
-   two gradients do for free, and it survives reduced-motion for nothing.
-
-   The layers are drawn on top of the content and are pointer-transparent.
-   They are also faint: a real scanline pitch is invisible at arm's length,
-   and the moment a reader can see the grid the text starts costing them.
-
-   The aperture grille is the one that is gone. It was a hard vertical line
-   every three CSS pixels, over the whole page, and the portrait on the home
-   page is a sheet of characters whose columns are a shade over two pixels
-   wide. Two vertical periods beat with each other, and the beat came out as
-   bands about seven pixels wide that swept across the picture as it turned.
-   The scanlines stay: their period is close to the picture's rows, so the
-   beat between them is wide and soft rather than a band.
-   ---------------------------------------------------------------------- */
-.crt::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  background:
-    /* The scanlines: a dark line every third pixel of the pitch. */
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.28) 0 1px,
-      transparent 1px 3px
-    );
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-}
-
-/* The vignette: the corners of a tube are dimmer than the middle, and the
-   glass curves away from the reader there. */
-.crt::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 79;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      120% 90% at 50% 45%,
-      transparent 55%,
-      color-mix(in srgb, var(--papier) 55%, transparent) 100%
-    );
-  opacity: 0.9;
-}
-
-/* The glass itself: a slow, shallow flicker, the way a tube that is losing
-   its brightness modulates. Kept under 3% so it reads as alive rather than
-   as a fault. */
-.crt .tube-flicker {
-  position: fixed;
-  inset: 0;
-  z-index: 81;
-  pointer-events: none;
-  background: var(--papier);
-  opacity: 0.014;
-  animation: tube-flicker 7s steps(1, end) infinite;
-}
-
-@keyframes tube-flicker {
-  0%,
-  96% {
-    opacity: 0.014;
-  }
-  97% {
-    opacity: 0.05;
-  }
-  98% {
-    opacity: 0.006;
-  }
-  100% {
-    opacity: 0.014;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crt::after {
-    display: none;
-  }
-
-  .crt::before {
-    opacity: 0.55;
-  }
-
-  .crt .tube-flicker {
-    display: none;
-  }
 }
 
 /* A lede inside a window is prose inside a window, so it takes the same
