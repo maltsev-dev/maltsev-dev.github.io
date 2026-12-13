@@ -1,7 +1,57 @@
 ---
+import { getCollection } from 'astro:content';
+import '../styles/skills.css';
 import Base from '../layouts/Base.astro';
-import { yearsOfExperience } from '../lib/profile';
-import { CHANNELS, RESUME, isOutside } from '../data/channels';
+import { buildPanels } from '../data/panels';
+import { STOPS, period } from '../data/stops';
+import { SKILL_TIERS } from '../data/skills';
+import { yearsOfExperience, SKILL_COUNT } from '../lib/profile';
+import { CHANNELS, RESUME, CONTACT_EMAIL, isOutside } from '../data/channels';
+
+/*
+  The records of the work. The two pages that leave the menu come here: the
+  twelve panels of the catalog and the six stops of the log.
+
+  The panels are built from the case collection and the milestones, the stops
+  are read from the data file, and the toolkit is read from its own file. The
+  page renders them instead of linking to them.
+*/
+const cases = await getCollection('projects');
+const panels = buildPanels(cases);
+
+/**
+ * The tiers of the toolkit and the skills under them, with the counts.
+ *
+ * The shape is the one the career page drew: five tiers, and the widest at
+ * the bottom is what everything else is built on.
+ */
+const TIERS = SKILL_TIERS.map((tier) => ({
+  id: tier.id,
+  label: tier.label,
+  skills: tier.skills.map((skill) => ({
+    id: skill.id,
+    name: skill.name,
+    jobs: skill.jobs.length,
+    certs: skill.certs.length,
+    projects: skill.projects.length,
+  })),
+}));
+
+// How many tiers the tree has, counted from the data the tree is built from,
+// so the prose above it and the shape below it cannot disagree.
+const TIER_COUNT = SKILL_TIERS.length;
+
+/** The counts beside a skill, in words a reader can weigh at a glance. */
+const factsOf = (skill: { jobs: number; certs: number; projects: number }): string =>
+  [
+    skill.jobs ? `${skill.jobs} job${skill.jobs === 1 ? '' : 's'}` : '',
+    skill.certs ? `${skill.certs} cert${skill.certs === 1 ? '' : 's'}` : '',
+    skill.projects
+      ? `${skill.projects} project${skill.projects === 1 ? '' : 's'}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
 /*
   The profile page is where a visitor decides whether to write.
@@ -85,12 +135,25 @@ const BLOCKS = [
   { href: '#contact', label: 'Contact' },
   { href: '#now', label: 'Right now' },
   { href: '#method', label: 'How I work' },
+  { href: '#projects', label: 'What shipped' },
+  { href: '#experience', label: 'The road so far' },
+  { href: '#skills', label: 'Toolkit' },
 ];
 ---
 
 <Base
   title="Profile"
   description="How to reach me, what is on the desk, and how the work runs."
+  schema={[
+    {
+      // The mail of the contact block, named in the structured data of the
+      // page as well. The address lives in the file of the channels, so the
+      // header, the block and this page cannot name different ones.
+      '@type': 'ContactPage',
+      name: 'Profile',
+      email: CONTACT_EMAIL,
+    },
+  ]}
 >
   <!--
     The page is a file of notes, printed out: the head of the file is the
@@ -258,6 +321,174 @@ const BLOCKS = [
               </h3>
               <p class="work-v">{w.v}</p>
             </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!--
+      What shipped. The twelve records of the catalog, which used to be a
+      page of its own.
+
+      Each record is a `details` element: the period, the name and the line
+      stay on the page, and the paragraph, the numbers and the stacks open
+      under them. The element works without JavaScript, which the dialog it
+      replaces did not.
+    -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">What shipped</h2>
+      </div>
+
+      <p class="section-note" data-reveal>
+        {panels.length} systems that ran in production. Open a record for the
+        detail, the numbers and the stacks.
+      </p>
+
+      <div class="records" data-reveal>
+        {
+          panels.map((p) => (
+            <details class="record">
+              <summary class="record-summary">
+                <span class="record-when">{p.when}</span>
+                <h3 class="record-title">{p.title}</h3>
+                <span class="record-line">{p.line}</span>
+              </summary>
+
+              <div class="record-body">
+                <p class="record-text">{p.detail}</p>
+
+                {p.metrics.length > 0 && (
+                  <dl class="record-metrics">
+                    {p.metrics.map((m) => (
+                      <div class="record-metric">
+                        <dt>{m.label}</dt>
+                        <dd>{m.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                <ul class="record-tags">
+                  {p.tags.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+
+                {p.link && (
+                  <p class="record-go">
+                    <a
+                      href={p.link.href}
+                      rel={p.link.href.startsWith('http') ? 'noopener' : undefined}
+                    >
+                      {p.link.label}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!--
+      The road so far. The six stops of the log, which used to be a page of
+      its own.
+
+      The record of a stop is the same shape as the record of a project: the
+      period, the role and the company stay on the page, and the body, the
+      points and the stacks open under them.
+    -->
+    <section class="section" id="experience">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">The road so far</h2>
+      </div>
+
+      <p class="section-note" data-reveal>
+        {STOPS.length} stops, newest first. Open a record for the body, the
+        points and the stacks.
+      </p>
+
+      <div class="records" data-reveal>
+        {
+          STOPS.map((s) => (
+            <details class="record">
+              <summary class="record-summary">
+                <span class="record-when">{period(s)}</span>
+                <h3 class="record-title">{s.role}</h3>
+                <span class="record-line">{s.company}</span>
+              </summary>
+
+              <div class="record-body">
+                <p class="record-meta">
+                  <span>{s.span}</span>
+                  <span>{s.form}</span>
+                  {s.href && (
+                    <a href={s.href} rel="noopener">{s.company}</a>
+                  )}
+                </p>
+
+                {s.tagline && <p class="record-text">{s.tagline}</p>}
+                {s.body && <p class="record-text">{s.body}</p>}
+
+                <ul class="record-points">
+                  {s.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+
+                <ul class="record-tags">
+                  {s.skills.map((skill) => (
+                    <li>{skill}</li>
+                  ))}
+                  {s.more && <li class="record-tag-more">+{s.more} more</li>}
+                </ul>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!--
+      The toolkit. The tree of the five tiers and the twenty-four skills.
+
+      The tree keeps its own stylesheet, which this page imports the way the
+      career page imported it, so the shape of the tree is decided in one
+      place and not on the page that shows it.
+    -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <h2 data-reveal data-anim="underline">Toolkit</h2>
+      </div>
+
+      <p class="section-note" data-reveal>
+        {SKILL_COUNT} skills in {TIER_COUNT} tiers, foundations first. Beside
+        each one: the jobs it was used on, what certifies it, and where it
+        shipped.
+      </p>
+
+      <div class="skill-tree" data-reveal>
+        {
+          TIERS.map((tier) => (
+            <div class="skill-tier">
+              <p class="skill-tier-name">
+                <span class="skill-tier-dir">{tier.label}/</span>
+                <span class="skill-tier-count">
+                  {tier.skills.length} skill{tier.skills.length === 1 ? '' : 's'}
+                </span>
+              </p>
+
+              <ul class="tree skill-tree-list">
+                {tier.skills.map((skill) => (
+                  <li>
+                    <span class="skill-name">{skill.name}</span>
+                    <span class="skill-facts">{factsOf(skill)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
       </div>
@@ -583,6 +814,214 @@ const BLOCKS = [
     color: var(--fort);
   }
 
+  /* ----- The records -------------------------------------------------------
+     One record under another. The period, the name and the line stay on the
+     page, and the long text opens under them.
+
+     The record is a `details` element: the browser opens it without a line
+     of JavaScript, and the page stays scannable because the summary holds
+     three fields and the rest waits under them. The marker the browser
+     draws is gone with the list style, so the record draws its own.
+     ---------------------------------------------------------------------- */
+  .record {
+    /* The indent of the body under the record: the mark of the record and
+       the gap beside it. The body lines up with the text of the summary. */
+    --indent: 2.1rem;
+    border-bottom: var(--filet) solid
+      color-mix(in srgb, var(--grid) 60%, transparent);
+    padding-block: 0.2rem 0.6rem;
+  }
+
+  .record:last-child {
+    border-bottom: 0;
+  }
+
+  .record-summary {
+    display: grid;
+    grid-template-columns: 1.3rem minmax(0, 1fr);
+    column-gap: 0.8rem;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .record-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .record-summary::before {
+    content: '▸';
+    grid-column: 1;
+    grid-row: 1;
+    color: var(--braise);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+  }
+
+  .record[open] > .record-summary::before {
+    content: '▾';
+  }
+
+  /* The period of the record. It is the first thing a reader looks for, so
+     it sits above the name in the mono face, as a label. */
+  .record-when {
+    grid-column: 2;
+    grid-row: 1;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faible);
+  }
+
+  /* The name of the record. It is the head of the record, so it is set
+     larger than the fields around it. */
+  .record-title {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0.1rem 0 0;
+    font-size: clamp(1rem, 1.7vw, 1.12rem);
+    line-height: 1.3;
+  }
+
+  .record-summary:hover .record-title,
+  .record-summary:focus-visible .record-title {
+    color: var(--braise);
+  }
+
+  /* The one line under the name: what the record is. */
+  .record-line {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0.15rem 0 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--fort);
+  }
+
+  /* The body of the record, under the line that opens it. */
+  .record-body {
+    padding: 0.4rem 0 0.3rem var(--indent);
+  }
+
+  .record-text {
+    margin: 0.35rem 0 0;
+    max-width: var(--measure-doc);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--fort);
+  }
+
+  /* The facts of the record: how long it ran and how it was engaged. */
+  .record-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faible);
+  }
+
+  .record-meta a {
+    color: var(--braise);
+    text-decoration: none;
+    border-bottom: var(--filet) solid
+      color-mix(in srgb, var(--braise) 50%, transparent);
+  }
+
+  .record-meta a:hover {
+    color: var(--creme);
+    border-bottom-color: var(--creme);
+  }
+
+  /* The numbers a project moved. */
+  .record-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem 1.5rem;
+    margin: 0.9rem 0 0;
+  }
+
+  .record-metric {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .record-metric dt {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faible);
+  }
+
+  .record-metric dd {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--encre);
+  }
+
+  /* What was done, as the list of points it was done in. */
+  .record-points {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+    max-width: var(--measure-doc);
+  }
+
+  .record-points li {
+    margin: 0.3rem 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--fort);
+  }
+
+  /* The stacks: the names of the tools, and of the skills. */
+  .record-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record-tags li {
+    padding: 0.08rem 0.45rem;
+    border: var(--filet) solid var(--grid);
+    background: var(--papier);
+    color: var(--fort);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .record-tags .record-tag-more {
+    color: var(--faible);
+  }
+
+  /* Where the record is documented. */
+  .record-go {
+    margin: 0.9rem 0 0;
+  }
+
+  .record-go a {
+    color: var(--braise);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .record-go a:hover {
+    color: var(--fort);
+  }
+
   /* ----- Narrower screens ------------------------------------------------ */
   @media (max-width: 56rem) {
     .hero.about-hero {
@@ -607,6 +1046,13 @@ const BLOCKS = [
     .now-list {
       grid-template-columns: 1fr;
       row-gap: 0.1rem;
+    }
+
+    /* The body of a record lines up with the text of its summary while there
+       is room for the mark of the record. On a phone the mark takes too much
+       of the width, so the body starts at the edge of the column. */
+    .record {
+      --indent: 0;
     }
   }
 
