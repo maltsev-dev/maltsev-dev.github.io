@@ -172,16 +172,32 @@
   --chrome-h: calc(var(--status-h) + var(--filet) + var(--menu-h));
 
   /* ----- Type scale --------------------------------------------------------
-     Three steps below 1rem, plus the micro step between the label and the
-     body-small step. The label step carries the small uppercase mono labels,
-     the micro step the meta rows that sit between a label and body copy, the
-     body-small step the running text that is not body copy, and the lead-in
-     step the paragraph that opens a block. Anything at or above 1rem is set
-     from the element's own size. */
+     The scale runs from the label to the display step. Every step below the
+     base text keeps its name and its reader: the label step carries the
+     small uppercase mono labels, the micro step the meta rows that sit
+     between a label and body copy, the body-small step the running text
+     that is not body copy, and the lead step the paragraph that opens a
+     block.
+
+     The base text is a step of its own, so that a document page can name the
+     size it reads at. The lead step sits above it, because a lede that opens
+     a block is louder than the copy it opens. The four steps above that
+     carry the headings: a block heading, a section heading, a page heading
+     and the headline of the home page. */
   --fs-label: 0.75rem;
   --fs-micro: 0.8rem;
   --fs-small: 0.875rem;
-  --fs-lead: 0.95rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: 1.5rem;
+  --fs-h1: 2rem;
+  /* The display step carries the headline of the home page. A monospaced face
+     is much wider than the poster face it replaced: at the old 3.1rem the
+     claim ran to a thousand pixels and broke into one very long line and a
+     stub. The clamp comes down so the claim fits on one or two deliberate
+     lines at every width. */
+  --fs-display: clamp(1.35rem, 3.6vw, 2.4rem);
 
   /* ----- Spacing scale -----------------------------------------------------
      The gaps in the site were twenty-two different rem values with nothing
@@ -287,7 +303,9 @@ body {
   background: var(--papier);
   color: var(--encre);
   font-family: var(--font-ui);
-  font-size: calc(1rem * var(--ui-zoom));
+  /* The base text takes the step of the scale, so that the size the site
+     reads at is one number and not a literal in every rule. */
+  font-size: calc(var(--fs-body) * var(--ui-zoom));
   line-height: 1.65;
   min-height: 100vh;
 }
@@ -355,16 +373,16 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(1.75rem, 5vw, 3.1rem);
+  font-size: var(--fs-h1);
   line-height: 1.12;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-size: var(--fs-h2);
 }
 
 h3 {
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-size: var(--fs-h3);
 }
 
 /* The headline of a page is a banner, so it is set the way a banner is set:
@@ -375,11 +393,9 @@ h3 {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   text-shadow: var(--glow);
-  /* A monospaced face is much wider than the poster face this replaced: at
-     the old 3.1rem the headline ran to a thousand pixels and broke into one
-     very long line and a stub. The clamp comes down so the claim fits on
-     one or two deliberate lines at every width. */
-  font-size: clamp(1.35rem, 3.6vw, 2.4rem);
+  /* The headline takes the display step of the scale. The reason the step is
+     clamped the way it is stands with the token. */
+  font-size: var(--fs-display);
 }
 
 /* A section heading is a label on a panel. It gets a block in front of it,
@@ -552,7 +568,9 @@ blockquote {
 }
 
 .lede {
-  font-size: 1.1rem;
+  /* The lede takes the lead step of the scale. It is the paragraph that
+     opens a block, so it reads above the base text and not below it. */
+  font-size: var(--fs-lead);
   max-width: 60ch;
   color: var(--fort);
   /* A lede is two or three lines, so it is worth balancing: the last line
@@ -635,7 +653,7 @@ blockquote {
    size. */
 .prose.post-prose {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.72;
   color: var(--fort);
   max-width: var(--measure-prose);

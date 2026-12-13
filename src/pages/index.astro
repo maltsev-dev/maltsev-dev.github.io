@@ -365,11 +365,11 @@ const recentPosts = recent.map((post) => ({
         The claim, in the column beside the picture.
 
         It is the loudest thing on the page, so it keeps its size, and the
-        column beside the picture is the one that gives way: at thirty-six
-        and a half pixels the line is nine hundred and twenty pixels wide,
+        column beside the picture is the one that gives way: the line is
+        nine hundred and twenty pixels wide at the size the claim reads at,
         which is what the left column has to offer at this size.
       */
-      font-size: clamp(1.35rem, 3.6vw, 2.3rem);
+      font-size: var(--fs-display);
     }
 
     .home-hero .home-cta {

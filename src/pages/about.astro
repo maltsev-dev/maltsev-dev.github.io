@@ -232,6 +232,18 @@ const NOW = [
   /* Everything here is scoped to this page, so it lives with the page rather
      than in os.css. The tokens are the site's; only the arrangement is new. */
 
+  /* ----- The headings ------------------------------------------------------
+     A document page sets its headings in the sans face. The terminal motif
+     stays on the home page and in the posts, and the other pages must not
+     read as terminal output: the face of a heading is the one difference
+     between the two modes. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-ui);
+  }
+
   /* ----- One column --------------------------------------------------------
      The width of every window on the page, set once. Without it each window
      took the width of what was inside it, so the two windows below started

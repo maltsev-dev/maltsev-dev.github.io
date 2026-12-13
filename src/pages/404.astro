@@ -109,6 +109,18 @@ const PLACES = [
 </Minimal>
 
 <style>
+  /* ----- The headings ------------------------------------------------------
+     A document page sets its headings in the sans face. The terminal motif
+     stays on the home page and in the posts, and the other pages must not
+     read as terminal output: the face of a heading is the one difference
+     between the two modes. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-ui);
+  }
+
   /* ----- The page ---------------------------------------------------------
      The one page a reader lands on by accident has nothing to line up with:
      it is a signpost, not a document. So it stands in the middle of the
