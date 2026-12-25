@@ -8,15 +8,16 @@ interface Props {
 const { currentPath } = Astro.props;
 
 /**
- * The two places of the site, in the order they are meant to be read.
+ * The three places of the site, in the order they are meant to be read.
  *
  * The sections of the work moved into the profile page, so the bar holds the
- * two places that hold the writing and the person. The other two entries
- * pointed at pages that are now a part of the profile.
+ * places that hold the writing, the person and the tools. The other two
+ * entries pointed at pages that are now a part of the profile.
  */
 const SOURCES = [
   { href: '/blog/', label: 'writing', desc: 'notes and essays' },
   { href: '/about/', label: 'profile', desc: 'who and what I do' },
+  { href: '/agentic/', label: 'agentic', desc: 'two tools for agent systems' },
 ];
 
 const isActive = (href: string) => currentPath.startsWith(href);
@@ -85,7 +86,7 @@ const ICONS: Record<string, string> = {
     <span class="menu-sep" aria-hidden="true">│</span>
 
     <!--
-      The navigation is a command bar: two destinations. It used to be four
+      The navigation is a command bar: three destinations. It used to be four
       destinations behind a dropdown called "Sources" and a fifth one called
       "Writing", which meant that the whole site was two clicks deep and the
       page you were on was not marked in the bar at all.

@@ -1,0 +1,561 @@
+/* ==========================================================================
+   The agentic tools.
+
+   Three pages: a hub that offers two tools, and the tools themselves. A tool
+   is a form on the left and the result it produces on the right, so the
+   result stays in view while the questions are answered.
+
+   Every colour and every step of the scale is the site's. What is new here
+   is the arrangement, and the two states a component can be in that the rest
+   of the site does not have: "clarify", which is the warning lamp, and
+   "risk", which is the error colour.
+   ========================================================================== */
+
+/* ----- The hub ----------------------------------------------------------
+   Two blocks, one per tool, each as large as the column allows. The block is
+   the link: the title carries the address, and the whole panel answers the
+   pointer, so a reader does not have to find the one word that is clickable.
+   ---------------------------------------------------------------------- */
+.ag-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-6);
+}
+
+@media (min-width: 52rem) {
+  .ag-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ag-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-height: 21rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: var(--filet) solid var(--grid);
+  background: var(--rouille);
+  box-shadow: var(--ombre-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ag-choice:hover,
+.ag-choice:focus-within {
+  border-color: var(--braise);
+  box-shadow: var(--ombre);
+}
+
+/* The address of the tool, the way the brand of the site is a path. */
+.ag-choice-path {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  color: var(--faible);
+}
+
+.ag-choice-path::before {
+  content: '$ ';
+  color: var(--braise);
+}
+
+/* The name of the tool is the largest thing on the page after the heading:
+   the page is a choice between two names, so the names carry it. */
+.ag-choice-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--creme);
+}
+
+.ag-choice-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ag-choice-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ag-choice-lede {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--fort);
+}
+
+/* What the tool holds, as the tags of a record on the profile page. */
+.ag-choice-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ag-choice-facts li {
+  padding: 0.08rem 0.45rem;
+  border: var(--filet) solid var(--grid);
+  background: var(--papier);
+  color: var(--fort);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.ag-choice-go {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--braise);
+}
+
+.ag-choice:hover .ag-choice-go {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-choice {
+    transition: none;
+  }
+}
+
+/* ----- A tool page ------------------------------------------------------- */
+.ag-crumbs {
+  padding-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--faible);
+}
+
+.ag-crumbs a {
+  color: var(--braise);
+  text-decoration: none;
+}
+
+.ag-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.ag-crumbs [aria-current] {
+  color: var(--encre);
+}
+
+.ag-hero {
+  padding-block: 1.25rem 1.5rem;
+}
+
+.ag-hero .lede {
+  margin-bottom: 0.6rem;
+}
+
+.ag-progress {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--fort);
+}
+
+.ag-progress b {
+  font-weight: 500;
+  color: var(--encre);
+}
+
+.ag-progress a {
+  margin-left: 0.9rem;
+  color: var(--braise);
+}
+
+/* The form and the result, side by side. The result is sticky, so it follows
+   the reader down the questions; under the breakpoint it is the last block of
+   the page, and the link above the form takes the reader to it. */
+.ag-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .ag-work {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+/* ----- The questions ----------------------------------------------------- */
+.ag-form {
+  min-width: 0;
+}
+
+.ag-section {
+  margin-top: 2rem;
+}
+
+.ag-q {
+  padding: 0.9rem 0 1rem;
+  border-bottom: var(--filet) solid color-mix(in srgb, var(--grid) 60%, transparent);
+}
+
+.ag-q-title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--creme);
+}
+
+.ag-why {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--fort);
+}
+
+.ag-hint {
+  margin: 0.1rem 0 0.55rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  color: var(--faible);
+}
+
+.ag-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.28rem 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--fort);
+}
+
+.ag-option:hover {
+  color: var(--creme);
+}
+
+.ag-option input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  transform: translateY(0.12rem);
+  accent-color: var(--braise);
+  cursor: pointer;
+}
+
+.ag-option:has(input:checked) {
+  color: var(--encre);
+}
+
+/* The findings under a marked symptom: a panel one step up from the page,
+   with the accent down its left edge. */
+.ag-card {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem 0.8rem;
+  border: var(--filet) solid var(--grid);
+  border-left: 3px solid var(--braise);
+  background: var(--rouille);
+}
+
+.ag-card .ag-q-title {
+  font-size: 0.95rem;
+}
+
+.ag-card .ag-why {
+  margin-bottom: 0.4rem;
+}
+
+.ag-symptom small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--faible);
+}
+
+/* ----- The result -------------------------------------------------------- */
+.ag-result {
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border: var(--filet) solid var(--grid);
+  background: var(--rouille);
+  box-shadow: var(--ombre-sm);
+}
+
+@media (min-width: 60rem) {
+  .ag-result {
+    position: sticky;
+    /* Clear of the status bar and the menu bar, which stay on top. */
+    top: calc(var(--chrome-h) + 1rem);
+    max-height: calc(100vh - var(--chrome-h) - 2rem);
+    overflow-y: auto;
+  }
+}
+
+.ag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: var(--filet) solid var(--grid);
+}
+
+.ag-actions .btn {
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  box-shadow: none;
+}
+
+.ag-result h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--creme);
+}
+
+.ag-result h3 {
+  margin: 1.3rem 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--braise);
+}
+
+.ag-result p {
+  margin: 0.4rem 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--fort);
+}
+
+.ag-none {
+  color: var(--faible);
+}
+
+.ag-result ul,
+.ag-result ol {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+}
+
+.ag-result li {
+  margin: 0.3rem 0;
+}
+
+.ag-decisions li,
+.ag-open li,
+.ag-todo li {
+  color: var(--fort);
+}
+
+.ag-risks li {
+  color: var(--erreur);
+}
+
+.ag-ok li,
+.ag-ok b {
+  color: var(--ok);
+}
+
+/* The request path. The line at the left of a stage is its state, and the
+   state is also drawn: a dashed line and a strike for what is not needed, a
+   dotted line for what is measured, the warning lamp for what is unclear. */
+.ag-result .ag-pipe {
+  padding: 0;
+  list-style: none;
+}
+
+.ag-result .ag-pipe li {
+  margin: 0;
+  padding: 0.22rem 0 0.22rem 0.75rem;
+  border-left: 3px solid var(--encre);
+  color: var(--encre);
+}
+
+.ag-result .ag-pipe .s0 {
+  border-left: 3px dashed var(--faible);
+  color: var(--faible);
+  text-decoration: line-through;
+}
+
+.ag-result .ag-pipe .s2 {
+  border-left: 3px dotted var(--led-warn);
+}
+
+.ag-result .ag-pipe .s3 {
+  border-left-color: var(--led-warn);
+  color: var(--led-warn);
+}
+
+.ag-state {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.ag-comp {
+  padding: 0.4rem 0;
+  border-bottom: var(--filet) solid color-mix(in srgb, var(--grid) 60%, transparent);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--fort);
+}
+
+.ag-comp-name {
+  font-family: var(--font-mono);
+  color: var(--creme);
+}
+
+.ag-comp b {
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.ag-comp.s0 b {
+  color: var(--faible);
+}
+
+.ag-comp.s2 b,
+.ag-comp.s3 b {
+  color: var(--led-warn);
+}
+
+.ag-comp small {
+  display: block;
+  font-size: var(--fs-micro);
+  color: var(--fort);
+}
+
+/* What has to be read first. The border is heavier than a rule, because it
+   is a stop sign and not a divider. */
+.ag-alert {
+  margin: 0.6rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--erreur);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--erreur);
+}
+
+.ag-block {
+  margin-top: 1.4rem;
+  padding-top: 0.2rem;
+  border-top: var(--filet) solid var(--grid);
+}
+
+.ag-block h2 {
+  margin-top: 0.6rem;
+}
+
+/* A command is a button: it copies on click, and a keyboard reaches it. */
+.ag-cmd {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.65rem;
+  border: var(--filet) solid var(--grid);
+  background: var(--papier);
+  text-align: left;
+}
+
+.ag-cmd code {
+  display: block;
+  padding: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--fort);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ag-cmd:hover {
+  border-color: var(--braise);
+}
+
+.ag-cmd:hover code {
+  color: var(--creme);
+}
+
+.ag-cmd.is-copied {
+  border-color: var(--ok);
+}
+
+/* The text a browser shows when it refuses the clipboard. */
+.ag-fallback {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border: var(--filet) solid var(--braise);
+  background: var(--papier);
+  color: var(--fort);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* The failure modes. A mode the marked symptoms point at is drawn with the
+   error colour at its left edge, and says so in words. */
+.ag-mode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 0.75rem;
+  padding: 0.45rem 0 0.45rem 0.65rem;
+  border-left: 3px solid transparent;
+  border-bottom: var(--filet) solid color-mix(in srgb, var(--grid) 60%, transparent);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--fort);
+}
+
+.ag-mode b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--creme);
+}
+
+.ag-mode span:last-child {
+  grid-column: 1 / -1;
+}
+
+.ag-kind {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faible);
+}
+
+.ag-mode.ag-hit {
+  border-left-color: var(--erreur);
+  background: color-mix(in srgb, var(--erreur) 9%, transparent);
+}
+
+.ag-mode.ag-hit .ag-kind {
+  color: var(--erreur);
+}

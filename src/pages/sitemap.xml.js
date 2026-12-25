@@ -10,6 +10,9 @@ const STATIC_ROUTES = [
   '/',
   '/blog/',
   '/about/',
+  '/agentic/',
+  '/agentic/what-to-build/',
+  '/agentic/how-to-fix/',
 ];
 
 /**

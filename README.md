@@ -13,10 +13,30 @@ enhancement laid over content that is already on the page.
 npm ci
 npm run build          # -> dist/
 npm run preview        # serves dist/ locally
+npm test               # the rule engines of the agentic tools
 ```
 
 Node 20, Astro 5, static output. No server, no database, no runtime
 dependencies in the browser beyond the site's own scripts.
+
+## The agentic tools
+
+`/agentic/` offers two tools, and each one is a page of its own:
+
+- `/agentic/what-to-build/` — thirty questions that draw the architecture of
+  an agent: request path, components, decisions, risks.
+- `/agentic/how-to-fix/` — twenty-two symptoms of an incident in an agent
+  system, each with the plan and the commands for it.
+
+The engines, their data and the markup of the result panels are plain
+JavaScript in `src/lib/agentic/`, so Node can run them without a browser. The
+questions and the empty result are rendered at build time, and the answers
+travel in the URL hash, so a filled tool is a link.
+
+`tests/agentic/` runs the engines against the standalone Russian tools they
+were ported from, which sit in `tests/agentic/fixtures/`: for thousands of
+random answer sets, the ported engine has to decide exactly what the original
+decided. `npm test` runs them, with no dependency beyond Node.
 
 ## What gates a deploy
 
@@ -46,13 +66,16 @@ src/
   content/posts/      the writing, one Markdown file per post
   content/projects/   the three case studies (frontmatter + legacy HTML)
   data/               milestones, skills, topics, stages, dates
-  lib/                llms.txt, schema.org helpers, summarising, tags
+  lib/                llms.txt, schema.org helpers, summarising, tags,
+                      agentic/ (the two tools)
   pages/              one file per route
   components/         header, footer, status bar, the architecture figure
   scripts/            os.js (chrome), track.js (the sideways rows),
-                      blog-filters.js (the writing index filters), skills.js
-  styles/             global.css, os.css, track.css, skills.css
+                      blog-filters.js (the writing index filters), skills.js,
+                      agentic-*.js (the tools)
+  styles/             global.css, os.css, track.css, skills.css, agentic.css
 static/               images, og cards, fonts, robots.txt
+tests/agentic/        parity tests of the tools against the originals
 ```
 
 The content collections live in one directory:

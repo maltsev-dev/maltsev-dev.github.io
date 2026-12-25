@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/document.css';
+import '../../styles/agentic.css';
+import { CONTEXT, SYMPTOMS, build } from '../../lib/agentic/triage.js';
+import { renderTriage } from '../../lib/agentic/render.js';
+
+/*
+  How to fix: the incident triage.
+
+  The page is what an on-call engineer needs while an agent system
+  misbehaves: mark what you see, mark what you have already confirmed, and
+  read the plan for it.
+
+  Every finding card is rendered here, at build time, and hidden. Marking a
+  symptom shows its card, and the cards of the symptoms that are not marked
+  stay in the page with their state, so a symptom marked again comes back
+  with what was confirmed under it.
+*/
+
+const empty = build({});
+---
+
+<Base
+  title="How to fix"
+  description="Mark the symptoms of an incident in an agent system, and get the plan, the commands and the failure modes."
+>
+  <div class="ag">
+    <nav class="ag-crumbs" aria-label="Breadcrumb">
+      <a href="/agentic/">agentic</a> / <span aria-current="page">how to fix</span>
+    </nav>
+
+    <section class="hero ag-hero">
+      <h1>How to fix</h1>
+      <p class="ag-progress">
+        <b id="ag-progress" aria-live="polite">0 symptoms marked.</b>
+        <a href="#ag-result" id="ag-jump">Go to the plan</a>
+      </p>
+      <p id="ag-status" class="sr-only" role="status"></p>
+    </section>
+
+    <div class="ag-work">
+      <form class="ag-form" id="ag-form" aria-label="What you see during the incident">
+        {
+          CONTEXT.map((q) => (
+            <div class="ag-q" role="group" aria-labelledby={`ag-q-${q.id}`}>
+              <p class="ag-q-title" id={`ag-q-${q.id}`}>{q.title}</p>
+
+              {q.options.map((option, i) => (
+                <label class="ag-option">
+                  <input type={q.multi ? 'checkbox' : 'radio'} name={q.id} value={i} />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </div>
+          ))
+        }
+
+        <div class="section-head ag-section">
+          <h2>What do you observe?</h2>
+        </div>
+
+        <div class="ag-q" role="group" aria-labelledby="ag-q-sy">
+          <p class="ag-q-title" id="ag-q-sy">Symptoms</p>
+
+          {
+            SYMPTOMS.map((s) => (
+              <label class="ag-option ag-symptom">
+                <input type="checkbox" name="sy" value={s.id} />
+                <span>
+                  {s.symptom}
+                  <small>{s.stage}</small>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+
+        <div id="ag-confirm" hidden>
+          <div class="section-head ag-section">
+            <h2>What have you already confirmed?</h2>
+          </div>
+
+          {
+            SYMPTOMS.map((s) => (
+              <div
+                class="ag-card"
+                role="group"
+                aria-labelledby={`ag-symptom-${s.id}`}
+                data-symptom={s.id}
+                hidden
+              >
+                <p class="ag-q-title" id={`ag-symptom-${s.id}`}>{s.symptom}</p>
+                <p class="ag-why">Where to look: {s.where}</p>
+
+                {s.findings.map((finding, j) => (
+                  <label class="ag-option">
+                    <input type="checkbox" name="ck" value={`${s.id}.${j}`} />
+                    <span>{finding.finding}</span>
+                  </label>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </form>
+
+      <aside class="ag-result" id="ag-result" aria-label="The plan" tabindex="-1">
+        <div class="ag-actions">
+          <button type="button" class="btn" id="ag-copy">Copy report</button>
+          <button type="button" class="btn" id="ag-save">Download .md</button>
+          <button type="button" class="btn" id="ag-reset">Reset</button>
+        </div>
+
+        <div id="ag-out" set:html={renderTriage(empty)} />
+
+        <noscript>
+          <p class="ag-none">
+            The plan is computed in your browser. Without JavaScript the
+            symptoms are here, and the panel above shows what is always true:
+            the cross-cutting search, the failure modes and what not to do.
+          </p>
+        </noscript>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../../scripts/agentic-triage.js';
+  </script>
+</Base>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разбор инцидента агентной системы</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f1ee;--card:#fff;--ink:#241f1c;--mut:#6b625b;--line:#d8d1c9;--on:#a04a00;--ok:#1f7a4d;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1613;--card:#26201c;--ink:#efe8e1;--mut:#a89d93;--line:#41372f;--on:#ff9f4a;--ok:#5fd397;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+header,main{max-width:1320px;margin:auto;padding:16px}
+h1{margin:0;font-size:27px}h2{font-size:19px;margin:20px 0 4px}h3{font-size:15px;margin:18px 0 6px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.card{border:1px solid var(--line);border-left:4px solid var(--on);border-radius:8px;background:var(--card);padding:10px 12px;margin:8px 0}
+small{display:block;color:var(--mut)}
+label{display:flex;gap:8px;padding:3px 0;cursor:pointer}
+input{accent-color:var(--on)}
+button{font:inherit;padding:6px 12px;margin:0 6px 6px 0;border:1px solid var(--on);border-radius:6px;background:none;color:var(--on);cursor:pointer}
+ul{padding-left:18px;margin:0}li{margin:4px 0}
+.alert{border:2px solid var(--bad);border-radius:8px;padding:8px 12px;margin:8px 0;color:var(--bad);font-weight:600}
+.bad li{color:var(--bad)}.ok{color:var(--ok)}.todo{color:var(--mut)}
+pre{margin:6px 0;padding:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-x:auto;white-space:pre-wrap;cursor:copy;font:12.5px/1.4 ui-monospace,Consolas,monospace}
+.m{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}.m.hit{border-left:4px solid var(--bad);padding-left:8px}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
+</style></head><body>
+<header><h1>Разбор инцидента</h1>
+<small>Отметьте, что видите и что уже подтвердили. Справа план действий и команды для вашего стека. Нажатие на команду копирует её.</small></header>
+<main><form id="f"></form><aside id="sum"><button type="button" id="copy">Копировать отчёт</button><button type="button" id="save">Скачать .md</button><button type="button" id="reset">Сбросить</button><div id="out"></div></aside></main>
+<script>
+const T=[
+['sv','Серьёзность инцидента',0,['Утечка данных или деньги','Деградация для многих пользователей','Ограниченное влияние']],
+['sc','Радиус поражения',0,['Все тенанты','Один tenant_id или tool_name','Один request_id','Пока неизвестно']],
+['dp','Что менялось за последние 30 минут?',1,['Код или воркеры','Rego-политики OPA','Промпты или модели в LiteLLM','Миграция kb_epoch или индекса','Ничего из этого']],
+['lp','Агент в петле платных вызовов или нарушает политику?',0,['Да','Нет']]];
+const SC=['Глобальная проблема: ищите общий узел (Nginx, OPA, Redis, Temporal, LiteLLM, PostgreSQL) и последнее изменение.','Локальная проблема: смотрите политики, квоты и данные этого tenant_id или инструмента.','Единичный случай: откройте трейс по request_id и trace_id в Langfuse или OTel.'];
+const DP=['Откатите воркер, если Workflow ещё не продвинулись на новом коде, иначе исправляйте вперёд через workflow.patched() или Worker Versioning.','Прогоните opa test и откатите бандл политик.','Верните прежний алиас модели или версию промпта в LiteLLM.','Проверьте размерность векторов и значение kb_epoch.'];
+// [симптом, этап, где искать, [[находка, действие]], команды]
+const B=[
+['Всплеск 403 и 429 на границе, в FastAPI запросов нет','1.1 Периметр','Метрики Nginx и WAF, Loki: status 403 или 429',[['WAF блокирует легитимный промпт как SQLi или XSS','Исключение для поля message в JSON-теле, заголовки и URL оставить под проверкой'],['Исчерпан rate_limit Nginx или tenant_quota в Redis','Проверить квоты тенанта, на проде не отключать'],['Обрываются SSE-соединения','proxy_buffering off, keepalive и переподключение с Last-Event-ID; SSE отвязать от времени жизни Workflow, статус брать из Temporal или Redis']],
+[`sum by (status) (count_over_time({app="nginx"} | json | status=~"403|429" [5m]))`,`proxy_buffering off;\nproxy_read_timeout 3600s;`]],
+['401, 403, 409 или 503 на входе','1.2 Авторизация и квоты','Логи FastAPI, policy_denied_total',[['Протух JWT, не совпал kid или ошибка в Rego agent.api','Проверить JWKS и kid, прогнать opa test'],['409: тот же Idempotency-Key с другим payload или прошлый запрос ещё IN_PROGRESS','Штатная защита: найти исходный запрос, проверку не отключать'],['503: недоступен OPA или Redis (fail-closed)','Проверить healthcheck OPA и Redis, восстановить сервис']],
+[`sum by (tenant_id) (rate(policy_denied_total[5m]))`,`opa test ./policies -v`,`redis-cli PING && redis-cli INFO clients`]],
+['PII: [PERSON_1] в ответе, 503 на санитизации, рост guardrail_blocked','1.3 PII и Guardrails','Трейсы FastAPI, guardrail_blocked_total',[['TTL ключей демаскирования в Redis истёк раньше Workflow','TTL должен превышать максимальную жизнь Workflow плюс окно идемпотентности'],['Presidio завис или недоступен','Перезапустить реплику; трафик на это время блокировать (fail-closed)'],['Таймаут Guardrails в LiteLLM','Проверить латентность классификатора, проверку не отключать']],
+[`redis-cli TTL <ключ_token_map>`,`temporal workflow describe --workflow-id <id>`,`rate(guardrail_blocked_total[5m])`]],
+['Кэш: рост cache_bypass, таймауты Redis или FT.SEARCH','2.1 Кэш','cache_bypass_total, redis_command_duration_seconds',[['Redis упёрся в maxmemory, идёт вытеснение','Проверить политику вытеснения, добавить память'],['Тяжёлый FT.SEARCH блокирует Redis','Флагом выключить L2 Semantic Cache, оставить L1 Exact'],['Эмбеддер кэша медленный (100–250 мс)','Проверить нагрузку эмбеддера и индекс HNSW'],['Вытеснение (allkeys-lru) убирает критичные ключи: token_map, идемпотентность','Критичное состояние вынести в отдельный Redis или включить noeviction']],
+[`redis-cli INFO memory | grep -E "used_memory_human|maxmemory_policy"`,`redis-cli INFO stats | grep evicted_keys`,`redis-cli SLOWLOG GET 10`,`rate(cache_bypass_total[5m])`]],
+['Устаревшие или чужие ответы из кэша','2.2 Кэш','Жалобы пользователей, структура ключей',[['В ключе нет kb_epoch, tenant_id, acl_hash или policy_model_ver','Дополнить ключ и инвалидировать кэш'],['Закэширован деградированный ответ или запрос с намерением записи','Не кэшировать такие ответы, инвалидировать затронутые'],['База знаний обновлена, kb_epoch не менялся','Увеличить kb_epoch по тенантам и с ограничением скорости: общий сброс отправит весь трафик в LLM и БД']],
+[`redis-cli INCR <ключ kb_epoch тенанта или глобальный>`]],
+['Задачи висят в очереди Temporal, растёт backlog','3.1 Очереди','Temporal UI: Task Queues, Pollers; schedule_to_start_latency',[['Pollers = 0: воркеры упали или потеряли связь','Поднять воркеры, проверить сеть и адрес Temporal'],['Тяжёлые задачи заняли воркеры интерактивных','Разделить очереди agent-fast и agent-heavy, масштабировать каждую'],['Воркер убит по памяти (OOMKilled)','Снизить max_concurrent_activities, поднять лимиты контейнера'],['Backlog Activity, а не Workflow Task','Смотреть schedule_to_start Activity и свободные слоты, масштабировать воркеры этой очереди']],
+[`temporal task-queue describe --task-queue agent-fast`,`histogram_quantile(0.95, sum by (le, task_queue) (rate(temporal_activity_schedule_to_start_latency_bucket[5m])))`,`docker inspect -f '{{.State.OOMKilled}}' <контейнер_worker>`,`histogram_quantile(0.95, sum by (le, task_queue) (rate(temporal_workflow_task_schedule_to_start_latency_bucket[5m])))`]],
+['NonDeterministicError, Workflow Task ретраится бесконечно','3.2 Недетерминизм','Temporal UI: Running с ретраями Workflow Task, History',[['Код графа изменён без workflow.patched() или Worker Versioning','Если Workflow не ушли вперёд, откатить воркер; иначе патч вперёд через workflow.patched() или Worker Versioning, либо reset'],['Во Workflow есть I/O, datetime.now() или uuid4()','Вынести в Activity или взять workflow.now() и workflow.uuid4()'],['История раздулась (предупреждения с 10 240 событий или 10 МБ)','Добавить continue_as_new по порогу итераций']],
+[`temporal workflow describe --workflow-id <id>`,`temporal workflow show --workflow-id <id>`,`temporal workflow reset --workflow-id <id> --type LastWorkflowTask --reason "fix"`,`temporal workflow list --query 'ExecutionStatus="Running"' --limit 20`]],
+['Граф зациклился или Workflow ждёт Signal','3.3 Цикл и HITL','Langfuse: десятки однотипных вызовов; Temporal: Waiting for Signal',[['Агент повторяет вызов с теми же аргументами и ошибкой','Лимит recursion_limit и maximum_attempts, при необходимости kill switch'],['Человек не отправил Signal подтверждения','Проверить интерфейс и отправку сигнала, задать таймер ожидания'],['Нет таймаутов Workflow','workflow_run_timeout и workflow.wait_condition(..., timeout=...)']],
+[`temporal workflow signal --workflow-id <id> --name <имя_сигнала> --input '{"approved": false}'`,`temporal workflow terminate --workflow-id <id> --reason "loop"`]],
+['LiteLLM: 429, 5xx, рост TTFT, ошибки контекста или формата','4.1 LLM-шлюз','litellm_requests_total, llm_ttft_seconds, Generations в Langfuse',[['Исчерпаны RPM или TPM основного провайдера','Проверить fallback на резервный деплоймент в LiteLLM'],['ContextWindowExceededError: вывод RAG или инструмента не обрезан','Жёстко обрезать историю и чанки по токенам до вызова'],['Structured Output: Pydantic ValidationError','Проверить схему и промпт, ограничить число повторов']],
+[`sum by (model) (rate(litellm_requests_total[5m]))`,`histogram_quantile(0.95, sum by (le) (rate(llm_ttft_seconds_bucket[5m])))`]],
+['RAG: пустой контекст или чужие документы','5.1 Поиск и права','Спан hybrid_rag в Langfuse: число документов до и после фильтра',[['ACL-фильтры не дошли до SQL (tenant_id, role_ids, group_ids)','Исправить передачу контекста, проверить контрольным запросом'],['Размерность векторов не совпадает после смены эмбеддингов','Blue/green миграция индекса, модели не смешивать'],['Фильтры режут результат после HNSW, остаётся пусто','Включить iterative scan в pgvector и проверить полноту']],
+[`-- имена таблиц подставьте свои\nSELECT vector_dims(embedding) FROM chunks LIMIT 1;`,`EXPLAIN (ANALYZE, BUFFERS)\nSELECT id FROM chunks\nWHERE tenant_id = $1 AND acl && $2::text[]\nORDER BY embedding <=> $3 LIMIT 20;`,`SET hnsw.iterative_scan = relaxed_order;`]],
+['Медленный Reranker или PostgreSQL, too many clients','5.2 Reranker и БД','reranker_bypass_total, pg_stat_activity, PgBouncer',[['Reranker даёт таймаут или 5xx','Должен работать fail-bypass: вернуть топ-K из RRF'],['Исчерпан пул соединений PostgreSQL','Проверить PgBouncer (transaction pooling) и max_connections'],['Деградировали индексы HNSW, IVFFlat или GIN','Проверить индексы, временно снизить hnsw.ef_search (ценой полноты)']],
+[`SELECT state, wait_event_type, count(*) FROM pg_stat_activity GROUP BY 1,2 ORDER BY 3 DESC;`,`SELECT pid, now()-query_start AS dur, left(query,100) FROM pg_stat_activity WHERE state <> 'idle' ORDER BY dur DESC LIMIT 10;`,`-- консоль PgBouncer\nSHOW POOLS;`,`SET hnsw.ef_search = 40;`]],
+['Инструменты: unknown_outcome, дубли побочных эффектов','6.1 Tool Gateway','tool_inbox и tool_outbox, ToolUnknownOutcomeSpike, Activity в Retry',[['API принял запрос, но соединение оборвалось до ответа','Не перезапускать вручную: сверить состояние во внешней системе по idempotency_key или tool_call_id'],['Внешний API без идемпотентности','Перевести запись в TOOL_QUARANTINED, сверить вручную, записать итог в tool_inbox'],['Credential Broker не выдаёт токен','Проверить брокера и срок жизни токенов']],
+[`-- схему подставьте свою\nSELECT status, count(*) FROM tool_inbox WHERE updated_at > now() - interval '1 hour' GROUP BY 1;`,`SELECT tool_call_id, tool_name, tenant_id, status, updated_at FROM tool_inbox WHERE status IN ('UNKNOWN_OUTCOME','TOOL_QUARANTINED') ORDER BY updated_at DESC LIMIT 50;`,`SELECT idempotency_key, count(*) FROM tool_inbox GROUP BY 1 HAVING count(*) > 1;`]],
+['Всплеск POLICY_DENIED в Tool Gateway','6.2 Политики инструментов','Аудит-лог Tool Gateway в Loki, метрики OPA agent.tools',[['Prompt injection: запрещённый инструмент, чужой tenant_id или слишком большая сумма','Открыть промпт и цепочку в Langfuse, при атаке заблокировать сессию или пользователя'],['Новый инструмент не добавлен в allowlist agent.tools','Обновить политику и прогнать opa test'],['Нет записей аудита (уход в bypass вместе с телеметрией)','Аудит записей писать в PostgreSQL рядом с tool_inbox, а не только в Loki']],
+[`{app="tool-gateway"} | json | decision="POLICY_DENIED" | line_format "{{.tenant_id}} {{.tool_name}} {{.reason}}"`,`sum by (tool_name) (count_over_time({app="tool-gateway"} | json | decision="POLICY_DENIED" [5m]))`]],
+['Пропали трейсы, метрики или логи','7.1 Наблюдаемость','Логи otel-collector, otelcol_exporter_send_failed_spans',[['Падение Langfuse или OTel тормозит приложение','Телеметрия должна быть fail-bypass: сбросить буфер, экспорт асинхронный'],['Очередь батчей переполнена: в трейсы попали полные тексты','Усечение атрибутов, писать хэши и счётчики'],['Высокая кардинальность: request_id или user_id в labels','Убрать из labels, оставить в логах и трейсах']],
+[`{app="otel-collector"} |= "error"`,`rate(otelcol_exporter_send_failed_spans[5m])`,`curl -s localhost:9090/api/v1/status/tsdb | jq '.data.seriesCountByMetricName[:10]'`]],
+['Качество ответов упало, ошибок нет','8.1 Качество','Langfuse: оценки по версиям, эвалы',[['Сменили промпт, модель или эмбеддинги','Откатить версию, прогнать эвалы на эталонном наборе'],['Изменился состав или индекс документов','Проверить версию индекса и kb_epoch, прогнать контрольные запросы'],['Reranker ушёл в bypass','Проверить reranker_bypass_total и причину таймаутов']],
+[`rate(reranker_bypass_total[5m])`,`# Langfuse: сравните оценки до и после изменения версии промпта или модели`]],
+['Взрыв расхода токенов','8.2 Стоимость','Расход по ключам LiteLLM, стоимость по тенантам в Langfuse',[['Ретраи LLM-Activity по таймауту, каждый оплачивается заново','Согласовать таймаут и maximum_attempts, не повторять долгие вызовы вслепую'],['Петля агента или тенант без бюджета','Бюджеты на виртуальных ключах LiteLLM, kill switch по тенанту'],['Раздутый контекст: историю и RAG не обрезают','Обрезка по токенам в Context Builder']],
+[`topk(5, sum by (tenant_id) (increase(<метрика_расхода_LiteLLM>[1h])))`]],
+['Подозрение на утечку между тенантами или PII в логах','9.1 Утечка','Аудит Tool Gateway, логи, трейсы, ответы кэша',[['Подтверждён ответ с данными другого тенанта','Сначала сдерживание: закрыть путь, выключить кэш, сохранить улики'],['Источник: кэш, ACL в RAG или инструмент','Определить затронутых тенантов и документы по трейсам, очистить кэш через kb_epoch'],['PII в логах, трейсах или истории Temporal','Остановить запись, зачистить хранилища, ротировать секреты, уведомить ответственных']],
+[`{app="fastapi"} | json | tenant_id="<тенант>" |= "<фрагмент_данных>"`,`redis-cli INCR <ключ kb_epoch тенанта>`]],
+['Недоступен Temporal или его БД','3.4 Temporal','Healthcheck frontend, БД Temporal, ошибки воркеров',[['Frontend недоступен, воркеры теряют связь','Проверить сервис, БД Temporal и сеть; API должен отвечать ошибкой, а не зависать'],['БД Temporal перегружена или без места','Проверить диск, соединения и блокировки'],['Запросы были в полёте','После восстановления сверить Running Workflow, записи сверить через tool_inbox']],
+[`temporal operator cluster health`,`temporal workflow count --query 'ExecutionStatus="Running"'`]],
+['Сбои загрузки документов: парсинг, дубли, лаг индекса','5.3 Загрузка','Очередь agent-heavy, логи парсера, лаг индекса',[['Парсер падает на PDF или сканах','Карантин проблемных файлов, остальные не блокировать'],['Дубли чанков после повторной загрузки','Дедупликация по хэшу содержимого'],['Права документа изменились, индекс отстаёт','Принудительно обновить ACL и проверить лаг']],
+[`-- схему подставьте свою\nSELECT doc_id, content_hash, count(*) FROM chunks GROUP BY 1,2 HAVING count(*) > 1 LIMIT 20;`]],
+['Простые причины: сертификаты, JWKS, часы, токены','1.4 Инфраструктура','Ошибки TLS и 401 после ротации ключей',[['Истёк сертификат или не обновился автоматически','Проверить срок и перевыпустить'],['Ротация JWKS: у клиентов старый kid','На время ротации публиковать старый и новый ключ'],['Рассинхрон часов (exp и nbf в JWT)','Проверить NTP на узлах']],
+[`echo | openssl s_client -connect <хост>:443 -servername <хост> 2>/dev/null | openssl x509 -noout -dates`,`chronyc tracking`]],
+['PostgreSQL: блокировки, диск, WAL, лаг реплики','5.4 PostgreSQL','pg_stat_activity, pg_locks, диск, репликация',[['Долгие транзакции или блокировки','Найти блокирующий pid, завершить после оценки последствий'],['Диск или WAL заполняются','Освободить место, проверить слоты репликации и архивацию'],['Лаг реплики: отозванные права ещё видны в RAG','Читать ACL с primary или ограничить допустимый лаг']],
+[`SELECT pid, pg_blocking_pids(pid) AS blocked_by, left(query,80) FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0;`,`SELECT application_name, replay_lag FROM pg_stat_replication;`,`SELECT slot_name, active, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) AS retained FROM pg_replication_slots;`]],
+['Один тенант забивает очередь или лимиты LLM','3.5 Шумный сосед','Метрики по tenant_id, Task Queue, LiteLLM',[['Один tenant_id даёт основную долю запросов','Ограничить конкурентность и квоту тенанта, при необходимости временно заблокировать'],['Общие очереди и ключи LLM без лимитов на тенанта','Отдельные очереди или лимиты на тенанта, бюджеты на ключах LiteLLM']],
+[`topk(5, sum by (tenant_id) (rate(http_requests_total[5m])))`,`# нужен Search Attribute tenant_id\ntemporal workflow list --query 'ExecutionStatus="Running" AND tenant_id="<тенант>"'`]]];
+const M=[['WAF, Nginx, Auth, OPA','закрыто','Отказ 401, 403, 503: изоляция важнее доступности',[0,1,12]],['Presidio','закрыто','503: PII не уходят во внешнюю LLM',[2]],['Redis: идемпотентность и квоты','закрыто','503: защита от дублей и перерасхода',[1]],['Redis: кэш L1 и L2','пропуск','Запрос идёт в Temporal без кэша',[3,4]],['Reranker','пропуск','Топ-K из чистого RRF',[10]],['Аудит записей Tool Gateway','закрыто','Действие не выполняется, если аудит не записан',[12]],['OTel, Langfuse, Loki','пропуск','Телеметрия сбрасывается, логика работает',[13]]];
+
+const SV=['Критичный инцидент: сначала сдерживание (закрыть путь, включить kill switch, сохранить улики), диагностика потом. Назначьте ведущего и канал связи.','Назначьте ведущего и канал связи, обновления каждые 15–30 минут.','Работайте по плану и фиксируйте шаги в отчёте.'];
+const G=[`{app=~"nginx|fastapi|tool-gateway"} | json | request_id="<id>"`,`# нужен Search Attribute request_id\ntemporal workflow list --query 'request_id="<id>"'`];
+const NOT=['Не выполнять FLUSHALL и FLUSHDB в Redis: пропадут token_map и ключи идемпотентности.','Не перезапускать воркеры вслепую и не делать terminate Workflow с незавершённой записью без сверки.','Не отключать fail-closed (Presidio, OPA, квоты) ради доступности.','Не повторять запись вручную до сверки по idempotency_key.','Не чистить логи и трейсы, пока не сохранены улики.'];
+let A={sv:[],sc:[],dp:[],lp:[],sy:[],ck:[]};
+try{new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{if(k in A)A[k]=v?v.split(','):[]})}catch(e){}
+const $=id=>document.getElementById(id), has=(k,v)=>A[k].includes(String(v));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sel=()=>B.map((b,i)=>i).filter(i=>has('sy',i));
+
+function form(){
+ $('f').innerHTML=T.map(t=>`<div class="q"><b>${t[1]}</b>${t[3].map((o,i)=>`<label><input type="${t[2]?'checkbox':'radio'}" name="${t[0]}" value="${i}" ${has(t[0],i)?'checked':''}>${o}</label>`).join('')}</div>`).join('')+
+ `<h2>Что наблюдаете?</h2><div class="q">${B.map((b,i)=>`<label><input type="checkbox" name="sy" value="${i}" ${has('sy',i)?'checked':''}><span>${b[0]}<small>${b[1]}</small></span></label>`).join('')}</div><div id="det"></div>`;
+ det();
+}
+function det(){
+ $('det').innerHTML=sel().length?'<h2>Что уже подтвердили?</h2>'+sel().map(i=>`<div class="card"><b>${B[i][0]}</b><small>Где искать: ${B[i][2]}</small>${B[i][3].map((c,j)=>`<label><input type="checkbox" name="ck" value="${i}.${j}" ${has('ck',i+'.'+j)?'checked':''}>${c[0]}</label>`).join('')}</div>`).join(''):'';
+}
+function build(){
+ const L=[],s=sel();
+ if(A.sv[0]!==undefined)L.push([A.sv[0]==0?'alert':'p',SV[A.sv[0]]]);
+ if(has('lp',0))L.push(['alert','Kill switch: заблокируйте проблемный tool_name или tenant_id через быстрый флаг или data API OPA (бандл политик доставляется не мгновенно). Отказ возвращайте как non-retryable ошибку, иначе Activity уйдут в ретраи. Уже идущие Workflow отмените отдельно.']);
+ const sc=A.sc[0];if(sc!==undefined&&sc<3)L.push(['p',SC[sc]]);
+ A.dp.filter(x=>x<4).forEach(x=>L.push(['p','Недавнее изменение: '+DP[x]]));
+ const blocks=s.map(i=>{const b=B[i];const ok=[],td=[];b[3].forEach((c,j)=>(has('ck',i+'.'+j)?ok:td).push(c));return {i,b,ok,td}});
+ return {L,blocks};
+}
+function render(){
+ const m=build();let h='';
+ m.L.forEach(x=>h+=x[0]=='alert'?`<div class="alert">${x[1]}</div>`:`<p>${x[1]}</p>`);
+ h+='<h3>Сквозной поиск</h3>'+G.map(c=>`<pre title="Нажмите, чтобы скопировать">${esc(c)}</pre>`).join('');
+ if(!m.blocks.length)h+='<p>Отметьте симптомы слева, и здесь появится план.</p>';
+ m.blocks.forEach(({b,ok,td})=>{
+  h+=`<h2>${b[1]}: ${b[0]}</h2><small>Где искать: ${b[2]}</small>`;
+  if(ok.length)h+='<h3>Подтверждено, делайте</h3><ul>'+ok.map(c=>`<li class="ok">${c[0]}. <b>${c[1]}.</b></li>`).join('')+'</ul>';
+  if(td.length)h+='<h3>Проверьте</h3><ul>'+td.map(c=>`<li class="todo">${c[0]}. Если да: ${c[1]}.</li>`).join('')+'</ul>';
+  h+='<h3>Команды</h3>'+b[4].map(c=>`<pre title="Нажмите, чтобы скопировать">${esc(c)}</pre>`).join('');
+ });
+ const s=sel();
+ h+='<h2>Режимы отказа</h2>'+M.map(r=>`<div class="m ${r[3].some(i=>s.includes(i))?'hit':''}"><b>${r[0]}</b><span>${r[1]}. ${r[2]}</span></div>`).join('')+'<small>Выделены компоненты из ваших симптомов. Fail-closed не отключайте ради доступности.</small>';
+ h+='<h2>Чего не делать</h2><ul class="bad">'+NOT.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ $('out').innerHTML=h;
+}
+function md(){
+ const m=build(),t=[];
+ t.push('# Отчёт по инциденту\n');
+ m.L.forEach(x=>t.push('- '+x[1]));
+ m.blocks.forEach(({b,ok,td})=>{
+  t.push(`\n## ${b[1]}: ${b[0]}\nГде искать: ${b[2]}\n`);
+  ok.forEach(c=>t.push(`- [x] ${c[0]}. Действие: ${c[1]}`));
+  td.forEach(c=>t.push(`- [ ] ${c[0]}. Если да: ${c[1]}`));
+  t.push('\n```\n'+b[4].join('\n\n')+'\n```');
+ });
+ t.push('\n## Чего не делать\n'+NOT.map(x=>'- '+x).join('\n'));
+ return t.join('\n')+'\n';
+}
+function save(){try{history.replaceState(null,'','#'+Object.entries(A).map(([k,v])=>k+'='+v.join(',')).join('&'))}catch(e){}}
+$('f').onchange=e=>{
+ const t=e.target,n=t.name,bx=[...document.getElementsByName(n)];
+ if(t.type=='checkbox'&&n=='dp'&&t.checked)bx.forEach(b=>{if(b!==t&&(t.value==4||b.value==4))b.checked=false});
+ A[n]=bx.filter(b=>b.checked).map(b=>b.value);
+ if(n=='sy')det();
+ save();render();
+};
+$('out').onclick=e=>{const p=e.target.closest('pre');if(p&&navigator.clipboard)navigator.clipboard.writeText(p.textContent)};
+$('copy').onclick=e=>{const x=md();navigator.clipboard?navigator.clipboard.writeText(x).then(()=>e.target.textContent='Скопировано'):0};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md()],{type:'text/markdown'}));a.download='incident.md';a.click()};
+$('reset').onclick=()=>{A={sv:[],sc:[],dp:[],lp:[],sy:[],ck:[]};try{history.replaceState(null,'',location.pathname)}catch(e){}form();render()};
+form();render();
+</script></body></html>

@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/document.css';
+import '../../styles/agentic.css';
+import { QUESTIONS, build } from '../../lib/agentic/builder.js';
+import { SYMPTOMS, FAILURE_MODES } from '../../lib/agentic/triage.js';
+
+/*
+  The hub of the agentic tools.
+
+  Two tools, one page: the design decision before the first deploy, and the
+  incident after it. The page does one thing, and that is to offer the choice
+  between them, so each of the two is a block as large as the column allows.
+
+  The counts on the blocks are read from the tools, so a question added to one
+  of them changes the number here without anyone editing this file.
+*/
+
+const STAGES = build({}).pipe.length;
+
+const TOOLS = [
+  {
+    href: '/agentic/what-to-build/',
+    path: '~/agentic/what-to-build',
+    title: 'What to build',
+    lede: 'Answer the questions about the agent you plan to ship. The tool draws the request path, names the components it needs, and lists the decisions that follow and the contradictions between them.',
+    facts: [`${QUESTIONS.length} questions`, `${STAGES} path stages`, 'Markdown export'],
+    action: 'Open the builder',
+  },
+  {
+    href: '/agentic/how-to-fix/',
+    path: '~/agentic/how-to-fix',
+    title: 'How to fix',
+    lede: 'Mark the symptoms you see while an agent system misbehaves. The tool gives the plan for each of them, the commands for your stack, and the failure modes they point at.',
+    facts: [`${SYMPTOMS.length} symptoms`, `${FAILURE_MODES.length} failure modes`, 'Markdown export'],
+    action: 'Open the triage',
+  },
+];
+---
+
+<Base
+  title="Agentic"
+  description="Two tools for agent systems: what to build before the first deploy, and how to fix it when it breaks."
+>
+  <div class="ag ag-hub">
+    <section class="hero ag-hero">
+      <span class="eyebrow">agentic</span>
+      <h1>Two tools for agent systems</h1>
+      <p class="lede">
+        One decides the architecture before the first deploy. The other works
+        out the plan when an agent misbehaves in production. Both run in your
+        browser, and both keep the answers in the address of the page, so a
+        filled tool is a link.
+      </p>
+    </section>
+
+    <div class="ag-choices">
+      {
+        TOOLS.map((tool) => (
+          <article class="ag-choice">
+            <span class="ag-choice-path">{tool.path}</span>
+
+            <!--
+              The title carries the link and the link covers the block, so the
+              name a screen reader hears is the name of the tool and nothing
+              else. The paragraph, the counts and the call to action sit under
+              the same click.
+            -->
+            <h2 class="ag-choice-title">
+              <a href={tool.href}>{tool.title}</a>
+            </h2>
+
+            <p class="ag-choice-lede">{tool.lede}</p>
+
+            <ul class="ag-choice-facts">
+              {tool.facts.map((fact) => (
+                <li>{fact}</li>
+              ))}
+            </ul>
+
+            <span class="ag-choice-go">{tool.action}</span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>

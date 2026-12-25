@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/document.css';
+import '../../styles/agentic.css';
+import { QUESTIONS, build } from '../../lib/agentic/builder.js';
+import { renderArchitecture } from '../../lib/agentic/render.js';
+
+/*
+  What to build: the agent architecture builder.
+
+  The questions are rendered here, at build time, from the same data the
+  engine reads. The result panel is rendered the same way, with no answers,
+  so the page is a complete document before a line of JavaScript runs. The
+  script then keeps the panel in step with the form.
+
+  The panel is not a live region: it is a page of text, and a screen reader
+  would read all of it on every answer. The line above the form says how far
+  the reader has got, and it is the one thing that is announced.
+*/
+
+const empty = build({});
+---
+
+<Base
+  title="What to build"
+  description="Answer thirty questions about the agent you plan to ship, and get the request path, the components, the decisions and the contradictions."
+>
+  <div class="ag">
+    <nav class="ag-crumbs" aria-label="Breadcrumb">
+      <a href="/agentic/">agentic</a> / <span aria-current="page">what to build</span>
+    </nav>
+
+    <section class="hero ag-hero">
+      <h1>What to build</h1>
+      <p class="ag-progress">
+        <b id="ag-progress" aria-live="polite">
+          Answered 0 of {QUESTIONS.length}.
+        </b>
+        <a href="#ag-result" id="ag-jump">Go to the result</a>
+      </p>
+      <p id="ag-status" class="sr-only" role="status"></p>
+    </section>
+
+    <div class="ag-work">
+      <form class="ag-form" id="ag-form" aria-label="Questions about the agent you plan to build">
+        {
+          QUESTIONS.map((q) => (
+            <>
+              {q.section ? (
+                <div class="section-head ag-section">
+                  <h2>{q.section}</h2>
+                </div>
+              ) : null}
+
+              <div class="ag-q" role="group" aria-labelledby={`ag-q-${q.id}`}>
+                <p class="ag-q-title" id={`ag-q-${q.id}`}>{q.question}</p>
+                <p class="ag-why">{q.why}</p>
+                <p class="ag-hint">Clarify: {q.hint}</p>
+
+                {q.options.map((option, i) => (
+                  <label class="ag-option">
+                    <input type={q.multi ? 'checkbox' : 'radio'} name={q.id} value={i} />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </>
+          ))
+        }
+      </form>
+
+      <aside class="ag-result" id="ag-result" aria-labelledby="ag-result-title" tabindex="-1">
+        <div class="ag-actions">
+          <button type="button" class="btn" id="ag-copy">Copy Markdown</button>
+          <button type="button" class="btn" id="ag-save">Download .md</button>
+          <button type="button" class="btn" id="ag-reset">Reset</button>
+        </div>
+
+        <div id="ag-out" set:html={renderArchitecture(empty)} />
+
+        <noscript>
+          <p class="ag-none">
+            The result is computed in your browser. Without JavaScript the
+            questions are here, and the panel above shows the architecture
+            before any answer.
+          </p>
+        </noscript>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../../scripts/agentic-builder.js';
+  </script>
+</Base>

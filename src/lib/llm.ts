@@ -27,12 +27,17 @@ type PostEntry = CollectionEntry<'posts'>;
 // agent gets by fetching them.
 //
 // The two sections of the work moved into the profile page, so the map names
-// the three pages that hold content and the profile line carries what the
-// other two used to.
+// the pages that hold content and the profile line carries what the other two
+// used to. The agentic pages are tools rather than text: an agent that
+// fetches them gets the questions and the empty result, because the result
+// is computed in a browser.
 const PAGES = [
   { path: '/', label: 'Home', desc: 'The pitch in one screen: what the work is and where to go next.' },
   { path: '/about/', label: 'Profile', desc: 'The contact, the systems that shipped, the road so far, and the toolkit.' },
   { path: '/blog/', label: 'Writing', desc: 'Every post, newest first, filed by topic.' },
+  { path: '/agentic/', label: 'Agentic', desc: 'Two tools for agent systems: what to build, and how to fix it.' },
+  { path: '/agentic/what-to-build/', label: 'What to build', desc: 'Thirty questions that draw the architecture of an agent: request path, components, decisions, risks.' },
+  { path: '/agentic/how-to-fix/', label: 'How to fix', desc: 'Twenty-two symptoms of an incident in an agent system, each with the plan and the commands for it.' },
 ];
 
 /** The index line for one post: title, one-line description, date and tags. */
