@@ -4,17 +4,13 @@ import Base from '../layouts/Base.astro';
 import AiStack from '../components/AiStack.astro';
 import Banner from '../components/Banner.astro';
 import Portrait from '../components/Portrait.astro';
-import { readingTime } from '../lib/summarize';
-import { formatDateShort } from '../data/dates';
 import { MILESTONES } from '../data/milestones';
 import { SKILL_COUNT, yearsOfExperience } from '../lib/profile';
-import { displayTitle } from '../lib/text';
 import '../styles/tty.css';
 
 const posts = (await getCollection('posts')).sort((a, b) =>
   (b.data.date ?? '').localeCompare(a.data.date ?? '')
 );
-const recent = posts.slice(0, 6);
 const cases = await getCollection('projects');
 
 /**
@@ -70,14 +66,6 @@ const AREAS = [
   { title: 'AI Architecture' },
   { title: 'Forward Deployment Engineering' },
 ];
-
-// The same line the post index uses: the title, the date, the reading time.
-const recentPosts = recent.map((post) => ({
-  href: `/blog/${post.id}/`,
-  title: displayTitle(post.data.title),
-  date: formatDateShort(post.data.date),
-  minutes: readingTime(post.body),
-}));
 ---
 
 <Base
@@ -95,21 +83,13 @@ const recentPosts = recent.map((post) => ({
   -->
   <div class="home-page">
     <!--
-      The head of the page: the wordmark drawn in block characters, the
-      prompt that says who is typing and where, and the claim in plain words
-      underneath. A terminal shows the machine before it shows the work, and
-      so does this.
+      The head of the page: the wordmark drawn in block characters, and the
+      claim in plain words underneath. A terminal shows the machine before it
+      shows the work, and so does this.
     -->
     <section class="hero home-hero">
       <div class="home-head">
         <Banner />
-
-        <p class="tty-prompt home-prompt" data-reveal>
-          <span class="who">root</span><span class="sep">@</span><span
-            >amaltsev</span
-          ><span class="sep">:</span><span class="path">~</span><span class="sep">$</span>
-          <span class="tty-cmd">cat about.md</span>
-        </p>
       </div>
 
       <!--
@@ -212,50 +192,6 @@ const recentPosts = recent.map((post) => ({
         <AiStack />
       </div>
     </section>
-
-    <!--
-      The newest writing, as a listing rather than as cards: a directory of
-      files, newest first. The card row it replaced was three cards of prose
-      for three notes, which is a lot of page to say "here are three things".
-    -->
-    <section class="section home-listing">
-      <div class="section-head">
-        <h2 data-reveal data-anim="underline">Latest writing</h2>
-        <a class="card-meta" href="/blog/">All writing →</a>
-      </div>
-
-      <div class="tty tty-listing tty-fit" data-reveal>
-        <div class="tty-bar">
-          <span class="tty-leds" aria-hidden="true">
-            <i class="led led-on"></i>
-            <i class="led led-off"></i>
-            <i class="led led-off"></i>
-          </span>
-          <span class="tty-title">~/writing</span>
-        </div>
-
-        <div class="tty-body">
-          <div class="ls">
-            <div class="ls-row ls-row--write ls-head">
-              <span class="ls-date">date</span>
-              <span class="ls-size">min</span>
-              <span class="ls-name">name</span>
-            </div>
-            {
-              recentPosts.map((p) => (
-                <div class="ls-row ls-row--write">
-                  <span class="ls-date">{p.date}</span>
-                  <span class="ls-size">{p.minutes}</span>
-                  <span class="ls-name">
-                    <a href={p.href}>{p.title}</a>
-                  </span>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </Base>
 
@@ -263,18 +199,18 @@ const recentPosts = recent.map((post) => ({
   /* ----- The column --------------------------------------------------------
      The width of every window on this page, set once.
 
-     `--w` is what `.tty-fit` reads, so the two listing windows below take
-     their width from this one line and every window and every section head
-     on the page starts at the same x and ends at the same one.
+     `--w` is what `.tty-fit` reads, so a window takes its width from this
+     one line and every window and every section head on the page starts at
+     the same x and ends at the same one.
      ---------------------------------------------------------------------- */
   .home-page {
     --w: 100%;
   }
 
   /* ----- The head of the page ---------------------------------------------
-     The wordmark, the prompt, the claim, the buttons and the numbers. On a
-     wide screen the wordmark and the prompt run down the left and the
-     picture keeps the corner; below the breakpoint everything stacks.
+     The wordmark, the claim, the buttons and the numbers. On a wide screen
+     the wordmark runs down the left and the picture keeps the corner; below
+     the breakpoint everything stacks.
      ---------------------------------------------------------------------- */
   .home-hero {
     padding-block: clamp(1.6rem, 6vh, 3.4rem) clamp(1.5rem, 4vh, 3rem);
@@ -282,15 +218,6 @@ const recentPosts = recent.map((post) => ({
 
   .home-hero :global(.banner-wrap) {
     margin-bottom: clamp(0.9rem, 3vh, 1.6rem);
-  }
-
-  .home-prompt {
-    margin: 0 0 1.1rem;
-    font-size: var(--fs-small);
-  }
-
-  .home-prompt .path {
-    color: var(--encre);
   }
 
   @media (min-width: 62rem) {
@@ -351,12 +278,6 @@ const recentPosts = recent.map((post) => ({
         above.
       */
       align-self: end;
-    }
-
-    .home-head .home-prompt {
-      /* Inside the block the prompt has nothing under it to push away from;
-         the space under it belongs to the headline below the block. */
-      margin-bottom: 0;
     }
 
     .home-hero h1 {
@@ -677,28 +598,6 @@ const recentPosts = recent.map((post) => ({
       animation: none;
       clip-path: inset(0 0 100% 0);
     }
-  }
-
-  /* ----- The windows ------------------------------------------------------
-     A listing window is the width of the page column, and so is the heading
-     above it, so the two edges of the section are the same two lines.
-
-     The windows used to be capped at eighty columns and centred in the
-     column, which left the titles of the writing wrapping in a fourth of
-     the space the same listing gets on /blog/. The cap is what made them
-     wrap, and it goes with it.
-     ---------------------------------------------------------------------- */
-
-  /* ----- The listings ------------------------------------------------------
-     The window that holds a listing. The frame is the same one every other
-     window on the site uses, so the two read as the same machine.
-     ---------------------------------------------------------------------- */
-  .tty-listing .tty-body {
-    padding-block: 1.7rem 1rem;
-  }
-
-  .tty-listing .ls-row {
-    padding-block: 0.12rem;
   }
 
   /* ----- The architecture --------------------------------------------------

@@ -33,7 +33,7 @@ type PostEntry = CollectionEntry<'posts'>;
 // is computed in a browser.
 const PAGES = [
   { path: '/', label: 'Home', desc: 'The pitch in one screen: what the work is and where to go next.' },
-  { path: '/about/', label: 'Profile', desc: 'The contact, the systems that shipped, the road so far, and the toolkit.' },
+  { path: '/about/', label: 'Profile', desc: 'The contact, the systems that shipped, the commercial experience, and the toolkit.' },
   { path: '/blog/', label: 'Writing', desc: 'Every post, newest first, filed by topic.' },
   { path: '/agentic/', label: 'Agentic', desc: 'Two tools for agent systems: what to build, and how to fix it.' },
   { path: '/agentic/what-to-build/', label: 'What to build', desc: 'Thirty questions that draw the architecture of an agent: request path, components, decisions, risks.' },

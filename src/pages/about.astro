@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { buildPanels } from '../data/panels';
 import { STOPS, period } from '../data/stops';
 import { SKILL_TIERS } from '../data/skills';
-import { yearsOfExperience, SKILL_COUNT } from '../lib/profile';
+import { EXPERIENCE_START } from '../lib/profile';
 import { CHANNELS, RESUME, CONTACT_EMAIL, isOutside } from '../data/channels';
 import '../styles/document.css';
 
@@ -19,6 +19,16 @@ import '../styles/document.css';
 */
 const cases = await getCollection('projects');
 const panels = buildPanels(cases);
+
+/**
+ * The headline and the second line under it.
+ *
+ * Two strings, because the second line is set a step smaller. A typewriter
+ * rebuilds an element from its text, so both lines have to be text of their
+ * own element; a line-break element inside one heading would be dropped.
+ */
+const HEADLINE = `In fintech reliability engineering since ${EXPERIENCE_START.slice(0, 4)}.`;
+const HEADLINE_NOW = 'Now building AI systems that survive production.';
 
 /**
  * The tiers of the toolkit and the skills under them, with the counts.
@@ -38,10 +48,6 @@ const TIERS = SKILL_TIERS.map((tier) => ({
   })),
 }));
 
-// How many tiers the tree has, counted from the data the tree is built from,
-// so the prose above it and the shape below it cannot disagree.
-const TIER_COUNT = SKILL_TIERS.length;
-
 /** The counts beside a skill, in words a reader can weigh at a glance. */
 const factsOf = (skill: { jobs: number; certs: number; projects: number }): string =>
   [
@@ -57,9 +63,9 @@ const factsOf = (skill: { jobs: number; certs: number; projects: number }): stri
 /*
   The profile page is where a visitor decides whether to write.
 
-  It answers three things in this order: how to reach the author, what is on
-  the desk right now, and how the work runs. The records of the work — the
-  projects, the career and the toolkit — follow them.
+  It answers two things in this order: how to reach the author, and how the
+  work runs. The records of the work — the projects, the career and the
+  toolkit — follow them.
 
   The page is a document, not a terminal. The frames, the prompts and the
   listings stay on the home page and in the posts; a page that reads as a
@@ -97,35 +103,6 @@ const WORK = [
 ];
 
 /**
- * Right now. Three questions, answered plainly.
- *
- * The writing answer used to be two items — "agents" and "authorization, and
- * the systems underneath them" — which is one phrase split in half and
- * numbered as if it were two.
- */
-const NOW = [
-  {
-    k: 'founding',
-    lines: [
-      { text: 'NullRun: runtime authorization for agents', href: 'https://nullrun.io' },
-      { text: 'Agentic Audit' },
-    ],
-  },
-  {
-    k: 'advisory',
-    lines: [
-      {
-        text: 'Consulting on agentic systems, runtime security and authorization. Open to full-time roles.',
-      },
-    ],
-  },
-  {
-    k: 'writing',
-    lines: [{ text: 'Agents, authorization, and the systems underneath them' }],
-  },
-];
-
-/**
  * The blocks of the page, in the order they come.
  *
  * The index names the blocks that exist. The records of the work arrive
@@ -134,17 +111,16 @@ const NOW = [
  */
 const BLOCKS = [
   { href: '#contact', label: 'Contact' },
-  { href: '#now', label: 'Right now' },
   { href: '#method', label: 'How I work' },
   { href: '#projects', label: 'What shipped' },
-  { href: '#experience', label: 'The road so far' },
+  { href: '#experience', label: 'Commercial Experience' },
   { href: '#skills', label: 'Toolkit' },
 ];
 ---
 
 <Base
   title="Profile"
-  description="How to reach me, what is on the desk, and how the work runs."
+  description="How to reach me, and how the work runs."
   schema={[
     {
       // The mail of the contact block, named in the structured data of the
@@ -166,15 +142,22 @@ const BLOCKS = [
     <section class="hero hero-scroll about-hero">
       <div class="about-head">
         <span class="eyebrow" data-reveal>Anatolii Maltsev</span>
-        <h1 data-reveal data-reveal-delay="60" data-anim="type">
-          {yearsOfExperience()} years building AI systems that survive production
-        </h1>
+        <!--
+          The headline and its second line. Each string sits hard against the
+          tags of its element: a typed element preserves white space, so a
+          newline and the indent around it would be printed as a space in
+          front of the first word.
+        -->
+        <h1 data-reveal data-reveal-delay="60" data-anim="type">{HEADLINE}</h1>
+        <p class="about-headline-now" data-reveal data-reveal-delay="120" data-anim="type">{HEADLINE_NOW}</p>
       </div>
 
       <div class="about-lead">
+        <!-- One sentence per line: the two sentences are two lines. -->
         <p class="lede" data-reveal data-reveal-delay="100">
-          Agent runtimes, authorization, and the systems underneath them. What
-          shipped, where it ran, and how the work goes.
+          Agent runtimes, authorization, and the systems underneath them.
+          <br />
+          What shipped, where it ran, and how the work goes.
         </p>
 
         <p class="about-kicker" data-reveal data-reveal-delay="160">
@@ -185,7 +168,7 @@ const BLOCKS = [
     </section>
 
     <!--
-      The index of the blocks. Six blocks on a page this long need a way
+      The index of the blocks. Five blocks on a page this long need a way
       in: a reader who came for the contact should not have to read the
       method to find it.
     -->
@@ -211,10 +194,6 @@ const BLOCKS = [
       <div class="section-head">
         <h2 data-reveal data-anim="underline">Contact</h2>
       </div>
-
-      <p class="section-note" data-reveal>
-        Four channels, and the resume. Every one of them reaches me directly.
-      </p>
 
       <ul class="contact-list" data-reveal>
         {
@@ -249,56 +228,11 @@ const BLOCKS = [
       </ul>
     </section>
 
-    <!--
-      Right now. Three answers, each under its own label.
-    -->
-    <section class="section" id="now">
-      <div class="section-head">
-        <h2 data-reveal data-anim="underline">Right now</h2>
-      </div>
-
-      <dl class="now-list" data-reveal>
-        {
-          NOW.map((n) => (
-            <div class="now-row">
-              <dt class="now-k">{n.k}</dt>
-              <dd class="now-v">
-                <ul class="now-lines">
-                  {n.lines.map((l) => (
-                    <li>
-                      {l.href ? (
-                        <a class="now-link" href={l.href}>
-                          {l.text}
-                          {/* The non-breaking space below binds the arrow to
-                              the last word: on a narrow screen it used to
-                              fall onto a line of its own. */}
-                          {' '}
-                          <span class="now-go" aria-hidden="true">
-                            →
-                          </span>
-                        </a>
-                      ) : (
-                        l.text
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
     <!-- ---- How the work runs ---- -->
     <section class="section" id="method">
       <div class="section-head">
         <h2 data-reveal data-anim="underline">How I work</h2>
       </div>
-
-      <p class="section-note" data-reveal>
-        Four terms, the way the work runs and who it runs for.
-      </p>
 
       <!--
         One block per term. The four entries used to be four rows of a
@@ -340,11 +274,6 @@ const BLOCKS = [
       <div class="section-head">
         <h2 data-reveal data-anim="underline">What shipped</h2>
       </div>
-
-      <p class="section-note" data-reveal>
-        {panels.length} systems that ran in production. Open a record for the
-        detail, the numbers and the stacks.
-      </p>
 
       <div class="records" data-reveal>
         {
@@ -394,8 +323,8 @@ const BLOCKS = [
     </section>
 
     <!--
-      The road so far. The six stops of the log, which used to be a page of
-      its own.
+      Commercial Experience. The six stops of the log, which used to be a page
+      of its own.
 
       The record of a stop is the same shape as the record of a project: the
       period, the role and the company stay on the page, and the body, the
@@ -403,13 +332,8 @@ const BLOCKS = [
     -->
     <section class="section" id="experience">
       <div class="section-head">
-        <h2 data-reveal data-anim="underline">The road so far</h2>
+        <h2 data-reveal data-anim="underline">Commercial Experience</h2>
       </div>
-
-      <p class="section-note" data-reveal>
-        {STOPS.length} stops, newest first. Open a record for the body, the
-        points and the stacks.
-      </p>
 
       <div class="records" data-reveal>
         {
@@ -463,12 +387,6 @@ const BLOCKS = [
       <div class="section-head">
         <h2 data-reveal data-anim="underline">Toolkit</h2>
       </div>
-
-      <p class="section-note" data-reveal>
-        {SKILL_COUNT} skills in {TIER_COUNT} tiers, foundations first. Beside
-        each one: the jobs it was used on, what certifies it, and where it
-        shipped.
-      </p>
 
       <div class="skill-tree" data-reveal>
         {
@@ -551,6 +469,24 @@ const BLOCKS = [
 
   .about-head h1 {
     font-size: clamp(1.5rem, 3.8cqw, 2.9rem);
+    /* The second line belongs to the headline, so the two sit closer than a
+       heading and the text under it would. */
+    margin-bottom: 0.15em;
+  }
+
+  /* The second line of the headline. It carries the same face, capitals and
+     glow as the first line, one step smaller. */
+  .about-headline-now {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--creme);
+    text-shadow: var(--glow);
+    font-size: clamp(1.25rem, 3.1cqw, 2.4rem);
   }
 
   /* The lead block: the lede and the labels under it. min-width lets the
@@ -573,7 +509,10 @@ const BLOCKS = [
   /* ----- The index of the blocks ------------------------------------------ */
   /* A label and a list of links on one line. The links are the way into the
      blocks, so they are the accent colour and they are underlined on hover;
-     the list has no bullets, because a bullet in front of a link is noise. */
+     the list has no bullets, because a bullet in front of a link is noise.
+
+     The whole index is set in capitals, the label and the links alike, so it
+     reads as one row of labels. */
   .about-index {
     display: flex;
     flex-wrap: wrap;
@@ -602,6 +541,10 @@ const BLOCKS = [
   }
 
   .about-index-list a {
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--braise);
     text-decoration: none;
   }
@@ -609,15 +552,6 @@ const BLOCKS = [
   .about-index-list a:hover {
     color: var(--creme);
     text-decoration: underline;
-  }
-
-  /* The note under a heading: one sentence that says what the block holds. */
-  .section-note {
-    margin: 0 0 var(--sp-4);
-    max-width: var(--measure-doc);
-    font-family: var(--font-body);
-    font-size: var(--fs-small);
-    color: var(--fort);
   }
 
   /* ----- Contact -----------------------------------------------------------
@@ -667,79 +601,6 @@ const BLOCKS = [
 
   .contact-link:hover .contact-value {
     color: var(--creme);
-  }
-
-  /* ----- Right now ---------------------------------------------------------
-     Three answers, each under its own label.
-
-     One grid for the three answers, so every label sits in the same column:
-     the rows are `display: contents`, which lets their two cells become
-     items of the grid above them. A grid per row would size its label
-     column to that row's own label — and "advisory" is wider than the other
-     two, so the answers would start at three different places.
-     ---------------------------------------------------------------------- */
-  .now-list {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 1.5ch;
-    align-items: baseline;
-    margin: 0;
-  }
-
-  .now-row {
-    display: contents;
-  }
-
-  .now-k {
-    color: var(--braise);
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-
-  .now-v {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--fort);
-  }
-
-  .now-lines {
-    display: grid;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* The two answers that are doors. Drawn like links because they are.
-
-     The underline is a text-decoration rather than a border, because the
-     longest of these answers — "NullRun — runtime authorization for agents"
-     — is 348px wide: on a border with `white-space: nowrap` it could not
-     shrink, so between 48rem and 54rem it ran out of its column and into
-     the next one. A decoration wraps with the text and breaks with it. */
-  .now-link {
-    color: var(--braise);
-    text-decoration: underline;
-    text-decoration-thickness: var(--filet);
-    text-decoration-color: var(--braise);
-    text-underline-offset: 0.22em;
-  }
-
-  .now-link:hover {
-    color: var(--fort);
-    text-decoration-color: var(--fort);
-  }
-
-  .now-go {
-    display: inline-block;
-    margin-left: 0.3rem;
-    transition: transform 180ms ease;
-  }
-
-  .now-link:hover .now-go {
-    transform: translateX(3px);
   }
 
   /* ----- How the work runs ------------------------------------------------
@@ -895,9 +756,11 @@ const BLOCKS = [
     padding: 0.4rem 0 0.3rem var(--indent);
   }
 
+  /* The text of an open record runs the width of the record. It used to stop
+     at `--measure-doc`, which left the open body at half the width of the
+     line that opens it. */
   .record-text {
     margin: 0.35rem 0 0;
-    max-width: var(--measure-doc);
     font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.6;
@@ -961,7 +824,6 @@ const BLOCKS = [
   .record-points {
     margin: 0.8rem 0 0;
     padding-left: 1.2rem;
-    max-width: var(--measure-doc);
   }
 
   .record-points li {
@@ -1032,22 +894,11 @@ const BLOCKS = [
       grid-template-columns: 1fr;
     }
 
-    .now-list {
-      grid-template-columns: 1fr;
-      row-gap: 0.1rem;
-    }
-
     /* The body of a record lines up with the text of its summary while there
        is room for the mark of the record. On a phone the mark takes too much
        of the width, so the body starts at the edge of the column. */
     .record {
       --indent: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .now-go {
-      transition: none;
     }
   }
 </style>

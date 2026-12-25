@@ -140,8 +140,16 @@ const STACK_ROWS = [
     overflow: hidden;
     /* The size of the drawing. The width of the drawing is known at build
        time and handed to the stylesheet as a custom property, so the block
-       scales itself to the column it lands in and the art is never clipped. */
-    font-size: min(0.92rem, calc((100cqw - 0.25rem) / var(--banner-em)));
+       scales itself to the column it lands in and the art is never clipped.
+
+       `--banner-scale` sets how much of the column the wordmark takes. It
+       scales the fitted size and the ceiling together, so the name is the
+       same share of the column at every screen width. */
+    --banner-scale: 0.7;
+    font-size: min(
+      0.64rem,
+      calc((100cqw - 0.25rem) / var(--banner-em) * var(--banner-scale))
+    );
   }
 
   /*
